@@ -65,43 +65,59 @@ export const projects: Project[] = [
     slug: "orquestra-queue-system",
     title: "Orquestra Queue System",
     featured: true,
-    contextLabel: "Solo project · Backend / Systems",
-    contribution: "Arquitetura e desenvolvimento integral do sistema.",
+    contextLabel: "Projeto autoral · Backend / Sistemas",
+    contribution: "Modelagem de domínio, arquitetura backend e processamento assíncrono.",
+    galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "O projeto nasceu de um problema comum em sistemas de agendamento: quando uma vaga é liberada, várias pessoas podem tentar ocupá-la ao mesmo tempo. A ideia foi transformar esse cenário em um sistema de filas e agendamentos capaz de lidar com concorrência, cancelamentos e processamento assíncrono.",
+        "O Orquestra nasceu da minha vontade de explorar problemas de backend além do CRUD. Iniciei o projeto em maio de 2026 para estudar agendamentos, filas de espera e processamento assíncrono: como redistribuir um horário cancelado sem perder a ordem da fila nem comprometer a consistência dos dados.",
       problem:
-        "Evitar Race Conditions, manter a fila consistente e automatizar a promoção de usuários quando uma vaga é liberada, sem concentrar toda a lógica em operações síncronas.",
-      role: "Conduzi sozinho a arquitetura e o desenvolvimento do sistema, do desenho das regras de negócio à implementação do backend e da infraestrutura.",
+        "Cancelamentos podem deixar horários ociosos mesmo quando existem clientes interessados. Para redistribuí-los, o sistema precisa preservar a ordem da fila, associar cada cliente ao horário correto, evitar agendamentos ativos duplicados e coordenar confirmação, expiração e operações concorrentes entre API e workers.",
+      contribution:
+        "Minha contribuição principal está no backend: modelagem do domínio, regras de agendamento, filas de espera, workers, transações e constraints. Também desenvolvi um protótipo de interface em Next.js com auxílio significativo de IA e ajustes manuais para exercitar acompanhamento e confirmação.",
       decisions: [
-        "Redis foi usado para controle de concorrência e locks distribuídos em operações críticas.",
-        "BullMQ e Redis cuidam do processamento assíncrono e dos jobs temporizados.",
-        "PostgreSQL com Prisma mantém os dados transacionais e as regras que precisam de consistência.",
-      ],
-      challenges: [
-        "Projetar operações que continuem consistentes quando múltiplos clientes disputam a mesma vaga.",
-        "Coordenar banco de dados, locks e filas sem criar estados intermediários difíceis de prever.",
+        "A fila evoluiu de uma fila única por estabelecimento para filas específicas por horário, aproximando a modelagem do problema real.",
+        "PostgreSQL permanece como fonte de verdade. Transações interativas agrupam operações relacionadas, e um índice parcial único busca impedir dois agendamentos ativos no mesmo estabelecimento e horário.",
+        "Advisory transaction locks foram explorados para serializar operações por horário. O mecanismo existe no código, mas sua regressão runtime impede afirmar eficácia operacional neste momento.",
+        "Redis e BullMQ sustentam o processamento assíncrono de promoção, expiração e notificações, separando a fila de espera do domínio da fila técnica de jobs.",
+        "Os jobs de expiração carregam a identidade do agendamento e do horário. Antes de cancelar uma reserva, o worker revalida essas informações e verifica seu estado atual, reduzindo o risco de interferência de jobs obsoletos.",
+        "A renumeração da fila usa um offset temporário durante a transação para evitar colisões com a restrição de unicidade das posições.",
       ],
       solution:
-        "A solução separa responsabilidades entre API, PostgreSQL, Redis e BullMQ. O backend controla as operações críticas com locking e transações, enquanto jobs assíncronos cuidam de expirações, cancelamentos e promoção da fila.",
+        "A solução combina API REST em NestJS, PostgreSQL como fonte de verdade, Prisma, Redis/BullMQ e workers de agendamento e notificação no mesmo processo. A release inicial exercitou localmente a promoção assíncrona após cancelamento. A linha de desenvolvimento evoluiu essa base com catálogo de horários, filas por estabelecimento e horário, transações interativas, constraints, revalidação de estado, proteção contra jobs obsoletos e atualização experimental via WebSocket.",
       result:
-        "Um projeto autoral que demonstra minha capacidade de pensar arquitetura, concorrência e processamento assíncrono de ponta a ponta.",
+        "A promoção da release inicial foi exercitada em ambiente local, embora usasse o horário errado — problema que motivou a evolução da modelagem. As migrations da linha mais recente foram aplicadas no ambiente auditado, e o código passou a incluir mecanismos mais rigorosos de integridade e concorrência.",
+      currentState:
+        "Projeto em desenvolvimento. A release inicial e a linha de desenvolvimento possuem níveis diferentes de maturidade; a versão mais avançada ainda não foi homologada de ponta a ponta, e o frontend permanece experimental.",
+      limitations: [
+        "A chamada do advisory lock apresenta regressão runtime na linha mais recente; o fluxo central precisa ser corrigido e revalidado com dependências reais.",
+        "A publicação de jobs não é transacional em relação ao PostgreSQL. Transactional Outbox é uma direção de evolução, ainda não integrada.",
+        "O frontend possui integração incompleta, e autenticação/autorização ainda estão em evolução.",
+        "Não há validação formal de concorrência ou escala, operação com usuários reais nem implantação em ambiente produtivo.",
+      ],
       learnings: [
-        "Concorrência precisa ser tratada como parte da regra de negócio, não como detalhe de implementação.",
-        "Uma arquitetura distribuída só vale a pena quando cada componente resolve um problema real.",
+        "Uma fila de negócio e uma fila técnica de processamento resolvem problemas diferentes e precisam de responsabilidades claras.",
+        "Invariantes críticas precisam ser preservadas no banco de dados, não apenas na lógica da aplicação.",
+        "Jobs assíncronos precisam carregar contexto suficiente e revalidar estado antes de alterar o domínio.",
+        "Testes com PostgreSQL e Redis reais são necessários para validar integrações que mocks não conseguem comprovar.",
+      ],
+      future: [
+        "Transformar os fluxos críticos em testes reproduzíveis com PostgreSQL e Redis reais, usando-os para validar a correção do advisory lock e a introdução de outbox.",
+        "Completar autenticação, autorização e o fluxo de agendamento no frontend.",
+        "Separar claramente o que está implementado, em evolução ou planejado antes de qualquer uso mais próximo de produção.",
       ],
     },
     color: "#0a3884",
     tagline:
-      "Solução distribuída de alta performance para gerenciamento de agendamentos, filas virtuais e concorrência em tempo real.",
-    role: "Desenvolvedor Backend / Architect",
-    period: "2026",
+      "Estudo de caso backend sobre agendamentos, filas de espera, concorrência e processamento assíncrono.",
+    role: "Backend autoral em evolução",
+    period: "Mai/2026 — em evolução",
     imageUrl: "/orquestra.png",
     gallery: [
       {
         url: "/orquestra-front.png",
         caption:
-          "Demonstração da interface visual do sistema Orquestra Queue System.",
+          "Protótipo experimental da interface de acompanhamento do Orquestra Queue System.",
       },
       {
         url: "/orquestra-back.jpg",
@@ -109,9 +125,9 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "Gerenciador de filas e agendamentos projetado para mitigar Race Conditions e garantir consistência estrita em acessos simultâneos.",
+      "Sistema autoral de agendamentos e filas de espera criado para aprofundar concorrência, integridade transacional e processamento assíncrono em backend.",
     fullDescription:
-      "O Orquestra Queue System é uma solução desenvolvida para resolver a corrida por vagas (Race Conditions) em plataformas de agendamento em massa. O sistema utiliza trava de concorrência atômica via Redis para impedir que múltiplos clientes reservem o mesmo horário ou recebam posições duplicadas. Além disso, conta com orquestração assíncrona de filas via BullMQ, gerenciando a expiração automática de confirmações e a reordenação dinâmica de vagas liberadas com transações atômicas no banco de dados.",
+      "O Orquestra Queue System é um projeto backend autoral em evolução, criado para explorar problemas de agendamento que vão além de operações CRUD. A solução investiga como redistribuir horários cancelados para clientes em fila por meio de workers assíncronos, preservando ordenação, integridade transacional e consistência entre PostgreSQL, Redis e BullMQ. A release inicial exercitou localmente a promoção assíncrona; a linha de desenvolvimento evoluiu para filas por estabelecimento e horário, catálogo de slots, transações, constraints e proteção contra jobs obsoletos. O projeto continua em desenvolvimento e não é apresentado como produto em produção.",
     tags: [
       "Node.js",
       "TypeScript",
@@ -121,21 +137,49 @@ export const projects: Project[] = [
       "Redis",
       "BullMQ",
       "REST API",
+      "Next.js",
+      "Socket.IO",
     ],
-    backendRepo: "https://github.com/galesTV/orquestra-queue-system",
-    frontendRepo: "https://github.com/galesTV/orquestra-queue-system-frontend",
+    primaryLink: {
+      label: "Backend",
+      url: "https://github.com/galesTV/orquestra-queue-system",
+      type: "repository",
+    },
+    secondaryLink: {
+      label: "Frontend experimental",
+      url: "https://github.com/galesTV/orquestra-queue-system-frontend",
+      type: "repository",
+    },
+    evidenceLinks: [
+      {
+        label: "Advisory lock por slot",
+        url: "https://github.com/galesTV/orquestra-queue-system/blob/550d5784f83be41fe26aefaa0ac947aafa124e71/src/appointments/appointment-slot-lock.ts",
+        type: "documentation",
+      },
+      {
+        label: "Workers de promoção e expiração",
+        url: "https://github.com/galesTV/orquestra-queue-system/blob/550d5784f83be41fe26aefaa0ac947aafa124e71/src/appointments/processors/appointment.processor.ts",
+        type: "documentation",
+      },
+      {
+        label: "Migration de concorrência",
+        url: "https://github.com/galesTV/orquestra-queue-system/blob/550d5784f83be41fe26aefaa0ac947aafa124e71/prisma/migrations/20261011180000_appointment_slot_concurrency/migration.sql",
+        type: "documentation",
+      },
+    ],
     features: [
-      "Agendamento Inteligente com alocação direta ou inserção dinâmica na fila de espera",
-      "Garantia de Fila de Espera Ordenada sem sobreposição de posições (position)",
-      "Timer de Confirmação temporizado via delayed jobs para validação do usuário",
-      "Cancelamento Assíncrono com liberação automática e promoção do próximo da fila",
-      "Monitoramento de estado e posição em tempo real via endpoints dedicados",
+      "Ciclo de agendamentos com criação, cancelamento, confirmação e remarcação no backend",
+      "Fila de espera por estabelecimento e horário na linha de desenvolvimento",
+      "Promoção e expiração assíncronas com workers dedicados",
+      "Catálogo explícito de horários com política de antecedência e horizonte",
+      "Acompanhamento experimental do cliente em Next.js, com WebSocket na versão mais recente",
     ],
     architecture: [
-      "Trava de Concorrência Atômica (Distributed Locking com Redis) no AppointmentsService",
-      "Transações Atômicas isoladas ($transaction) com Prisma 7 + PostgreSQL (@prisma/adapter-pg)",
-      "Processamento Assíncrono e Expiração de Janela por Filas (BullMQ & Redis)",
-      "Padronização e DTOs rigorosos com Class-Validator e NestJS (v11)",
+      "API REST em NestJS, com API e workers no mesmo processo na arquitetura auditada",
+      "PostgreSQL como fonte de verdade, acessado por Prisma com transações interativas e constraints",
+      "Redis/BullMQ para jobs de promoção, expiração e notificação",
+      "Workers de agendamento e notificação separados por responsabilidade",
+      "Frontend experimental em Next.js e Socket.IO no protótipo mais recente",
     ],
   },
   {
