@@ -3,6 +3,11 @@ export interface ProjectGalleryItem {
   caption?: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -18,6 +23,9 @@ export interface Project {
   backendRepo?: string;
   frontendRepo?: string;
   liveUrl?: string;
+  primaryLink?: ProjectLink;
+  secondaryLink?: ProjectLink;
+  evidenceLinks?: ProjectLink[];
   features: string[];
   architecture?: string[];
   featured?: boolean;
@@ -111,6 +119,119 @@ export const projects: Project[] = [
       "Transações Atômicas isoladas ($transaction) com Prisma 7 + PostgreSQL (@prisma/adapter-pg)",
       "Processamento Assíncrono e Expiração de Janela por Filas (BullMQ & Redis)",
       "Padronização e DTOs rigorosos com Class-Validator e NestJS (v11)",
+    ],
+  },
+  {
+    slug: "sinaliza",
+    title: "Sinaliza",
+    featured: true,
+    contextLabel: "HackBrasil · Produto educacional / Full stack",
+    contribution: "Produto, arquitetura e desenvolvimento individual do MVP.",
+    caseStudy: {
+      context:
+        "O Sinaliza foi desenvolvido individualmente para o HackBrasil 2026 como uma plataforma de aprendizagem de Libras. O MVP publicado reúne landing page, PWA, trilhas iniciais, autenticação e um laboratório experimental de visão computacional, com intenção de continuidade após o hackathon.",
+      problem:
+        "Tornar o aprendizado de Libras mais acessível, estruturado e praticável em uma experiência digital, sem transformar experimentos de visão computacional em promessas de reconhecimento linguístico.",
+      role: "Fui responsável pelo produto de ponta a ponta: pesquisa, escopo, documentação, arquitetura, implementação full stack, integração com Supabase, experimentos de visão computacional e publicação do MVP.",
+      decisions: [
+        "A experiência foi separada entre landing page pública e PWA educacional, preservando uma apresentação clara do produto e uma aplicação focada na jornada de aprendizagem.",
+        "Supabase foi utilizado para autenticação e PostgreSQL, com regras de acesso pensadas para separar conteúdo educacional de dados pessoais de progresso.",
+        "A visão computacional foi posicionada como laboratório experimental, com processamento local no navegador e limitações explícitas.",
+      ],
+      challenges: [
+        "Transformar uma ideia educacional sensível em um produto honesto, sem prometer eficácia pedagógica ou reconhecimento abrangente de Libras.",
+        "Equilibrar escopo de hackathon, experiência utilizável, documentação e publicação de um MVP em tempo limitado.",
+      ],
+      solution:
+        "A solução combina uma landing page de apresentação, um PWA instalável com trilhas e laboratório experimental, e uma arquitetura baseada em Next.js, Supabase e Vercel. A experimentação visual usa MediaPipe no navegador, enquanto a PoC em Python permanece separada como referência técnica.",
+      result:
+        "MVP publicado com landing, plataforma, release versionada e evidências públicas do produto. O projeto continua em evolução, com conteúdo pedagógico e funcionalidades experimentais claramente sinalizados.",
+      learnings: [
+        "Construir produto exige alinhar tecnologia, comunicação e limites do que a solução realmente entrega.",
+        "Em funcionalidades experimentais, clareza sobre limitações é parte da experiência — não uma ressalva escondida.",
+      ],
+    },
+    color: "#6957e8",
+    tagline:
+      "Plataforma de aprendizagem de Libras que combina trilhas, prática guiada e experimentação com visão computacional.",
+    role: "Produto e desenvolvimento individual",
+    period: "Nov/2026",
+    imageUrl: "/sinaliza-cover.webp",
+    gallery: [
+      {
+        url: "/sinaliza-cover.webp",
+        caption:
+          "Capa oficial do Sinaliza com a identidade Constelação e a proposta Aprender Libras. Praticar. Evoluir.",
+      },
+      {
+        url: "/sinaliza-pwa.webp",
+        caption:
+          "PWA do Sinaliza com navegação por trilhas, exploração e laboratório experimental.",
+      },
+      {
+        url: "/sinaliza-laboratorio.webp",
+        caption:
+          "Laboratório experimental do Sinaliza, com avisos explícitos sobre limitações pedagógicas e de visão computacional.",
+      },
+      {
+        url: "/sinaliza-landing.webp",
+        caption:
+          "Landing page pública do Sinaliza, voltada à apresentação do produto.",
+      },
+    ],
+    description:
+      "Plataforma de aprendizagem de Libras desenvolvida individualmente para o HackBrasil 2026, com landing page, PWA, trilhas e laboratório experimental.",
+    fullDescription:
+      "O Sinaliza é uma plataforma de aprendizagem de Libras — não um tradutor automático nem um sistema completo de reconhecimento de sinais. Desenvolvido individualmente para o HackBrasil 2026, o MVP combina landing page, PWA instalável, autenticação, estrutura inicial de trilhas e um laboratório experimental que usa visão computacional como apoio à prática. As funcionalidades de visão computacional são experimentais e não representam compreensão linguística de Libras.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "PWA",
+      "MediaPipe",
+    ],
+    primaryLink: {
+      label: "Conhecer o Sinaliza",
+      url: "https://sinaliza-eta.vercel.app/",
+    },
+    secondaryLink: {
+      label: "Abrir plataforma",
+      url: "https://sinaliza-pwa.vercel.app/",
+    },
+    evidenceLinks: [
+      {
+        label: "Repositório",
+        url: "https://github.com/galesTV/sinaliza",
+      },
+      {
+        label: "Release v0.1.0",
+        url: "https://github.com/galesTV/sinaliza/releases/tag/v0.1.0",
+      },
+      {
+        label: "PoC de visão computacional",
+        url: "https://github.com/galesTV/sinaliza-poc",
+      },
+      {
+        label: "Pitch oficial",
+        url: "https://youtu.be/W68F_DgpadM",
+      },
+    ],
+    features: [
+      "Landing page pública para apresentar proposta, contexto e acesso à plataforma",
+      "PWA instalável com navegação por trilhas, exploração e laboratório",
+      "Autenticação e persistência de dados com Supabase/PostgreSQL",
+      "Laboratório experimental com MediaPipe executado localmente no navegador",
+      "Release v0.1.0 publicada como evidência de entrega do MVP",
+    ],
+    architecture: [
+      "Next.js, React, TypeScript e Tailwind CSS na experiência web",
+      "Supabase Auth e PostgreSQL para autenticação e persistência",
+      "Service worker e recursos de PWA para experiência instalável e cache",
+      "MediaPipe no navegador para experimentos com landmarks da mão, sem envio de vídeo ao backend",
+      "Python restrito à PoC separada de visão computacional, não à arquitetura principal do produto",
     ],
   },
   {
@@ -357,22 +478,21 @@ export const projects: Project[] = [
     architecture: [
       "API REST modular construída em Node.js com Express e validação de segurança",
       "Banco de Dados NoSQL com Firebase Firestore para dados em tempo real",
-      "Estratégia de caching e persistência offline com AsyncStorage / localStorage",
+      "Estratégia de cache local com AsyncStorage / localStorage",
       "App Cross-Platform com React Native, Expo, Context API e Styled Components",
     ],
   },
   {
     slug: "fala-fatec",
     title: "Fala Fatec",
-    featured: true,
     contextLabel: "Hackathon · Team project",
-    contribution: "Back-end Web e API Core com FastAPI.",
+    contribution: "Backend do site e colaboração no frontend na reta final.",
     caseStudy: {
       context:
-        "Criado durante o 1º Hackathon FATEC Itaquera para enfrentar a dispersão de informações acadêmicas entre diferentes canais. A proposta foi concentrar comunicados, aulas, provas, eventos e orientação por IA em uma experiência acessível pelo WhatsApp.",
+        "Criado durante o Hackathon da FATEC Itaquera, em 26/09/2026, para enfrentar a dispersão de informações acadêmicas entre diferentes canais. A proposta foi concentrar comunicados, aulas, provas, eventos e orientação por IA em uma experiência acessível pelo WhatsApp.",
       problem:
         "Os alunos tinham dificuldade para encontrar informações acadêmicas importantes porque elas estavam espalhadas por diferentes canais e formatos.",
-      role: "Atuei como responsável pelo Back-end Web e pela API Core, trabalhando em equipe para construir os endpoints que sustentavam os fluxos de consulta e comunicação do MVP.",
+      role: "Atuei no backend do site e colaborei com o frontend na reta final, trabalhando em equipe para integrar os fluxos de consulta e comunicação do MVP.",
       decisions: [
         "FastAPI foi escolhido para construir uma API web enxuta e bem documentada.",
         "OpenAPI/Swagger ajudou a manter claro o contrato entre o backend e os demais componentes.",
@@ -385,7 +505,7 @@ export const projects: Project[] = [
       solution:
         "A API Core em FastAPI expõe os dados acadêmicos e recebe integrações do restante da solução. O projeto conecta essa API a uma bridge de WhatsApp e ao Google Gemini, permitindo que o usuário consulte informações pelo canal que já utiliza.",
       result:
-        "Um MVP funcional construído em equipe durante o hackathon, com uma divisão clara de responsabilidades entre backend web, WhatsApp, IA e interface.",
+        "Um MVP funcional construído em equipe durante o hackathon, com 3º lugar entre 7 equipes e uma divisão clara de responsabilidades entre backend web, WhatsApp, IA e interface.",
       learnings: [
         "Em um projeto curto, contratos claros entre componentes ajudam a equipe a avançar sem bloquear uns aos outros.",
         "Integração é tão importante quanto código quando o produto depende de vários serviços.",
@@ -400,7 +520,12 @@ export const projects: Project[] = [
     fullDescription:
       "O Fala Fatec centraliza informações acadêmicas em uma API FastAPI integrada a um bot de WhatsApp e ao Google Gemini. Minha responsabilidade ficou no backend web e na API Core, trabalhando em conjunto com o restante da equipe para conectar os fluxos de comunicação e consulta de informações.",
     tags: ["Python", "FastAPI", "Google Gemini", "WhatsApp", "Node.js"],
-    liveUrl: "https://github.com/imlucsz/hackathon-fatec-2026",
+    evidenceLinks: [
+      {
+        label: "Repositório",
+        url: "https://github.com/imlucsz/hackathon-fatec-2026",
+      },
+    ],
     features: [
       "API para comunicados, aulas, provas, eventos e sugestões",
       "Integração com Google Gemini para dúvidas em linguagem natural",
@@ -488,3 +613,13 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+const featuredProjectSlugs = [
+  "orquestra-queue-system",
+  "sinaliza",
+  "finwise",
+] as const;
+
+export const featuredProjects = featuredProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is Project => project !== undefined);
