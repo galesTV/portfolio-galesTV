@@ -3,9 +3,19 @@ export interface ProjectGalleryItem {
   caption?: string;
 }
 
+export type ProjectLinkType =
+  | "demo"
+  | "repository"
+  | "release"
+  | "documentation"
+  | "poc"
+  | "video"
+  | "article";
+
 export interface ProjectLink {
   label: string;
   url: string;
+  type?: ProjectLinkType;
 }
 
 export interface Project {
@@ -31,15 +41,22 @@ export interface Project {
   featured?: boolean;
   contextLabel?: string;
   contribution?: string;
+  galleryPlacement?: "beforeContent" | "afterSolution";
   caseStudy?: {
-    context: string;
-    problem: string;
-    role: string;
+    summary?: string;
+    context?: string;
+    problem?: string;
+    role?: string;
+    contribution?: string;
     decisions?: string[];
     challenges?: string[];
-    solution: string;
+    solution?: string;
     result?: string;
+    evidence?: string[];
+    currentState?: string;
+    limitations?: string[];
     learnings?: string[];
+    future?: string[];
   };
 }
 
