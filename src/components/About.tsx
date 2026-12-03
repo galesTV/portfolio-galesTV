@@ -17,8 +17,8 @@ const APPROACH = [
   },
   {
     number: "03",
-    title: "Sistemas que precisam permanecer simples",
-    text: "Arquitetura, legibilidade e decisões proporcionais ao problema para que o software continue compreensível depois de crescer.",
+    title: "Sistemas que precisam fazer sentido",
+    text: "Arquitetura, dados e interfaces pensados em conjunto, buscando soluções que sejam simples de compreender, utilizar e evoluir.",
   },
 ];
 
