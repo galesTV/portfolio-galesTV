@@ -13,51 +13,65 @@ type TrajectoryItem = {
 const items: TrajectoryItem[] = [
   {
     period: "2023 — 2025",
-    title: "ETEC de Guarulhos",
-    meta: "Técnico em Desenvolvimento de Sistemas",
-    text: "Em 2023, comecei o MTEC em Desenvolvimento de Sistemas na ETEC de Guarulhos. Foi onde programação deixou de ser apenas algo que eu experimentava e passou a fazer parte da minha rotina. Entre aulas, projetos e trabalhos em equipe, comecei a entender que desenvolver software também envolve organizar ideias, dividir responsabilidades e encontrar soluções para problemas concretos.",
+    title: "A base técnica vira rotina",
+    meta: "ETEC de Guarulhos · Desenvolvimento de Sistemas",
+    text: "Em 2023, comecei o MTEC em Desenvolvimento de Sistemas na ETEC de Guarulhos. Foi onde programação deixou de ser apenas experimentação e passou a fazer parte da minha rotina. Entre aulas, projetos e trabalhos em equipe, comecei a entender que desenvolver software também envolve organizar ideias, dividir responsabilidades e resolver problemas concretos. Concluí a formação técnica em 2025.",
   },
   {
-    period: "2024",
-    title: "Robocode",
-    meta: "Competição · Estratégia · Ensino",
-    text: "O Robocode foi uma das primeiras experiências em que programação ganhou uma dimensão diferente para mim: havia um problema, uma estratégia e um resultado que precisava ser conquistado. Além de competir, também tive a oportunidade de atuar como professor de Robocode na ETEC de Guarulhos. Construir estratégias, testar comportamentos e explicar lógica para outras pessoas reforçou algo que continuo levando para o desenvolvimento: entender o problema antes de tentar resolver.",
+    period: "2023 — 2026",
+    title: "Competir também é aprender a pensar",
+    meta: "Robocode · Estratégia · Algoritmos",
+    text: "O Robocode foi uma das primeiras experiências em que programação ganhou uma dimensão competitiva para mim: havia um problema, uma estratégia e um resultado que precisava ser conquistado. Ao longo das edições, implementei estratégias como GuessTargeting e WaveSurfing, testei comportamentos e também tive a oportunidade de explicar lógica para outras pessoas. Os resultados acompanharam essa evolução, tanto nas competições internas quanto nas edições do Centro Paula Souza.",
     highlights: [
-      "2× 1º lugar na seleção interna da ETEC",
-      "5º lugar na competição do Centro Paula Souza · 2024",
+      "2× 1º lugar em competições internas",
+      "11º lugar CPS · 2023",
+      "5º lugar CPS · 2024",
+      "4º lugar CPS · 2026",
     ],
   },
   {
-    period: "2025",
+    period: "Julho de 2025",
     title: "Análise de desempenho no futebol",
-    meta: "Formação · Experiência prática · Futebol Interativo",
-    text: "Paralelamente ao desenvolvimento, aprofundei meu interesse por análise de desempenho e mercado no futebol. Fiz uma formação na área e, depois, tive duas semanas de experiência prática como Analista de Desempenho no Flamengo de Guarulhos. Foi uma experiência fora do desenvolvimento de software, mas que reforçou algo que também encontro na programação: observar informações, identificar padrões e transformar análise em decisão.",
+    meta: "Experiência prática · Flamengo de Guarulhos",
+    text: "Por aproximadamente duas semanas, participei de uma experiência prática relacionada à análise de desempenho e mercado no futebol no Flamengo de Guarulhos. Foi uma vivência fora do desenvolvimento de software, mas que reforçou algo que também encontro na programação: observar informações, identificar padrões e transformar análise em decisão.",
   },
   {
-    period: "2025 — 2026",
-    title: "Primeira experiência profissional",
-    meta: "Programador PHP · Arts System's",
-    text: "Minha primeira experiência profissional me colocou em contato com sistemas existentes e problemas que já precisavam ser resolvidos. Trabalhei com PHP e Laravel, refatorando código legado, otimizando consultas, corrigindo bugs e contribuindo para novas funcionalidades. Foi uma etapa importante para entender que software também é manutenção, contexto e responsabilidade sobre aquilo que já existe.",
+    period: "TCC · ETEC",
+    title: "Liderança técnica no FinWise",
+    meta: "Projeto em equipe · Backend",
+    text: "No FinWise, projeto de conclusão de curso da ETEC de Guarulhos, atuei como líder técnico de uma equipe, com responsabilidade pelo backend e colaboração no frontend na reta final. A experiência aproximou desenvolvimento de software de decisões de produto, organização de dados e integração entre diferentes partes de um aplicativo de gestão financeira.",
   },
   {
-    period: "2026",
-    title: "Fatec Itaquera",
-    meta: "Desenvolvimento de Software Multiplataforma · Em andamento",
-    text: "Em 2026, comecei uma nova etapa acadêmica na Fatec Itaquera. Ao mesmo tempo em que continuo estudando, passei a dedicar mais espaço a projetos próprios e a problemas de backend, arquitetura e integração.",
-  },
-  {
-    period: "2026",
-    title: "Projetos próprios",
-    meta: "Backend · Sistemas · Autonomia",
-    text: "Com o tempo, comecei a criar projetos não apenas para aprender uma tecnologia, mas para resolver problemas que eu realmente queria explorar. Projetos como o Orquestra me levaram a pensar em concorrência, filas, processamento assíncrono e consistência — problemas que exigem mais do que simplesmente fazer uma funcionalidade funcionar.",
-    highlights: ["Orquestra Queue System · Solo project · Backend / Systems"],
+    period: "07/11/2025 — 07/01/2026",
+    title: "Sistemas reais, responsabilidade real",
+    meta: "Estágio em desenvolvimento · ART'S SYSTEM",
+    text: "Atuei como estagiário em desenvolvimento de software, trabalhando no desenvolvimento e na manutenção de funcionalidades em sistemas. Participei de CRMs relacionados à Ágape Invest e dei suporte ao projeto Playball, usando PHP e Laravel como tecnologias centrais, além de MySQL, JavaScript, Python e Git conforme as responsabilidades. Foi uma etapa importante para entender que software também é manutenção, contexto e responsabilidade sobre aquilo que já existe.",
   },
   {
     period: "2026",
-    title: "Fala Fatec",
-    meta: "Hackathon · Trabalho em equipe",
-    text: "No Fala Fatec, tive uma experiência diferente: em vez de construir o sistema sozinho, precisei fazer parte de uma equipe com responsabilidades bem definidas e diferentes partes do produto acontecendo ao mesmo tempo. Como responsável pelo Back-end Web e API Core, trabalhei na construção da API com FastAPI e na integração entre os componentes do projeto. O hackathon me mostrou que, em sistemas reais, uma boa solução também depende de contratos claros, comunicação e capacidade de integrar o trabalho de diferentes pessoas.",
-    highlights: ["Back-end Web / API Core · FastAPI"],
+    title: "Uma nova etapa acadêmica",
+    meta: "FATEC Itaquera · Desenvolvimento de Software Multiplataforma",
+    text: "Em 2026, comecei a graduação em Desenvolvimento de Software Multiplataforma na FATEC Itaquera. Ao mesmo tempo em que continuo estudando, passei a dedicar mais espaço a projetos próprios e a problemas de backend, arquitetura, produto e integração.",
+  },
+  {
+    period: "Maio de 2026",
+    title: "Autonomia para explorar problemas mais fundo",
+    meta: "Orquestra Queue System · Projeto autoral",
+    text: "O Orquestra nasceu como uma exploração autoral de engenharia backend. O projeto me levou a pensar filas, concorrência, consistência e processamento assíncrono — problemas que exigem mais do que simplesmente fazer uma funcionalidade funcionar.",
+    highlights: ["Backend · Filas · Concorrência · Consistência"],
+  },
+  {
+    period: "26/09/2026",
+    title: "Construir em equipe, sob restrição de tempo",
+    meta: "Hackathon FATEC · FalaFatec",
+    text: "No Hackathon da FATEC Itaquera, participei do desenvolvimento do FalaFatec. Atuei no backend do site e colaborei com o frontend na reta final. A experiência exigiu contratos claros, integração entre componentes e capacidade de entrega em pouco tempo — e terminou com o projeto em 3º lugar entre 7 equipes.",
+    highlights: ["3º lugar entre 7 equipes"],
+  },
+  {
+    period: "Novembro de 2026",
+    title: "Construir um produto de ponta a ponta",
+    meta: "HackBrasil · Sinaliza · MVP publicado",
+    text: "No HackBrasil 2026, desenvolvi individualmente o Sinaliza, uma plataforma de aprendizagem de Libras criada para a trilha de acesso à educação. O projeto envolveu pesquisa, documentação, landing page, PWA, autenticação, estrutura de trilhas, experimentação com visão computacional e publicação de um MVP. Mais do que um projeto de hackathon, ele se tornou uma experiência de construção de produto completo, com limitações claras e intenção de continuidade.",
   },
 ];
 
@@ -130,20 +144,10 @@ export function Trajectory() {
               ))}
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 border-b border-border pb-10 sm:grid-cols-2">
-              <div className="font-mono text-xs uppercase tracking-[0.14em] text-text-muted">
-                <span className="text-accent">Próximos capítulos</span>
-              </div>
-              <p className="max-w-xl text-sm leading-7 text-text-secondary sm:text-base">
-                A trajetória continua. Em outubro e novembro, novos hackathons e
-                mais uma competição de Robocode já estão no horizonte.
-              </p>
-            </div>
-
             <p className="mt-10 max-w-2xl text-lg leading-8 text-text-primary">
               Hoje, meu interesse está principalmente em backend e sistemas —
-              especialmente quando existe algum problema de arquitetura,
-              integração, concorrência ou fluxo de dados para resolver.
+              especialmente quando existe um problema de arquitetura, integração,
+              concorrência, produto ou fluxo de dados para resolver.
             </p>
           </div>
         </div>

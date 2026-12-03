@@ -3,7 +3,7 @@ export const profileData = {
   role: "Desenvolvedor Backend & Software Engineering Student",
   location: "São Paulo, SP - Brasil",
   about:
-    "Estudante do 2º semestre de Desenvolvimento de Software Multiplataforma na Fatec Itaquera e técnico em Desenvolvimento de Sistemas pela Etec de Guarulhos (2023-2025). Tenho foco em construção de APIs RESTful, sistemas distribuídos, arquitetura de software e otimização de banco de dados. Tenho experiência com Node.js, NestJS, Next.js, PHP/Laravel, MySQL e práticas modernas de versionamento e CI/CD.",
+    "Sou estudante de Desenvolvimento de Software Multiplataforma na FATEC Itaquera e técnico em Desenvolvimento de Sistemas pela ETEC de Guarulhos. Tenho construído projetos que envolvem APIs, bancos de dados, filas, autenticação e interfaces web ou mobile — do backend à experiência de uso. Também venho explorando aplicações de inteligência artificial e visão computacional em projetos reais, com atenção às limitações de cada tecnologia.",
   education: [
     {
       institution: "Fatec Itaquera",

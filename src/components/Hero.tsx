@@ -43,8 +43,9 @@ export function Hero() {
             >
               <p className="text-base leading-7 text-text-secondary md:text-lg">
                 Sou {profileData.name}, desenvolvedor de software com foco em
-                backend. Gosto de transformar problemas em sistemas claros,
-                confiáveis e que façam sentido por trás da interface.
+                backend. Gosto de entender problemas, projetar sistemas
+                confiáveis e transformar decisões técnicas em produtos que
+                façam sentido para quem os utiliza.
               </p>
 
               <div className="flex items-start md:justify-end">
@@ -72,9 +73,9 @@ export function Hero() {
               O que me interessa
             </p>
             <ul className="space-y-3">
-              <li>APIs & integrações</li>
-              <li>Filas & concorrência</li>
-              <li>Arquitetura & clareza</li>
+              <li>APIs, filas & concorrência</li>
+              <li>Arquitetura & desenvolvimento full stack</li>
+              <li>IA aplicada & visão computacional</li>
             </ul>
           </motion.aside>
         </div>
@@ -86,7 +87,7 @@ export function Hero() {
           className="absolute bottom-8 left-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted lg:left-10"
         >
           <ArrowDown size={13} />
-          <span>Continue</span>
+          <span>Explore</span>
         </motion.div>
       </div>
     </section>
