@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import { featuredProjects, projects, type Project } from "@/data/projects";
 
-const featuredProjects = projects.filter((project) => project.featured);
-const otherProjects = projects.filter((project) => !project.featured);
+const featuredSlugs = new Set(featuredProjects.map((project) => project.slug));
+const otherProjects = projects.filter((project) => !featuredSlugs.has(project.slug));
 
 function ProjectRow({
   project,
@@ -13,6 +13,12 @@ function ProjectRow({
   index: number;
 }) {
   const repositoryUrl = project.frontendRepo ?? project.backendRepo;
+  const primaryProjectLink = project.primaryLink?.url
+    ? project.primaryLink
+    : project.liveUrl
+      ? { label: "Projeto ao vivo", url: project.liveUrl }
+      : undefined;
+  const evidenceLink = project.evidenceLinks?.[0];
 
   return (
     <article className="group border-b border-border py-8 first:border-t md:py-10">
@@ -52,14 +58,14 @@ function ProjectRow({
           </div>
 
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
-            {project.liveUrl && (
+            {primaryProjectLink && (
               <a
-                href={project.liveUrl}
+                href={primaryProjectLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
-                Projeto ao vivo <ArrowUpRight size={12} />
+                {primaryProjectLink.label} <ArrowUpRight size={12} />
               </a>
             )}
             {repositoryUrl && (
@@ -70,6 +76,16 @@ function ProjectRow({
                 className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
                 Repositório <ArrowUpRight size={12} />
+              </a>
+            )}
+            {!repositoryUrl && evidenceLink && (
+              <a
+                href={evidenceLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {evidenceLink.label} <ArrowUpRight size={12} />
               </a>
             )}
           </div>

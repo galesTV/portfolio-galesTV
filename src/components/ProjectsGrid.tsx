@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 export function ProjectsGrid() {
-  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <section
@@ -29,12 +28,12 @@ export function ProjectsGrid() {
               className="max-w-3xl"
             >
               <h2 className="text-3xl font-medium tracking-tight text-text-primary md:text-5xl">
-                Alguns projetos que mostram como eu gosto de construir software.
+                Três projetos, três formas de resolver problemas.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary">
-                Projetos diferentes, problemas diferentes — mas sempre com a
-                mesma preocupação: entender o que precisa ser resolvido antes de
-                decidir como construir.
+                Sistemas de backend, produto educacional e colaboração em equipe:
+                cada projeto mostra uma parte diferente da forma como construo
+                software.
               </p>
             </motion.div>
 
