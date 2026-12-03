@@ -5,50 +5,34 @@ import { profileData } from "@/data/profile";
 
 const groups = [
   {
-    label: "Core",
-    description:
-      "Tecnologias que mais fazem parte da forma como construo software.",
-    items: [
-      ...profileData.skills.programmingLanguages.slice(0, 2),
-      "Node.js",
-      "NestJS",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-    ],
-  },
-  {
     label: "Backend & APIs",
     description:
-      "Ferramentas para APIs, serviços, integrações e processamento.",
-    items: [
-      ...profileData.skills.backend,
-      "Prisma ORM",
-      "BullMQ",
-      "Firebase / Firestore",
-    ],
+      "Tecnologias que uso para construir serviços, integrações e regras de negócio.",
+    items: profileData.skills.backendAndApis,
   },
   {
-    label: "Frontend",
+    label: "Dados & persistência",
     description:
-      "Interfaces e aplicações que complementam os sistemas que construo.",
-    items: profileData.skills.frontend,
+      "Bancos, modelagem e ferramentas que sustentam o fluxo de informação dos sistemas.",
+    items: profileData.skills.dataAndPersistence,
   },
   {
-    label: "Dados & Infraestrutura",
+    label: "Web & mobile",
     description:
-      "Tecnologias que uso para persistência, comunicação e execução.",
-    items: profileData.skills.dataAndInfrastructure,
+      "Interfaces e aplicações que complementam o backend e transformam sistemas em produtos utilizáveis.",
+    items: profileData.skills.webAndMobile,
   },
   {
-    label: "Outras tecnologias",
-    description: "Tecnologias com as quais também tenho experiência.",
-    items: profileData.skills.otherTechnologies,
+    label: "Infraestrutura & ferramentas",
+    description:
+      "Ferramentas que apoiam versionamento, execução, filas, deploy e colaboração.",
+    items: profileData.skills.infrastructureAndTools,
   },
   {
-    label: "Ferramentas",
-    description: "Ferramentas que fazem parte do meu fluxo de desenvolvimento.",
-    items: profileData.skills.tools,
+    label: "IA aplicada & experimentação",
+    description:
+      "Exploração prática de IA e visão computacional, com atenção às limitações de cada abordagem.",
+    items: profileData.skills.aiAndExperimentation,
   },
 ];
 
@@ -74,9 +58,9 @@ export function TechStack() {
             </motion.h2>
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-text-secondary sm:text-base">
-              Não tento acumular tecnologias. Prefiro conhecer bem as
-              ferramentas que fazem sentido para o problema e entender quando
-              cada uma delas realmente ajuda.
+              Backend é o núcleo da minha atuação. As outras tecnologias entram
+              como suporte para construir produtos completos, integrar sistemas
+              e experimentar novas possibilidades com responsabilidade.
             </p>
 
             <div className="mt-16 border-t border-border">
@@ -115,38 +99,24 @@ export function TechStack() {
             <div className="mt-10 grid grid-cols-1 gap-8 border-b border-border pb-10 sm:grid-cols-2">
               <div>
                 <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                  Also
+                  Idiomas
                 </h3>
                 <p className="mt-3 max-w-xs text-xs leading-5 text-text-muted">
-                  Competências que também fazem parte do meu perfil.
+                  Comunicação em contextos acadêmicos, técnicos e colaborativos.
                 </p>
               </div>
 
-              <div className="space-y-5">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-muted">
-                    Idiomas
-                  </p>
-                  <p className="mt-2 text-sm text-text-secondary">
-                    {profileData.skills.other[0]}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-muted">
-                    Outras competências
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-                    {[
-                      profileData.skills.other[1],
-                      ...profileData.skills.softSkills,
-                    ].map((item) => (
-                      <span key={item} className="text-sm text-text-secondary">
-                        {item}
-                      </span>
-                    ))}
+              <div className="grid gap-4 lg:grid-cols-3">
+                {profileData.languages.map((language) => (
+                  <div key={language.name}>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-muted">
+                      {language.name}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-text-secondary">
+                      {language.level}
+                    </p>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
