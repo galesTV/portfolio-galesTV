@@ -187,35 +187,51 @@ export const projects: Project[] = [
     title: "Sinaliza",
     featured: true,
     contextLabel: "HackBrasil · Produto educacional / Full stack",
-    contribution: "Produto, arquitetura e desenvolvimento individual do MVP.",
+    contribution: "Engenharia full stack, visão computacional e desenvolvimento de produto.",
+    galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "O Sinaliza foi desenvolvido individualmente para o HackBrasil 2026 como uma plataforma de aprendizagem de Libras. O MVP publicado reúne landing page, PWA, trilhas iniciais, autenticação e um laboratório experimental de visão computacional, com intenção de continuidade após o hackathon.",
+        "O Sinaliza nasceu de um interesse pessoal por Libras iniciado durante minha formação técnica na ETEC e ganhou nova oportunidade no HackBrasil 2026, na trilha de acesso à educação. Participei individualmente, explorando como a tecnologia poderia tornar os primeiros passos de aprendizagem mais visuais e estruturados. O projeto evoluiu de uma PoC em Python para uma plataforma web com apresentação cinematográfica, PWA educacional, estrutura curricular e laboratório experimental de visão computacional.",
       problem:
-        "Tornar o aprendizado de Libras mais acessível, estruturado e praticável em uma experiência digital, sem transformar experimentos de visão computacional em promessas de reconhecimento linguístico.",
-      role: "Fui responsável pelo produto de ponta a ponta: pesquisa, escopo, documentação, arquitetura, implementação full stack, integração com Supabase, experimentos de visão computacional e publicação do MVP.",
-      decisions: [
-        "A experiência foi separada entre landing page pública e PWA educacional, preservando uma apresentação clara do produto e uma aplicação focada na jornada de aprendizagem.",
-        "Supabase foi utilizado para autenticação e PostgreSQL, com regras de acesso pensadas para separar conteúdo educacional de dados pessoais de progresso.",
-        "A visão computacional foi posicionada como laboratório experimental, com processamento local no navegador e limitações explícitas.",
-      ],
-      challenges: [
-        "Transformar uma ideia educacional sensível em um produto honesto, sem prometer eficácia pedagógica ou reconhecimento abrangente de Libras.",
-        "Equilibrar escopo de hackathon, experiência utilizável, documentação e publicação de um MVP em tempo limitado.",
-      ],
+        "Criar uma experiência para os primeiros passos em Libras exigia equilibrar experimentação, clareza de aprendizagem e responsabilidade cultural, sem transformar rastreamento geométrico de mãos em promessa de tradução, reconhecimento linguístico ou eficácia pedagógica não comprovada.",
+      contribution:
+        "Projeto individual em que conduzi direção de produto, escopo, documentação, decisões técnicas, arquitetura, integração full stack, experimentos de visão computacional e entrega. Usei IA como apoio ao desenvolvimento, mantendo curadoria, integração, validação e responsabilidade pelas escolhas publicadas.",
       solution:
-        "A solução combina uma landing page de apresentação, um PWA instalável com trilhas e laboratório experimental, e uma arquitetura baseada em Next.js, Supabase e Vercel. A experimentação visual usa MediaPipe no navegador, enquanto a PoC em Python permanece separada como referência técnica.",
+        "A solução combina uma landing cinematográfica em cinco atos e um PWA educacional com trilhas, módulos, motor de lições, experiência guiada demonstrativa, Biblioteca Cultural, autenticação, progresso e fallback offline. A landing usa Three.js e a identidade Constelação; o PWA inclui um laboratório experimental com MediaPipe no navegador para rastrear mãos e orientar posicionamento e estabilidade, separado da jornada pedagógica oficial.",
+      decisions: [
+        "Duas aplicações Next.js independentes separam landing e PWA, com deployments próprios e sem adicionar uma camada de monorepo que o projeto não utiliza. Supabase Auth, PostgreSQL, migrations e RLS sustentam autenticação e progresso; a sincronização remota ainda requer validação integrada.",
+        "A governança pedagógica foi incorporada às regras de publicação. A estrutura curricular é independente do conteúdo disponível aos estudantes, e a publicação depende de revisões, autorizações e direitos de uso de mídia. Cada revisão fica vinculada à versão analisada; se o conteúdo muda, a aprovação anterior não deve bastar. O comportamento é fail-closed: sem evidência atual, a publicação não acontece. A Biblioteca Cultural possui critérios documentais próprios, distintos da validação especializada exigida para lições pedagógicas.",
+        "Na prova de conceito em Python, usei OpenCV e MediaPipe para extrair 21 pontos de referência da mão, normalizá-los e calcular sete características geométricas. A classificação comparava essas características com exemplos conhecidos de três configurações estáticas: mão aberta, punho e pinça. Em um conjunto próprio de 100 amostras, o método leave-one-out classificou corretamente 99 delas. O resultado demonstrou viabilidade nesse cenário controlado, sem representar capacidade de reconhecimento de Libras.",
+        "No PWA, o classificador da PoC não foi portado. O laboratório usa MediaPipe Tasks Vision auto-hospedado, processamento local, landmarks e orientação experimental de posição e estabilidade. Configurado para até duas mãos, ele compartilha o modelo da PoC, mas realiza prática assistida — não classificação de sinais.",
+        "A identidade Constelação transformou a topologia dos 21 landmarks em linguagem visual, conectando mão tridimensional e narrativa cinematográfica. É uma metáfora da tecnologia, não um sinal de Libras nem demonstração de compreensão linguística.",
+        "A experiência offline foi mantida propositalmente limitada: manifest, service worker e fallback autocontido existem, mas não há aprendizagem offline completa nem sincronização offline de progresso.",
+      ],
       result:
-        "MVP publicado com landing, plataforma, release versionada e evidências públicas do produto. O projeto continua em evolução, com conteúdo pedagógico e funcionalidades experimentais claramente sinalizados.",
+        "A primeira versão pública do Sinaliza — release v0.1.0 — foi lançada em 30 de novembro de 2026, com landing, plataforma educacional, documentação e vídeo de apresentação. A estrutura curricular reúne 2 trilhas, 12 módulos e 58 lições planejadas, enquanto a Biblioteca Cultural disponibiliza 2 fichas documentais. A suíte unitária do PWA executou 888 testes com sucesso, resultado que evidencia a base técnica sem representar cobertura ou homologação integral.",
+      currentState:
+        "O Sinaliza está em estágio inicial. A estrutura curricular está implementada, mas nenhuma lição pedagógica foi oficialmente publicada na release; o conteúdo depende de validação especializada. Autenticação e persistência existem como infraestrutura, com validações integradas ainda pendentes. O laboratório permanece experimental, sem reconhecimento linguístico, e pretendo continuar evoluindo o projeto.",
+      limitations: [
+        "Não há validação formal por especialistas, professores, instituições ou comunidade surda; preparação e pesquisa bibliográfica não equivalem a aprovação.",
+        "A experiência guiada é demonstrativa e não registra progresso pedagógico.",
+        "O laboratório é experimental: o processamento foi implementado para ocorrer localmente no navegador, mas a experiência com mãos reais e diferentes condições de câmera ainda precisa de validação mais ampla.",
+        "O fallback offline é limitado, e instalação ou comportamento homologado em todos os dispositivos não foi comprovado.",
+      ],
       learnings: [
-        "Construir produto exige alinhar tecnologia, comunicação e limites do que a solução realmente entrega.",
-        "Em funcionalidades experimentais, clareza sobre limitações é parte da experiência — não uma ressalva escondida.",
+        "Transformar experimentação em produto exige separar viabilidade, protótipo e o que o produto realmente entrega.",
+        "Classificação geométrica de mãos não é reconhecimento linguístico; nomear esse limite melhora tanto a honestidade quanto a arquitetura.",
+        "Requisitos pedagógicos e culturais podem virar regras de software, como publicação fail-closed, revisões versionadas e controle de direitos.",
+        "Em prazo curto, escopo bem comunicado vale mais que uma lista ampla de funcionalidades incompletas.",
+      ],
+      future: [
+        "Validar e publicar conteúdo pedagógico preservando evidências de revisão e consentimentos de mídia.",
+        "Ampliar as experiências educacionais sem transformar demonstrações em promessas de aprendizagem comprovada.",
+        "Amadurecer laboratório, validações integradas de autenticação/progresso e a distinção entre experimentação e uso real.",
       ],
     },
     color: "#6957e8",
     tagline:
-      "Plataforma de aprendizagem de Libras que combina trilhas, prática guiada e experimentação com visão computacional.",
-    role: "Produto e desenvolvimento individual",
+      "Plataforma de aprendizagem de Libras em estágio inicial, com trilhas estruturadas, prática interativa e laboratório experimental de mãos.",
+    role: "Produto, engenharia e experimentação individual",
     period: "Nov/2026",
     imageUrl: "/sinaliza-cover.webp",
     gallery: [
@@ -237,13 +253,13 @@ export const projects: Project[] = [
       {
         url: "/sinaliza-landing.webp",
         caption:
-          "Landing page pública do Sinaliza, voltada à apresentação do produto.",
+          "Landing cinematográfica do Sinaliza, organizada como narrativa de apresentação do produto.",
       },
     ],
     description:
-      "Plataforma de aprendizagem de Libras desenvolvida individualmente para o HackBrasil 2026, com landing page, PWA, trilhas e laboratório experimental.",
+      "Plataforma de aprendizagem de Libras criada individualmente para o HackBrasil 2026, com PWA educacional, trilhas estruturadas e laboratório experimental de visão computacional.",
     fullDescription:
-      "O Sinaliza é uma plataforma de aprendizagem de Libras — não um tradutor automático nem um sistema completo de reconhecimento de sinais. Desenvolvido individualmente para o HackBrasil 2026, o MVP combina landing page, PWA instalável, autenticação, estrutura inicial de trilhas e um laboratório experimental que usa visão computacional como apoio à prática. As funcionalidades de visão computacional são experimentais e não representam compreensão linguística de Libras.",
+      "O Sinaliza é uma plataforma de aprendizagem de Libras em estágio inicial — não um tradutor automático, curso completo ou sistema validado de reconhecimento linguístico. Criado individualmente para o HackBrasil 2026, o projeto combina landing cinematográfica, PWA com trilhas e exercícios, governança editorial para publicação responsável, autenticação/progresso e laboratório experimental de rastreamento de mãos executado localmente no navegador. A release inicial evidencia uma base técnica e de produto em evolução, com conteúdo pedagógico oficial ainda em preparação.",
     tags: [
       "Next.js",
       "React",
@@ -253,46 +269,57 @@ export const projects: Project[] = [
       "PostgreSQL",
       "PWA",
       "MediaPipe",
+      "Three.js",
+      "OpenCV",
+      "Python",
     ],
     primaryLink: {
       label: "Conhecer o Sinaliza",
       url: "https://sinaliza-eta.vercel.app/",
+      type: "demo",
     },
     secondaryLink: {
       label: "Abrir plataforma",
       url: "https://sinaliza-pwa.vercel.app/",
+      type: "demo",
     },
     evidenceLinks: [
       {
         label: "Repositório",
         url: "https://github.com/galesTV/sinaliza",
+        type: "repository",
       },
       {
         label: "Release v0.1.0",
         url: "https://github.com/galesTV/sinaliza/releases/tag/v0.1.0",
+        type: "release",
       },
       {
         label: "PoC de visão computacional",
         url: "https://github.com/galesTV/sinaliza-poc",
+        type: "poc",
       },
       {
-        label: "Pitch oficial",
+        label: "Vídeo oficial",
         url: "https://youtu.be/W68F_DgpadM",
+        type: "video",
       },
     ],
     features: [
-      "Landing page pública para apresentar proposta, contexto e acesso à plataforma",
-      "PWA instalável com navegação por trilhas, exploração e laboratório",
-      "Autenticação e persistência de dados com Supabase/PostgreSQL",
-      "Laboratório experimental com MediaPipe executado localmente no navegador",
-      "Release v0.1.0 publicada como evidência de entrega do MVP",
+      "Landing cinematográfica em cinco atos, com identidade Constelação e apresentação visual do produto",
+      "PWA educacional com 2 trilhas estruturadas, 12 módulos e 58 lições planejadas",
+      "Motor de lições e exercícios, experiência guiada demonstrativa e Biblioteca Cultural",
+      "Governança editorial fail-closed para conteúdo pedagógico e cultural",
+      "Autenticação, persistência de progresso, manifest instalável e fallback offline autocontido",
+      "Laboratório experimental com MediaPipe local, landmarks e orientação de posicionamento/estabilidade",
     ],
     architecture: [
-      "Next.js, React, TypeScript e Tailwind CSS na experiência web",
-      "Supabase Auth e PostgreSQL para autenticação e persistência",
-      "Service worker e recursos de PWA para experiência instalável e cache",
-      "MediaPipe no navegador para experimentos com landmarks da mão, sem envio de vídeo ao backend",
-      "Python restrito à PoC separada de visão computacional, não à arquitetura principal do produto",
+      "Duas aplicações Next.js independentes no mesmo repositório: landing de apresentação e PWA educacional",
+      "React, TypeScript e Tailwind CSS; Three.js na narrativa visual da landing",
+      "Supabase Auth e PostgreSQL com migrations, RLS e persistência local/remota de progresso",
+      "Service worker deliberadamente limitado a fallback offline autocontido, sem interceptar rotas autenticadas",
+      "MediaPipe Tasks Vision 0.10.21 auto-hospedado no PWA, com processamento local no navegador e até duas mãos configuradas",
+      "PoC separada em Python/OpenCV, mantida como experimento técnico inicial e não como pipeline classificador do produto web",
     ],
   },
   {
