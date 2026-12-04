@@ -500,74 +500,106 @@ export const projects: Project[] = [
     title: "FinWise",
     featured: true,
     contextLabel: "TCC · Mobile / Backend",
-    contribution:
-      "Responsável por todo o backend e apoio no frontend na reta final.",
+    contribution: "Liderança de equipe, desenvolvimento backend e integração mobile.",
+    galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "O FinWise foi meu projeto de TCC e nasceu da necessidade de tornar o controle financeiro pessoal mais organizado e acessível. A proposta é ajudar o usuário a registrar e entender sua vida financeira sem depender de integrações bancárias.",
+        "O FinWise foi desenvolvido em 2025 como TCC do técnico em Desenvolvimento de Sistemas da ETEC de Guarulhos, com orientação do professor Jefferson Riper da Silva. A ideia nasceu de um brainstorm da equipe e virou uma solução para organizar finanças pessoais. O planejamento começou aproximadamente entre março e abril; o desenvolvimento avançou no repositório de junho a dezembro, quando o projeto foi apresentado e encerrado.",
       problem:
-        "Muitas pessoas registram gastos de forma dispersa ou deixam de acompanhar o próprio orçamento por falta de uma experiência simples para organizar transações, categorias, metas e histórico.",
-      role: "Fui líder do projeto e cuidei de todo o backend do aplicativo. Na reta final do TCC, também ajudei o time em algumas partes do frontend para fechar a integração e o produto.",
-      decisions: [
-        "Node.js, Express e TypeScript estruturaram o backend e suas rotas.",
-        "Firebase Auth e Firestore foram usados para autenticação e persistência dos dados.",
-        "A API foi organizada por responsabilidades para manter autenticação, usuários, categorias e transações separadas.",
-      ],
-      challenges: [
-        "Construir um backend que atendesse diferentes fluxos do aplicativo mobile sem deixar a regra de negócio espalhada pelo frontend.",
-        "Manter a experiência simples para um público que pode ter pouca familiaridade com organização financeira.",
-      ],
+        "Em abril de 2025, a equipe realizou uma pesquisa exploratória online com 102 participantes, nove perguntas objetivas e maioria menor de 18 anos. Os resultados indicaram 51% de relatos de gastos impulsivos, 37,3% de dificuldade para manter rotina e 36,3% de participantes que não organizavam seu dinheiro. Esse recorte inicial — não uma amostra representativa nem prova de eficácia — orientou o foco em registro, visualização e planejamento.",
+      contribution:
+        "Em uma equipe de seis integrantes, atuei na liderança, no backend e na integração final entre API e aplicativo mobile. Eu dividia tarefas, acompanhava entregas e ajudava conforme a necessidade. Também implementei o cofrinho, criei cache para reduzir leituras ao Firebase na tela inicial e ajustei gráficos e outros fluxos na reta final. Breno concentrou-se no site institucional, Luiz no frontend mobile, Sofia no design/Figma, Laura em integração e documentação, e Marcela em documentação, com colaboração entre as áreas quando necessário.",
       solution:
-        "O aplicativo combina um backend próprio com Firebase para autenticação e dados, enquanto o frontend em React Native consome as rotas para oferecer categorias, histórico de transações, metas e organização do orçamento.",
+        "A solução combinou aplicativo mobile em React Native/Expo, API REST e site institucional independente. O produto incluiu autenticação, onboarding, transações, categorias, carteira, histórico, calendário, gráficos, metas, cofrinho, lembretes e tema claro/escuro. Os recursos não tinham a mesma maturidade: o cofrinho era local, as notificações predominantemente locais e reativas, e o site não era uma versão web funcional do aplicativo.",
+      decisions: [
+        "Escolhi Node.js, Express e TypeScript porque eram tecnologias familiares. Aprendi Firebase durante o projeto; a API ficou em camadas leves de rotas, controllers, middlewares e serviços — uma estrutura simples para o momento, que eu organizaria de outra forma hoje.",
+        "A autenticação usava Firebase Auth. Nas rotas protegidas, o backend verificava o ID token e algumas operações checavam propriedade do recurso, sem que todos os fluxos estivessem integrados ou a segurança fosse formalmente comprovada.",
+        "Implementei um fluxo de depósito em metas que reúne a atualização do saldo, o progresso do objetivo e o registro no extrato em um batch atômico do Firestore. Antes da escrita, a API verificava existência, propriedade, saldo e limite da meta. O batch agrupa as escritas, mas não protege as leituras anteriores com isolamento validado.",
+        "A integração mobile conectou telas à API, mas o acesso ficou híbrido: backend, SDK Firebase direto e armazenamento local. Implementei cache no cliente para evitar leituras repetidas ao Firebase na tela inicial; também havia retry em algumas chamadas, sem medição de impacto na época.",
+        "A modelagem reuniu usuários, transações, categorias, objetivos e lembretes no Firestore; os diagramas acadêmicos nem sempre representam o modelo final persistido.",
+      ],
       result:
-        "Um produto de TCC com backend desenvolvido integralmente por mim e uma experiência mobile pensada para transformar registros financeiros em uma rotina de organização.",
+        "O FinWise foi apresentado como TCC em 5 de dezembro de 2025, demonstrado na feira em 12 de dezembro e apresentado na FECEG em 2025 representando a ETEC. A equipe fez testes manuais e distribuiu o APK por QR code. A documentação acadêmica reuniu pesquisa, requisitos, diagramas e interfaces em 150 páginas.",
+      currentState:
+        "O projeto foi concluído como TCC e não possui manutenção ativa nem retomada definida.",
+      limitations: [
+        "Operações financeiras comuns atualizavam o saldo em operações sequenciais no cliente, sem fronteira transacional completa.",
+        "O depósito em metas usa batch atômico nas escritas, mas não protege igualmente as validações anteriores contra concorrência.",
+        "O acesso ficou dividido entre API, SDK Firebase e armazenamento local, sem separação consistente.",
+        "O cofrinho usava AsyncStorage e não tinha sincronização remota verificada.",
+        "O projeto não tinha suíte automatizada ou CI; modelagem e consistência financeiras seriam reavaliadas.",
+      ],
       learnings: [
-        "Liderar um projeto também significa manter as decisões técnicas alinhadas ao que o usuário realmente precisa.",
-        "Backend e produto precisam evoluir juntos: uma API bem estruturada só é útil quando simplifica a experiência de quem usa o sistema.",
+        "Liderar exigiu dividir trabalho, acompanhar entregas e transformar partes separadas em um produto apresentável.",
+        "O projeto mostrou que regras financeiras precisam de fronteiras claras de consistência; funcionar em demonstração não elimina fragilidades de concorrência e modelagem.",
+        "Se começasse o FinWise novamente, escolheria outra stack e desenvolveria com mais cuidado. Hoje reconheço decisões e erros que passaram despercebidos por falta de experiência — e isso também faz parte da evolução técnica que o projeto representa.",
+      ],
+      future: [
+        "Reavaliar stack, modelagem e fronteiras transacionais antes de qualquer retomada.",
+        "Separar com clareza as responsabilidades entre API, acesso direto ao Firebase e armazenamento local.",
+        "Criar testes automatizados e uma estratégia de distribuição mais adequada caso o produto volte a evoluir.",
       ],
     },
     color: "#eab308",
     tagline:
-      "Aplicativo mobile de gestão financeira pessoal desenvolvido como Trabalho de Conclusão de Curso (TCC) na ETEC de Guarulhos, focado em simplicidade, orçamentos e relatórios em tempo real.",
-    role: "Líder do Projeto / Desenvolvedor Backend & Banco de Dados",
+      "Aplicativo mobile de organização financeira desenvolvido em equipe como TCC da ETEC de Guarulhos, com API REST, Firebase e integração mobile.",
+    role: "Liderança, backend e integração mobile",
     period: "2025",
     imageUrl: "/finwise-logo.png",
     gallery: [
       {
         url: "/finwise.png",
         caption:
-          "Demonstração do aplicativo mobile FinWise e visualização das telas de controle financeiro.",
+          "Tela inicial do FinWise com saldo, categorias de pagamento e gráfico de despesas em uma apresentação demonstrativa do aplicativo.",
+      },
+      {
+        url: "/finwise-apresentacao-final.webp",
+        caption:
+          "Equipe do FinWise ao final da apresentação do TCC, com o encerramento do projeto exibido ao fundo.",
+      },
+      {
+        url: "/finwise-feira-tcc.webp",
+        caption:
+          "Equipe no estande do FinWise durante a feira de TCC da ETEC de Guarulhos, com pôster e demonstração do aplicativo.",
+      },
+      {
+        url: "/finwise-feceg.webp",
+        caption:
+          "Apresentação do FinWise ao público durante a participação da equipe na FECEG em 2025.",
       },
     ],
     description:
-      "Aplicativo mobile de controle financeiro pessoal com análise de gastos, metas de economia e orçamentos.",
+      "Aplicativo mobile de organização financeira pessoal desenvolvido em equipe como TCC, com transações, categorias, metas e planejamento.",
     fullDescription:
-      "O Finwise é um aplicativo mobile desenvolvido para tornar o gerenciamento de finanças simples, acessível e robusto. Como responsável principal pela engenharia de Backend e Banco de Dados, estruturei a API REST com Node.js/Express e a modelagem NoSQL via Firebase Firestore. O sistema conta com autenticação segura (Firebase Auth + Bcrypt), rotas protegidas e estratégias de caching/persistência offline com AsyncStorage para otimizar chamadas à API. No suporte ao Frontend em React Native (Expo), atuei na integração das rotas, controle de estado com Context API e refinamentos de UI/UX.",
+      "O FinWise é um aplicativo mobile de organização financeira desenvolvido em 2025 como TCC do curso técnico em Desenvolvimento de Sistemas da ETEC de Guarulhos. Em uma equipe de seis integrantes, atuei na liderança, no backend em Node.js/Express/TypeScript e na integração final entre API e aplicativo React Native/Expo. O produto combinou autenticação, transações, categorias, carteira, histórico, gráficos, metas, cofrinho e lembretes, com Firebase Auth e Firestore. Hoje o projeto é apresentado como uma etapa anterior da minha formação: uma entrega colaborativa relevante, com limitações técnicas reconhecidas e aprendizados que influenciaram projetos posteriores.",
     tags: [
       "Node.js",
       "Express",
       "TypeScript",
       "React Native",
       "Expo",
-      "Firebase Firestore",
       "Firebase Auth",
+      "Cloud Firestore",
       "REST API",
       "AsyncStorage",
     ],
-    liveUrl: "https://finwise-orcin.vercel.app/",
     features: [
-      "Autenticação e Segurança com Firebase Auth, tokens de sessão e Bcrypt",
-      "Dashboard Interativo com atualização do saldo em tempo real e gráficos de gastos",
-      "Gestão completa de transações com categorização e filtros avançados",
-      "Metas Financeiras e 'Cofrinho Virtual' com acompanhamento visual de progresso",
-      "Planejamento de orçamento mensal com notificações de limites próximos",
-      "Extrato detalhado e balanço periódico (diário, semanal, mensal e anual)",
+      "Cadastro, autenticação e onboarding com perfil e modelos de planejamento",
+      "Registro de receitas e despesas com categorias e subcategorias personalizadas",
+      "Carteira, saldo, histórico com busca e filtros, calendário e gráficos",
+      "Objetivos financeiros com depósito em metas e registro no extrato",
+      "Cofrinho/reserva com dados locais e acompanhamento de progresso",
+      "Lembretes e notificações predominantemente locais e reativas",
+      "Tema claro e escuro",
     ],
     architecture: [
-      "API REST modular construída em Node.js com Express e validação de segurança",
-      "Banco de Dados NoSQL com Firebase Firestore para dados em tempo real",
-      "Estratégia de cache local com AsyncStorage / localStorage",
-      "App Cross-Platform com React Native, Expo, Context API e Styled Components",
+      "Aplicativo mobile cross-platform em React Native e Expo",
+      "API REST em Node.js, Express e TypeScript organizada em rotas, controllers, middlewares e serviços",
+      "Firebase Auth no cliente e verificação de ID token nas rotas protegidas do backend",
+      "Cloud Firestore para usuários, transações, categorias, objetivos e lembretes",
+      "Arquitetura híbrida de acesso a dados: API, SDK Firebase direto e armazenamento local",
+      "AsyncStorage para preferências e dados locais, incluindo a meta do cofrinho/reserva",
+      "Site institucional independente, sem equivalência funcional ao aplicativo",
     ],
   },
   {
