@@ -326,173 +326,206 @@ export const projects: Project[] = [
     slug: "furafila-digital",
     title: "FuraFila Digital",
     color: "#ffba80",
+    contextLabel: "Projeto acadêmico · Full-stack / Backend",
+    contribution: "Liderança de equipe, desenvolvimento backend e integração de sistemas.",
+    galleryPlacement: "afterSolution",
+    caseStudy: {
+      context:
+        "O FuraFila Digital foi desenvolvido em grupo na FATEC Itaquera, em Engenharia de Software I, durante o primeiro semestre de 2026. A proposta nasceu de um problema observado na cantina da instituição: o intervalo concentrava os alunos em filas, reduzindo o tempo disponível para comprar e consumir os alimentos.",
+      problem:
+        "A cantina dependia de um fluxo presencial e imediato, no qual o aluno escolhia, pagava e aguardava o pedido no mesmo momento. Para a equipe, a oportunidade era permitir pedidos antecipados e organizar melhor o atendimento, sem transformar o projeto acadêmico em uma solução comercial.",
+      role:
+        "Atuei como líder do projeto, responsável por todo o backend e pelo apoio à integração do frontend. Também acompanhei a divisão de tarefas com a equipe: Cauê e Isabelly no frontend, Gustavo na integração e Nicolas no banco de dados, com colaboração entre as áreas durante a entrega.",
+      solution:
+        "A solução combinou páginas em HTML, CSS e JavaScript com uma API em Node.js e Express. A modelagem relacional de usuários, produtos, pedidos e itens foi construída com Nicolas; no backend, implementei rotas, controllers e consultas para cadastro e login com bcrypt, upload de imagens com Multer, carrinho, checkout, histórico de pedidos e painel administrativo de status.",
+      decisions: [
+        "Separar rotas e controllers para organizar os fluxos de alunos, administradores, produtos e pedidos.",
+        "Utilizar uma transação MySQL no checkout para agrupar a criação do pedido e de seus itens, com commit apenas após as escritas e rollback em caso de falha.",
+        "Manter a carteira digital como regra interna da aplicação, com movimentação de saldo confirmada no fluxo implementado, sem representar pagamento bancário ou integração financeira real.",
+      ],
+      challenges: [
+        "Conciliar liderança, implementação backend e integração com um frontend desenvolvido por outras pessoas dentro do prazo acadêmico.",
+        "Transformar regras simples de cantina em fluxos consistentes sem adicionar complexidade que a equipe não conseguiria entregar.",
+      ],
+      result:
+        "O projeto foi apresentado e avaliado academicamente, com demonstração dos fluxos principais de cadastro, pedidos e acompanhamento administrativo. Ele não teve utilização externa; o deploy histórico foi pausado depois da entrega.",
+      limitations: [
+        "A transação protege especificamente a criação do pedido e de seus itens; ela não deve ser generalizada para todas as operações financeiras nem interpretada como garantia avançada de concorrência.",
+        "Para uma eventual utilização real, eu revisaria os mecanismos de autenticação, autorização e consistência das operações de saldo.",
+      ],
+      currentState:
+        "O projeto permanece como registro acadêmico e técnico da equipe. O deploy histórico está pausado e não é apresentado como demonstração funcional.",
+      learnings: [
+        "Liderar um projeto exigiu equilibrar direção técnica, acompanhamento da equipe e responsabilidade direta pela implementação.",
+        "Aprendi a importância de modelar regras de negócio antes de integrar interface, API e banco de dados.",
+      ],
+    },
     tagline:
-      "Sistema desenvolvido para otimizar o tempo de espera em filas de cantina, integrando painel administrativo, rotas de pedidos e banco de dados relacional.",
-    role: "Desenvolvedor Full-Stack",
+      "Sistema acadêmico para pedidos antecipados em cantina escolar, com carrinho, carteira digital e painel administrativo.",
+    role: "Líder de projeto / Back-end",
     period: "2026",
     imageUrl: "/furafila-logo.png",
     gallery: [
       {
         url: "/furafila-aluno.png",
-        caption:
-          "Print com demonstração da interface do aluno no sistema FuraFila Digital.",
+        caption: "Interface demonstrativa do aluno no FuraFila Digital.",
       },
       {
         url: "/furafila-aluno-carrinho.png",
-        caption:
-          "Print com demonstração do carrinho de pedidos no sistema FuraFila Digital.",
-      },
-      {
-        url: "/furafila-aluno-pedidos.png",
-        caption:
-          "Print com demonstração dos pedidos do aluno no sistema FuraFila Digital.",
-      },
-      {
-        url: "/furafila-admin.png",
-        caption:
-          "Print com demonstração da interface do administrador no sistema FuraFila Digital.",
+        caption: "Carrinho de pedidos em demonstração do fluxo do aluno.",
       },
       {
         url: "/furafila-admin-painel.png",
-        caption:
-          "Print com demonstração do painel de pedidos ativos no sistema FuraFila Digital.",
+        caption: "Painel administrativo com pedidos ativos em demonstração.",
       },
     ],
     description:
-      "Plataforma Web Full-Stack para gestão e pedidos antecipados em cantinas escolares.",
+      "Plataforma web acadêmica para organizar pedidos antecipados em uma cantina escolar.",
     fullDescription:
-      "Desenvolvido em grupo para atender a demanda de agilidade no ambiente escolar. O projeto abrange desde o fluxo de autenticação até o acompanhamento do status do pedido no painel do administrador.",
-    tags: ["Node.js", "JavaScript", "MySQL", "HTML5/CSS3", "Express"],
+      "Desenvolvido em equipe na FATEC Itaquera, o FuraFila Digital propunha reduzir a espera no intervalo por meio de pedidos antecipados. Atuei como líder e backend, implementando API, regras de pedidos, integração com MySQL e apoio à conexão com o frontend.",
+    tags: ["Node.js", "Express", "MySQL", "JavaScript", "HTML5/CSS3"],
     frontendRepo: "https://github.com/galesTV/furafila-digital",
     features: [
-      "Painel administrativo para gestão do cardápio e estoque",
-      "Interface responsiva para pedidos rápidos de alunos",
-      "Inscrição de rotas server-side com Node.js e Express",
-      "Modelagem e consultas personalizadas em MySQL",
+      "Cadastro e login de alunos e administradores com senhas protegidas por bcrypt",
+      "Cardápio com produtos, categorias, preços e upload de imagens",
+      "Carrinho, checkout e histórico de pedidos",
+      "Painel administrativo para acompanhar e atualizar status",
+      "Carteira digital interna com movimentação de saldo",
+    ],
+    architecture: [
+      "Frontend estático em HTML, CSS e JavaScript consumindo a API",
+      "API Node.js/Express organizada em rotas e controllers",
+      "Persistência relacional em MySQL com pool mysql2",
+      "Transação no checkout para pedido e itens, com commit/rollback",
     ],
   },
   {
     slug: "copa-do-mundo",
     title: "Copa do Mundo",
     color: "#0c38be",
+    contextLabel: "Projeto acadêmico · Frontend",
+    contribution: "Desenvolvimento frontend, álbum digital e lógica de simulação.",
+    galleryPlacement: "afterSolution",
+    caseStudy: {
+      context:
+        "Projeto desenvolvido em dupla na disciplina Desenvolvimento Web I da FATEC Itaquera, em maio de 2026, a partir da atividade Álbum Digital da Copa do Mundo — Tecnologia, Cultura e Experiência Interativa. O desafio propunha transformar um álbum tradicional de figurinhas em uma experiência web informativa e interativa.",
+      problem:
+        "A atividade propunha combinar conteúdo, navegação, elementos visuais e gamificação. Optamos por organizar os dados e as interações diretamente no frontend, mantendo a experiência compreensível em diferentes páginas.",
+      role:
+        "Fiquei responsável pelo álbum de figurinhas e pelas páginas de simulação. Entre as funcionalidades do projeto, o álbum, o simulador e a escalação foram as que mais gostei de explorar.",
+      solution:
+        "Implementamos um site multipágina com HTML, CSS e JavaScript. O álbum usa localStorage para preservar figurinhas no navegador; o simulador organiza grupos, classificação e mata-mata com lógica local; a escalação consome uma API esportiva como funcionalidade coletiva; quiz e conteúdo histórico completam a navegação.",
+      result:
+        "A entrega consolidou fundamentos de manipulação do DOM, estado local, organização de dados e interatividade. Não houve backend, persistência remota ou deploy público.",
+      learnings: [
+        "Aprendi a transformar regras aparentemente simples em estados e fluxos de interface consistentes.",
+        "O projeto reforçou que interatividade depende tanto de lógica quanto de organização clara das informações.",
+      ],
+    },
     tagline:
-      "Projeto sobre a Copa do Mundo de 2026, com direito a álbum de figurinhas, histórico das copas, escalação de jogadores, quiz interativo e simulador da copa.",
+      "Álbum digital interativo da Copa do Mundo com simulador, escalação, quiz e conteúdo histórico.",
     role: "Desenvolvedor Front-End",
     period: "2026",
     imageUrl: "/copa-do-mundo.png",
     gallery: [
       {
         url: "/copa-do-mundo.png",
-        caption:
-          "Print com demonstração da página inicial do projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-pais1.png",
-        caption:
-          "Print com demonstração da página de informações sobre o país participante no projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-pais2.png",
-        caption:
-          "Print com demonstração da página de informações sobre o país participante no projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-pais3.png",
-        caption:
-          "Print com demonstração da página de informações sobre o país participante no projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-linha.png",
-        caption:
-          "Print com demonstração da linha do tempo das copas do mundo no projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-quiz.png",
-        caption:
-          "Print com demonstração do quiz interativo no projeto sobre a Copa do Mundo de 2026.",
+        caption: "Página inicial do álbum digital da Copa do Mundo.",
       },
       {
         url: "/copa-do-mundo-escalacao.png",
-        caption:
-          "Print com demonstração da escalação de jogadores no projeto sobre a Copa do Mundo de 2026.",
+        caption: "Tela de escalação desenvolvida como parte coletiva do projeto.",
       },
       {
         url: "/copa-do-mundo-simulador1.png",
-        caption:
-          "Print com demonstração do simulador da copa do mundo no projeto sobre a Copa do Mundo de 2026.",
-      },
-      {
-        url: "/copa-do-mundo-simulador2.png",
-        caption:
-          "Print com demonstração do simulador da copa do mundo no projeto sobre a Copa do Mundo de 2026.",
+        caption: "Simulador da Copa com grupos e fase eliminatória.",
       },
     ],
     description:
-      "Projeto Front-End desenvolvido para a matéria de Desenvolvimento Web da Fatec Itaquera sobre a Copa do Mundo de 2026, incluindo álbum de figurinhas, histórico das copas, escalação de jogadores, quiz interativo e simulador da copa.",
+      "Projeto frontend acadêmico sobre a Copa do Mundo de 2026, com álbum digital, simulador, escalação, quiz e histórico.",
     fullDescription:
-      "O projeto foi desenvolvido com foco em design responsivo e interatividade, utilizando tecnologias modernas para criar uma experiência envolvente para os usuários, permitindo explorar informações sobre a Copa do Mundo de 2026 de forma divertida e educativa. Para o álbum de figurinhas, foi utilizado o conceito de localStorage para armazenar as figurinhas coletadas pelos usuários, proporcionando uma experiência personalizada e interativa. Na escalação, foi usado a API thesportsdb para obter informações sobre os jogadores e suas estatísticas, garantindo dados atualizados e precisos. No simulador da copa do mundo, foi implementado um sistema de simulação dos resultados, permitindo que os usuários possam prever os resultados dos jogos e acompanhar o desempenho das equipes ao longo do torneio e prevendo o campeão da copa.",
+      "Desenvolvido em dupla para Desenvolvimento Web I, o projeto explora fundamentos de HTML, CSS e JavaScript em uma experiência interativa sobre a Copa. Minha contribuição concentrou-se no álbum digital e na lógica de simulação.",
     tags: ["HTML5", "CSS3", "JavaScript"],
-    frontendRepo: "https://github.com/galesTV/copa-do-mundo",
+    primaryLink: {
+      label: "Código-fonte",
+      url: "https://github.com/galesTV/copa-do-mundo",
+      type: "repository",
+    },
     features: [
-      "Design responsivo e interativo",
-      "Álbum de figurinhas com localStorage",
-      "Escalação de jogadores com API thesportsdb",
-      "Quiz interativo sobre a copa do mundo",
-      "Simulador da copa do mundo com previsão de resultados",
+      "Álbum digital com persistência local via localStorage",
+      "Simulador com grupos, classificação e mata-mata",
+      "Escalação com consumo de API esportiva, desenvolvida coletivamente",
+      "Quiz e conteúdo histórico sobre Copas",
+    ],
+    architecture: [
+      "Site multipágina sem framework",
+      "Estado do álbum preservado no navegador com localStorage",
+      "Lógica local de simulação e dados estáticos complementares",
+      "Consumo pontual da API TheSportsDB na funcionalidade coletiva de escalação",
     ],
   },
   {
     slug: "lendas-nacionais",
     title: "Lendas Nacionais",
     color: "#b80000",
+    contextLabel: "Projeto acadêmico · Frontend",
+    contribution: "Desenvolvimento frontend e curadoria de conteúdo interativo.",
+    galleryPlacement: "afterSolution",
+    caseStudy: {
+      context:
+        "Projeto desenvolvido em dupla na disciplina Desenvolvimento Web I da FATEC Itaquera, no primeiro semestre de 2026. A atividade propunha biografias modernas e interativas de um atleta e uma artista, reunindo curiosidades, linha do tempo, modais, quiz e conteúdo multimídia.",
+      problem:
+        "O desafio era organizar conteúdo biográfico em uma navegação mais envolvente usando apenas fundamentos web. As personalidades escolhidas foram Roberto Rivellino e Sônia Braga; escolhi Rivellino por ser torcedor do Corinthians.",
+      role:
+        "Fiquei responsável pela seção dedicada a Rivellino, desde a seleção e organização do conteúdo até a implementação da interface.",
+      solution:
+        "Construímos um site estático em HTML, CSS e JavaScript com páginas de curiosidades, galeria, multimídia, cronologia e quiz. O JavaScript controla alternância de conteúdo, modais, perguntas e navegação entre os perfis.",
+      result:
+        "O projeto consolidou fundamentos de estrutura semântica, estilização, manipulação do DOM e organização editorial de conteúdo. Não há backend, API ou deploy público.",
+      learnings: [
+        "Aprendi que conteúdo simples também exige hierarquia, ritmo e navegação claros.",
+        "A atividade fortaleceu minha base em JavaScript antes de projetos mais complexos.",
+      ],
+    },
     tagline:
-      "Projeto sobre Roberto Rivelino e Sônia Braga, com direito a curiosidades, momentos marcantes, vídeos, linha do tempo e quiz interativo.",
+      "Experiência web introdutória sobre Roberto Rivellino e Sônia Braga, com curiosidades, linha do tempo, multimídia e quiz.",
     role: "Desenvolvedor Front-End",
     period: "2026",
     imageUrl: "/lendas-nacionais.png",
     gallery: [
       {
         url: "/lendas-nacionais.png",
-        caption:
-          "Print com demonstração da página inicial do projeto sobre Roberto Rivelino e Sônia Braga.",
-      },
-      {
-        url: "/lendas-nacionais1.png",
-        caption:
-          "Print com demonstração da página de curiosidades de Rivelino no projeto sobre Roberto Rivelino e Sônia Braga.",
-      },
-      {
-        url: "/lendas-nacionais2.png",
-        caption:
-          "Print com demonstração da página de curiosidades de Sônia Braga no projeto sobre Roberto Rivelino e Sônia Braga.",
-      },
-      {
-        url: "/lendas-nacionais-multimidia.png",
-        caption:
-          "Print com demonstração da página de multimídia do projeto sobre Roberto Rivelino e Sônia Braga.",
+        caption: "Página inicial do projeto Lendas Nacionais.",
       },
       {
         url: "/lendas-nacionais-cronologia.png",
-        caption:
-          "Print com demonstração da página de linha do tempo do projeto sobre Roberto Rivelino e Sônia Braga.",
+        caption: "Linha do tempo interativa das personalidades apresentadas.",
       },
       {
         url: "/lendas-nacionais-quiz.png",
-        caption:
-          "Print com demonstração da página de quiz do projeto sobre Roberto Rivelino e Sônia Braga.",
+        caption: "Quiz interativo sobre Rivellino e Sônia Braga.",
       },
     ],
     description:
-      "Projeto Front-End desenvolvido para apresentar informações sobre Roberto Rivelino e Sônia Braga, incluindo curiosidades, momentos marcantes, vídeos, linha do tempo e quiz interativo.",
+      "Projeto frontend acadêmico sobre Roberto Rivellino e Sônia Braga, com conteúdo cultural e interações em JavaScript.",
     fullDescription:
-      "O projeto foi desenvolvido para a matéria de Desenvolvimento Web na Fatec Itaquera, com foco em design responsivo e interatividade, utilizando tecnologias modernas para criar uma experiência envolvente para os usuários.",
+      "Desenvolvido em dupla para Desenvolvimento Web I, o Lendas Nacionais apresenta biografias interativas de Roberto Rivellino e Sônia Braga. Contribuí principalmente na parte de Rivellino, com implementação frontend e curadoria de conteúdo.",
     tags: ["HTML5", "CSS3", "JavaScript"],
-    frontendRepo: "https://github.com/galesTV/lendas-nacionais",
+    primaryLink: {
+      label: "Código-fonte",
+      url: "https://github.com/galesTV/lendas-nacionais",
+      type: "repository",
+    },
     features: [
-      "Design responsivo e interativo",
-      "Quiz interativo sobre os artistas",
+      "Curiosidades e conteúdo biográfico organizado por personalidade",
       "Linha do tempo com momentos marcantes",
-      "Integração de vídeos e curiosidades",
+      "Quiz interativo",
+      "Modais, navegação por abas e conteúdo multimídia",
+    ],
+    architecture: [
+      "Site multipágina sem framework",
+      "HTML e CSS para estrutura e apresentação",
+      "JavaScript para manipulação do DOM, quiz, modais e alternância de conteúdo",
     ],
   },
   {
@@ -605,131 +638,175 @@ export const projects: Project[] = [
   {
     slug: "fala-fatec",
     title: "Fala Fatec",
-    contextLabel: "Hackathon · Team project",
-    contribution: "Backend do site e colaboração no frontend na reta final.",
+    contextLabel: "Hackathon · Backend / API Core",
+    contribution: "Desenvolvimento da API Core, integração web e apresentação do produto.",
+    galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "Criado durante o Hackathon da FATEC Itaquera, em 26/09/2026, para enfrentar a dispersão de informações acadêmicas entre diferentes canais. A proposta foi concentrar comunicados, aulas, provas, eventos e orientação por IA em uma experiência acessível pelo WhatsApp.",
+        "O Fala Fatec foi criado no primeiro Hackathon de Programação da FATEC Itaquera, realizado em 26 de setembro de 2026. Foi meu primeiro hackathon: o evento reuniu oito horas de atividades, enquanto o MVP foi desenvolvido em um ciclo intensivo de quatro horas por uma equipe de quatro integrantes.",
       problem:
-        "Os alunos tinham dificuldade para encontrar informações acadêmicas importantes porque elas estavam espalhadas por diferentes canais e formatos.",
-      role: "Atuei no backend do site e colaborei com o frontend na reta final, trabalhando em equipe para integrar os fluxos de consulta e comunicação do MVP.",
+        "A equipe partiu da fragmentação das informações acadêmicas entre professores, estudantes, representantes e coordenação. A proposta era centralizar comunicados, aulas, provas, eventos e dúvidas em uma experiência multicanal, sem apresentar o MVP como solução institucional já implantada.",
+      role:
+        "Minha responsabilidade principal foi o backend e a API Core com Python e FastAPI. Também ajudei no frontend na reta final e participei do pitch. Thiago concentrou-se em WhatsApp, automação e contribuição backend; Cauê no frontend e UI; Lucas na liderança técnica, arquitetura, IA e pitch.",
+      solution:
+        "Implementei a base da API com FastAPI, SQLAlchemy e SQLite, incluindo schemas, endpoints REST, operações CRUD e consultas acadêmicas para comunicados, alunos, aulas, provas, eventos e sugestões. A API também incluiu autenticação de professores com JWT e documentação OpenAPI/Swagger. A proposta multicanal conectava esse núcleo ao portal web, ao bridge de WhatsApp e ao Gemini; no MVP, o frontend chegou a ser integrado e apresentado, enquanto a conexão completa entre todos os componentes ficou parcialmente implementada.",
       decisions: [
-        "FastAPI foi escolhido para construir uma API web enxuta e bem documentada.",
-        "OpenAPI/Swagger ajudou a manter claro o contrato entre o backend e os demais componentes.",
-        "A IA do Gemini foi posicionada como camada de interpretação e orientação, enquanto informações oficiais deveriam vir da API e dos comunicados.",
+        "Priorizar contratos HTTP simples e documentados para permitir desenvolvimento paralelo em poucas horas.",
+        "Separar informações acadêmicas oficiais, consultadas na API, das respostas generativas de IA.",
+        "Tratar o frontend integrado e apresentado como demonstração do MVP, não como prova de operação institucional completa.",
       ],
       challenges: [
-        "Fazer diferentes partes do MVP conversarem dentro do tempo limitado de um hackathon.",
-        "Manter uma separação clara entre respostas geradas por IA e informações acadêmicas oficiais.",
+        "Construir e integrar partes diferentes em quatro horas, sem perder a clareza das responsabilidades da equipe.",
+        "Aprender FastAPI durante o próprio hackathon enquanto implementava CRUD, schemas e conexão com banco de dados.",
       ],
-      solution:
-        "A API Core em FastAPI expõe os dados acadêmicos e recebe integrações do restante da solução. O projeto conecta essa API a uma bridge de WhatsApp e ao Google Gemini, permitindo que o usuário consulte informações pelo canal que já utiliza.",
       result:
-        "Um MVP funcional construído em equipe durante o hackathon, com 3º lugar entre 7 equipes e uma divisão clara de responsabilidades entre backend web, WhatsApp, IA e interface.",
+        "A equipe conquistou o terceiro lugar entre sete equipes. A distinção entre as oito horas do evento e as quatro horas dedicadas ao desenvolvimento ajuda a dimensionar o que foi possível construir. Para mim, foi uma experiência intensa, cansativa, divertida e marcante.",
+      limitations: [
+        "A integração multicanal permaneceu uma proposta implementada parcialmente no MVP, sem funcionamento integrado completo comprovado.",
+      ],
+      currentState:
+        "O projeto permanece como MVP de hackathon e registro de aprendizado, sem manutenção ativa conhecida.",
       learnings: [
-        "Em um projeto curto, contratos claros entre componentes ajudam a equipe a avançar sem bloquear uns aos outros.",
-        "Integração é tão importante quanto código quando o produto depende de vários serviços.",
+        "Organizar schemas, contratos e consultas em uma API nova para mim mostrou como clareza técnica reduz atrito em equipe.",
+        "Em um hackathon, contratos claros e integração contínua importam tanto quanto a quantidade de código produzida.",
       ],
     },
     tagline:
-      "Assistente de comunicação acadêmica que reúne avisos, aulas, provas, eventos e orientação por IA em um único canal.",
+      "MVP multicanal criado em hackathon para centralizar comunicação acadêmica da FATEC Itaquera.",
     role: "Back-end Web / API Core",
     period: "2026",
+    gallery: [
+      {
+        url: "/falafatec-interface-apresentacao.webp",
+        caption:
+          "Recorte da apresentação original do hackathon com a tela de comunicados exibida como registro histórico do MVP.",
+      },
+      {
+        url: "/falafatec-pitch.webp",
+        caption:
+          "Apresentação do Fala Fatec durante o primeiro Hackathon de Programação da FATEC Itaquera.",
+      },
+      {
+        url: "/falafatec-premiacao.webp",
+        caption:
+          "Equipe recebendo a premiação de terceiro lugar no hackathon.",
+      },
+      {
+        url: "/falafatec-equipe.webp",
+        caption:
+          "Equipe do Fala Fatec ao final da apresentação do hackathon.",
+      },
+    ],
     description:
-      "MVP criado no Hackathon FATEC Itaquera para reduzir a dispersão de informações acadêmicas e facilitar o acesso dos alunos pelo WhatsApp.",
+      "MVP criado no primeiro Hackathon de Programação da FATEC Itaquera para centralizar informações acadêmicas em uma experiência multicanal.",
     fullDescription:
-      "O Fala Fatec centraliza informações acadêmicas em uma API FastAPI integrada a um bot de WhatsApp e ao Google Gemini. Minha responsabilidade ficou no backend web e na API Core, trabalhando em conjunto com o restante da equipe para conectar os fluxos de comunicação e consulta de informações.",
-    tags: ["Python", "FastAPI", "Google Gemini", "WhatsApp", "Node.js"],
+      "Desenvolvido em quatro horas por uma equipe de quatro integrantes, o Fala Fatec propunha aproximar alunos de comunicados, aulas, provas, eventos e dúvidas. Atuei principalmente na API Core com FastAPI, apoiei a integração web e participei do pitch que rendeu o terceiro lugar entre sete equipes.",
+    tags: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "OpenAPI", "JWT"],
     evidenceLinks: [
       {
-        label: "Repositório",
-        url: "https://github.com/imlucsz/hackathon-fatec-2026",
+        label: "Publicação do evento",
+        url: "https://lnkd.in/p/ddW5j2wh",
+        type: "article",
       },
     ],
     features: [
-      "API para comunicados, aulas, provas, eventos e sugestões",
-      "Integração com Google Gemini para dúvidas em linguagem natural",
-      "Fluxo de atendimento pelo WhatsApp",
-      "Distribuição de comunicados por curso e semestre",
+      "API para comunicados, alunos, aulas, provas, eventos e sugestões",
+      "Autenticação de professores com JWT",
+      "Documentação OpenAPI/Swagger",
+      "Portal web integrado e apresentado como demonstração",
+      "Arquitetura da equipe com bridge WhatsApp e integração Gemini",
     ],
     architecture: [
-      "API Core desenvolvida com Python e FastAPI",
-      "Contrato HTTP documentado via OpenAPI / Swagger",
-      "Integração entre API, bridge WhatsApp e serviço de IA",
+      "API Core em Python/FastAPI com SQLAlchemy e SQLite",
+      "Schemas e endpoints REST para dados acadêmicos",
+      "Contrato documentado por OpenAPI/Swagger",
+      "Componentes separados da equipe para portal web, bridge WhatsApp e IA",
     ],
   },
   {
     slug: "naymi-blog",
     title: "Blog da Naymi",
-    contextLabel: "Projeto recente · Full-stack / Web",
-    contribution: "Desenvolvimento do site e integração com o CMS.",
+    contextLabel: "Projeto autoral · Web / CMS",
+    contribution: "Desenvolvimento web, identidade visual e integração de CMS.",
+    galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "Um blog pessoal criado para minha amiga Naymi, com a proposta de transformar o conteúdo dela em uma experiência digital expressiva, inspirada na estética Y2K e nas interfaces do Windows 95/98.",
+        "O Blog da Naymi é um projeto autoral e individual criado para uma amiga que mantinha um blog no Instagram. A proposta era oferecer um espaço editorial próprio, complementar ao Instagram e alinhado à personalidade dela, sem depender apenas do formato e das regras da rede social.",
       problem:
-        "Criar uma presença digital com identidade visual própria e permitir que o conteúdo fosse atualizado sem precisar editar o código do site a cada publicação.",
+        "O conteúdo precisava de uma casa digital com identidade própria e de um fluxo de publicação que não exigisse editar código a cada post. Ao mesmo tempo, a interface não poderia ser genérica: ela deveria traduzir referências visuais e editoriais muito específicas da Naymi.",
       role:
-        "Desenvolvi a experiência web e a integração com o CMS, conectando a interface a um fluxo de publicação de posts e vídeos.",
+        "Desenvolvi a experiência frontend, a direção visual e a integração com um CMS headless. Também implementei a arquitetura de consulta e renderização de conteúdo, sem desenvolver um CMS ou backend editorial próprio.",
+      solution:
+        "A aplicação usa Next.js App Router, React, TypeScript e Tailwind CSS. Escolhi o Sanity após recomendações de que seria acessível para a Naymi gerenciar conteúdo sem conhecimentos técnicos avançados; essa escolha também evitou construir um backend editorial específico. Posts e reels são modelados em schemas, consultados com GROQ, renderizados com componentes React e Portable Text, e atualizados por revalidação configurada nas páginas.",
       decisions: [
-        "Next.js App Router e TypeScript estruturam a aplicação e suas páginas.",
-        "Sanity funciona como CMS headless para manter o conteúdo separado da interface.",
-        "Portable Text permite renderizar conteúdo editorial estruturado no site.",
-        "Componentes inspirados em janelas retrô, polaroides e elementos de mídia dão unidade à direção visual.",
+        "Separar conteúdo e apresentação com Sanity CMS e Sanity Studio.",
+        "Transformar janelas de sistemas antigos, polaroides, arquivo cronológico e referências dos anos 1990/2000 em componentes reutilizáveis.",
+        "Usar metadados dinâmicos e renderização estruturada para que o conteúdo editorial não fique preso a páginas estáticas.",
       ],
       challenges: [
-        "Equilibrar uma estética retrô carregada de personalidade com uma navegação que continue utilizável em telas menores.",
-        "Integrar conteúdo dinâmico sem perder a identidade visual das publicações.",
+        "A maior dificuldade foi a responsividade: preservar a estética retrô e a densidade visual sem comprometer navegação em telas menores.",
+        "Equilibrar uma interface bastante personalizada com um fluxo de publicação simples para outra pessoa.",
       ],
-      solution:
-        "O site combina uma interface inspirada na internet dos anos 2000 com conteúdo gerenciado no Sanity. A aplicação consulta posts e reels, apresenta-os em componentes próprios e usa revalidação para atualizar conteúdo publicado.",
       result:
-        "Um blog autoral publicado na Vercel, com uma identidade visual específica para a Naymi e um fluxo de conteúdo que ela pode manter pelo CMS.",
+        "O site permanece ativo e é utilizado pela Naymi, que publica conteúdo ocasionalmente. O resultado editorial relevante é a existência de um espaço próprio, personalizado e gerenciável.",
+      limitations: [
+        "A interface depende de conteúdo externo gerenciado no CMS, então a experiência pública acompanha a disponibilidade desse serviço.",
+      ],
+      currentState:
+        "Projeto publicado e usado ocasionalmente, com autonomia editorial apoiada pelo CMS.",
       learnings: [
-        "Construir para uma pessoa específica exige transformar referências visuais e personalidade em decisões de interface.",
-        "Separar conteúdo e apresentação facilita a manutenção sem limitar a direção criativa do produto.",
+        "A parte que mais gostei de desenvolver foi o frontend, porque exigiu transformar personalidade e referências em uma interface utilizável.",
+        "Aprendi que escolher um CMS também é uma decisão de produto: a ferramenta precisa servir quem publica, não apenas quem desenvolve.",
       ],
     },
     tagline:
-      "Um diário digital com estética Y2K e referências ao Windows 95/98, criado para transformar posts e vídeos em uma experiência web pessoal.",
-    role: "Desenvolvedor Full-Stack",
+      "Blog autoral com estética Y2K, janelas retrô, polaroides e conteúdo editorial gerenciado por CMS.",
+    role: "Desenvolvedor Web",
     period: "2026",
     gallery: [
       {
         url: "/naymi1.png",
-        caption:
-          "Demonstração da página inicial do blog.",
+        caption: "Página inicial do Blog da Naymi com direção visual retrô.",
       },
       {
         url: "/naymi2.png",
-        caption: "Demonstração da tela do Sanity CMS com a lista de posts e reels.",
+        caption: "Tela do Sanity CMS com posts e reels gerenciados fora do código.",
       },
     ],
     description:
-      "Blog pessoal com interface retrô, janelas interativas, galeria de posts e reels, playlist global e conteúdo gerenciado por CMS.",
+      "Blog pessoal com identidade Y2K, experiência editorial própria e conteúdo gerenciado por CMS headless.",
     fullDescription:
-      "Desenvolvido para minha amiga Naymi, o projeto combina uma interface inspirada na internet dos anos 2000 com uma arquitetura de conteúdo baseada em Next.js e Sanity CMS. A experiência reúne publicações, vídeos e elementos visuais retrô em um site responsivo.",
+      "Projeto autoral desenvolvido para uma amiga que mantinha um blog no Instagram. A experiência combina estética retrô, componentes personalizados e integração com Sanity CMS para permitir publicação editorial sem editar código.",
     tags: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Sanity CMS",
-      "Framer Motion",
+      "GROQ",
     ],
-    frontendRepo: "https://github.com/galesTV/naymi-blog",
-    liveUrl: "https://naymi-blog.vercel.app",
+    primaryLink: {
+      label: "Visitar blog",
+      url: "https://naymi-blog.vercel.app/",
+      type: "demo",
+    },
+    secondaryLink: {
+      label: "Código-fonte",
+      url: "https://github.com/galesTV/naymi-blog",
+      type: "repository",
+    },
     features: [
-      "Interface inspirada no Windows 95/98 e na estética Y2K",
-      "Posts e reels carregados a partir do Sanity CMS",
-      "Arquivo cronológico para publicações e vídeos",
-      "Componentes retrô reutilizáveis e elementos interativos",
-      "Metadados e compartilhamento com suporte a Open Graph",
+      "Interface inspirada em sistemas antigos e na internet dos anos 1990/2000",
+      "Posts e reels modelados em schemas de conteúdo",
+      "Consultas GROQ e renderização com Portable Text",
+      "Arquivo cronológico de publicações e vídeos",
+      "Metadados dinâmicos e revalidação configurada nas páginas",
     ],
     architecture: [
-      "Next.js App Router organiza a aplicação e as páginas do blog.",
-      "Sanity CMS mantém posts e reels separados da interface, usando consultas de conteúdo estruturado.",
-      "Portable Text renderiza o conteúdo editorial em componentes React.",
-      "A página inicial configura revalidação periódica para atualizar conteúdo publicado.",
+      "Next.js App Router com React e TypeScript",
+      "Sanity CMS/Sanity Studio como camada editorial externa",
+      "Consultas GROQ separam conteúdo da apresentação",
+      "Portable Text renderiza conteúdo estruturado em componentes React",
     ],
   },
 ];
