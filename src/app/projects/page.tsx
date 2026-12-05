@@ -2,8 +2,16 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { featuredProjects, projects, type Project } from "@/data/projects";
 
-const featuredSlugs = new Set(featuredProjects.map((project) => project.slug));
-const otherProjects = projects.filter((project) => !featuredSlugs.has(project.slug));
+const otherProjectSlugs = [
+  "fala-fatec",
+  "furafila-digital",
+  "naymi-blog",
+  "copa-do-mundo",
+  "lendas-nacionais",
+] as const;
+const otherProjects = otherProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is Project => Boolean(project));
 
 function ProjectRow({
   project,
@@ -22,82 +30,86 @@ function ProjectRow({
 
   return (
     <article className="group border-b border-border py-8 first:border-t md:py-10">
-      <div className="grid gap-6 md:grid-cols-[64px_minmax(0,1fr)_220px] md:gap-8">
-        <div className="font-mono text-xs text-text-muted">
+      <div className="grid gap-6 lg:grid-cols-[64px_minmax(0,1fr)_220px] lg:gap-x-8 lg:gap-y-4">
+        <div className="font-mono text-xs text-text-muted lg:col-start-1 lg:row-start-1">
           <span className="text-accent">{String(index + 1).padStart(2, "0")}</span>
         </div>
 
-        <div className="min-w-0">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
-            {project.contextLabel ?? project.role}
-            <span className="mx-2 text-border">/</span>
-            {project.period}
-          </div>
+        <div className="min-w-0 font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted lg:col-start-2 lg:row-start-1">
+          {project.contextLabel ?? project.role}
+          <span className="mx-2 text-border">/</span>
+          {project.period}
+        </div>
 
-          <Link
-            href={`/projects/${project.slug}`}
-            className="mt-3 inline-flex max-w-full items-start gap-3"
-          >
-            <h3 className="text-2xl font-medium tracking-tight text-text-primary transition-colors duration-200 group-hover:text-accent md:text-3xl">
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label={`Ler estudo de caso de ${project.title}`}
+          className="group/link inline-flex max-w-full flex-col items-start gap-2 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:col-start-2 lg:row-start-2"
+        >
+          <div className="inline-flex max-w-full items-start gap-3">
+            <h3 className="text-2xl font-medium tracking-tight text-text-primary transition-colors duration-200 group-hover/link:text-accent md:text-3xl">
               {project.title}
             </h3>
             <ArrowUpRight
               size={18}
-              className="mt-2 shrink-0 text-text-muted transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+              className="mt-2 shrink-0 text-text-muted transition-transform duration-200 group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-hover/link:text-accent"
             />
-          </Link>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary md:text-base">
-            {project.description}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-text-muted">
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
           </div>
+          <span className="inline-flex min-h-11 items-center border-b border-text-primary/70 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary transition-colors duration-200 group-hover/link:border-accent group-hover/link:text-accent">
+            Ler estudo de caso
+          </span>
+        </Link>
 
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
-            {primaryProjectLink && (
-              <a
-                href={primaryProjectLink.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                {primaryProjectLink.label} <ArrowUpRight size={12} />
-              </a>
-            )}
-            {repositoryUrl && (
-              <a
-                href={repositoryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                Repositório <ArrowUpRight size={12} />
-              </a>
-            )}
-            {!repositoryUrl && evidenceLink && (
-              <a
-                href={evidenceLink.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                {evidenceLink.label} <ArrowUpRight size={12} />
-              </a>
-            )}
-          </div>
-        </div>
+        <p className="max-w-2xl text-sm leading-6 text-text-secondary lg:col-start-2 lg:row-start-3 md:text-base">
+          {project.description}
+        </p>
 
-        <div className="border-t border-border pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+        <div className="border-t border-border pt-4 lg:col-start-3 lg:row-span-5 lg:row-start-1 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
             Minha contribuição
           </p>
           <p className="mt-2 text-sm leading-6 text-text-secondary">
             {project.contribution ?? project.role}
           </p>
+        </div>
+
+        <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-text-muted lg:col-start-2 lg:row-start-4">
+          {project.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-text-secondary lg:col-start-2 lg:row-start-5">
+          {primaryProjectLink && (
+            <a
+              href={primaryProjectLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
+            >
+              {primaryProjectLink.label} <ArrowUpRight size={12} />
+            </a>
+          )}
+          {repositoryUrl && (
+            <a
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
+            >
+              Repositório <ArrowUpRight size={12} />
+            </a>
+          )}
+          {!repositoryUrl && evidenceLink && (
+            <a
+              href={evidenceLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
+            >
+              {evidenceLink.label} <ArrowUpRight size={12} />
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -110,7 +122,7 @@ export default function ProjectsPage() {
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <ArrowLeft size={15} />
           Voltar para a Home
