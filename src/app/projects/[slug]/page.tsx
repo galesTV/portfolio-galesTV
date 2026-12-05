@@ -22,7 +22,10 @@ export default async function ProjectDetails(props: {
   return (
     <main className="min-h-screen bg-background text-text-primary">
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent">
+        <Link
+          href="/projects"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
           <ArrowLeft size={15} /> Voltar para projetos
         </Link>
 
