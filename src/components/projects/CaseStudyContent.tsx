@@ -1,6 +1,22 @@
 import type { Project } from "@/data/projects";
 import { ArchitectureList } from "./ArchitectureList";
 import { CaseList, CaseSection } from "./CaseBlocks";
+import {
+  OrquestraArchitectureFigure,
+  OrquestraConcurrencyFigure,
+  OrquestraSchedulingFigure,
+} from "./diagrams/OrquestraDiagrams";
+import {
+  FalaFatecArchitectureFigure,
+  FuraFilaOrderTransactionFigure,
+  NaymiEditorialFlowFigure,
+} from "./diagrams/ComplementaryDiagrams";
+import { FinWiseArchitectureFigure, FinWiseGoalDepositFigure } from "./diagrams/FinWiseDiagrams";
+import {
+  SinalizaArchitectureFigure,
+  SinalizaGovernanceFigure,
+  SinalizaVisionComparisonFigure,
+} from "./diagrams/SinalizaDiagrams";
 
 function contributionText(project: Project) {
   return project.caseStudy?.contribution ?? project.caseStudy?.role;
@@ -48,6 +64,12 @@ export function CaseStudyBeforeGallery({ project }: { project: Project }) {
       <CaseSection label="Problema" text={study.problem} />
       <CaseSection label="Meu papel" text={contributionText(project)} />
       <CaseSection label="Solução" text={study.solution} />
+      {project.slug === "orquestra-queue-system" && <OrquestraArchitectureFigure />}
+      {project.slug === "sinaliza" && <SinalizaArchitectureFigure />}
+      {project.slug === "finwise" && <FinWiseArchitectureFigure />}
+      {project.slug === "fala-fatec" && <FalaFatecArchitectureFigure />}
+      {project.slug === "furafila-digital" && <FuraFilaOrderTransactionFigure />}
+      {project.slug === "naymi-blog" && <NaymiEditorialFlowFigure />}
     </>
   );
 }
@@ -58,7 +80,12 @@ export function CaseStudyAfterGallery({ project }: { project: Project }) {
 
   return (
     <>
+      {project.slug === "orquestra-queue-system" && <OrquestraSchedulingFigure />}
+      {project.slug === "sinaliza" && <SinalizaVisionComparisonFigure />}
+      {project.slug === "finwise" && <FinWiseGoalDepositFigure />}
       <CaseList label="Decisões" items={study.decisions} />
+      {project.slug === "orquestra-queue-system" && <OrquestraConcurrencyFigure />}
+      {project.slug === "sinaliza" && <SinalizaGovernanceFigure />}
       <CaseList label="Desafios" items={study.challenges} />
       <CaseSection label="Resultado" text={study.result} />
       <CaseList label="Evidências" items={study.evidence} />
