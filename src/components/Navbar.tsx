@@ -62,6 +62,48 @@ export function Navbar() {
         }
       });
 
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        0,
+      );
+      const scrollLimitOffset = window.scrollY - maxScroll;
+      let limitWinningSection = "";
+      let greatestLimitOverlap = 0;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const overlap = Math.max(
+          0,
+          Math.min(rect.bottom + scrollLimitOffset, readingBandEnd) -
+            Math.max(rect.top + scrollLimitOffset, readingBandStart),
+        );
+        if (overlap > greatestLimitOverlap) {
+          greatestLimitOverlap = overlap;
+          limitWinningSection = section.id;
+        }
+      });
+
+      const lastNavSection = [...sections]
+        .reverse()
+        .find((section) => NAV_ITEMS.some(({ id }) => id === section.id));
+
+      if (
+        maxScroll > 0 &&
+        lastNavSection &&
+        limitWinningSection !== lastNavSection.id
+      ) {
+        const rect = lastNavSection.getBoundingClientRect();
+        const visibleHeight = Math.max(
+          0,
+          Math.min(rect.bottom, window.innerHeight) -
+            Math.max(rect.top, headerHeight),
+        );
+        const boundaryVisible =
+          rect.top >= headerHeight && visibleHeight / rect.height >= 0.9;
+
+        if (boundaryVisible) currentSection = lastNavSection.id;
+      }
+
       const nextActiveSection = NAV_ITEMS.some(
         ({ id }) => id === currentSection,
       )
@@ -77,14 +119,21 @@ export function Navbar() {
       if (!frame) frame = requestAnimationFrame(updateActiveSection);
     };
 
+    const scheduleResizeUpdate = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(updateActiveSection);
+      });
+    };
+
     scheduleUpdate();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", scheduleResizeUpdate);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", scheduleResizeUpdate);
     };
   }, []);
 
