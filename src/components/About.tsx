@@ -29,7 +29,7 @@ export function About() {
         <div className="grid gap-16 lg:grid-cols-[220px_1fr]">
           <div className="font-mono text-xs uppercase tracking-[0.16em] text-text-muted">
             <span className="text-accent">02</span>
-            <span className="ml-3">Contexto</span>
+            <span className="ml-3">Sobre</span>
           </div>
 
           <div className="max-w-5xl">
@@ -38,6 +38,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55 }}
+              className="motion-reduce-final"
             >
               <h2 className="max-w-4xl text-4xl font-semibold leading-[0.98] tracking-[-0.04em] text-text-primary sm:text-5xl lg:text-6xl">
                 Eu gosto de entender o problema antes de escolher a tecnologia.
@@ -56,7 +57,7 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="border-b border-border py-8 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+                  className="motion-reduce-final border-b border-border py-8 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
                 >
                   <span className="font-mono text-xs text-accent">
                     {item.number}
@@ -76,7 +77,7 @@ export function About() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.25 }}
-              className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted"
+              className="motion-reduce-final mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted"
             >
               <span>Backend</span>
               <span>TypeScript</span>
@@ -86,7 +87,7 @@ export function About() {
               <span>Redis</span>
               <a
                 href="#projects"
-                className="group ml-auto inline-flex items-center gap-2 text-text-secondary transition-colors hover:text-accent"
+                className="group ml-auto inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-accent"
               >
                 Ver projetos
                 <ArrowUpRight

@@ -13,10 +13,10 @@ export function ProjectsGrid() {
       className="border-t border-border bg-background px-6 py-24 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 md:grid-cols-[180px_1fr] md:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[180px_1fr] lg:gap-16">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
             <span className="text-accent">03</span>
-            <span className="ml-3">Selected Work</span>
+            <span className="ml-3">Projetos selecionados</span>
           </div>
 
           <div>
@@ -25,7 +25,7 @@ export function ProjectsGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="max-w-3xl"
+              className="motion-reduce-final max-w-3xl"
             >
               <h2 className="text-3xl font-medium tracking-tight text-text-primary md:text-5xl">
                 Três projetos, três formas de resolver problemas.
@@ -45,11 +45,11 @@ export function ProjectsGrid() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="group py-10 md:py-14"
+                  className="motion-reduce-final group py-10 md:py-14"
                 >
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="grid gap-8 md:grid-cols-[72px_minmax(0,1fr)_220px] md:items-start"
+                    className="grid gap-8 lg:grid-cols-[72px_minmax(0,1fr)_220px] lg:items-start"
                   >
                     <div className="font-mono text-xs text-text-muted">
                       <span className="text-accent">0{index + 1}</span>
@@ -72,10 +72,10 @@ export function ProjectsGrid() {
                       </div>
                     </div>
 
-                    <div className="flex items-start justify-between gap-4 border-t border-border pt-4 md:block md:border-t-0 md:border-l md:pl-6 md:pt-0">
+                    <div className="flex items-start justify-between gap-4 border-t border-border pt-4 lg:block lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
                       <div>
                         <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
-                          Contribution
+                          Minha contribuição
                         </div>
                         <p className="mt-2 text-sm leading-5 text-text-secondary">
                           {project.contribution}
@@ -83,7 +83,7 @@ export function ProjectsGrid() {
                       </div>
                       <ArrowUpRight
                         size={18}
-                        className="shrink-0 text-text-muted transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent md:mt-8"
+                        className="shrink-0 text-text-muted transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent lg:mt-8"
                       />
                     </div>
                   </Link>
@@ -94,7 +94,7 @@ export function ProjectsGrid() {
             <div className="mt-8 flex justify-end">
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-accent"
+                className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-text-secondary transition-colors hover:text-accent"
               >
                 Ver todos os projetos
                 <ArrowUpRight

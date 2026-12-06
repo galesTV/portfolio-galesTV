@@ -19,7 +19,7 @@ type CourseItem = {
 
 export const profileData = {
   name: "Gael Leite Guzman",
-  role: "Desenvolvedor Backend & Software Engineering Student",
+  role: "Desenvolvedor backend e estudante de Desenvolvimento de Software Multiplataforma",
   location: "São Paulo, SP - Brasil",
   about:
     "Sou estudante de Desenvolvimento de Software Multiplataforma na FATEC Itaquera e técnico em Desenvolvimento de Sistemas pela ETEC de Guarulhos. Tenho construído projetos que envolvem APIs, bancos de dados, filas, autenticação e interfaces web ou mobile — do backend à experiência de uso. Também venho explorando aplicações de inteligência artificial e visão computacional em projetos reais, com atenção às limitações de cada tecnologia.",
@@ -102,15 +102,6 @@ export const profileData = {
       tags: ["Inglês", "Nota 92"],
     },
   ] satisfies CourseItem[],
-  experience: [
-    {
-      role: "Programador PHP (Freelance)",
-      company: "Arts System's",
-      period: "Nov/2025 - Jan/2026 (2 meses)",
-      description:
-        "Atuação no ecossistema PHP utilizando Laravel. Responsável por refatorar código legado, otimizar consultas, aplicar correções de bugs e auxiliar no desenvolvimento de novas funcionalidades para sistemas da empresa.",
-    },
-  ],
   skills: {
     backendAndApis: [
       "TypeScript",

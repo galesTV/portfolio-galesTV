@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MotionConfig } from "motion/react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { PRELAUNCH_ROBOTS, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,26 +14,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteDescription =
-  "Portfólio de Gael Leite Guzman, desenvolvedor de software com foco em backend, sistemas e engenharia de software.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gaelguzman.vercel.app"),
-  title: "Gael Leite Guzman | Desenvolvedor de Software",
-  description: siteDescription,
-  openGraph: {
-    title: "Gael Leite Guzman | Desenvolvedor de Software",
-    description: siteDescription,
-    url: "/",
-    siteName: "Gael Guzman",
-    locale: "pt_BR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Gael Leite Guzman | Desenvolvedor de Software",
-    description: siteDescription,
-  },
+  metadataBase: new URL(SITE_URL),
+  robots: PRELAUNCH_ROBOTS,
 };
 
 export default function RootLayout({
@@ -46,6 +30,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a href="#main" className="skip-link">
+          Pular para o conteúdo
+        </a>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>

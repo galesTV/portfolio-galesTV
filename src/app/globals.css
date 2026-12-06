@@ -10,7 +10,7 @@
 
   --text-primary: #f1f3f4;
   --text-secondary: #929aa3;
-  --text-muted: #68717a;
+  --text-muted: #818a93;
 
   --accent: #d7ff4f;
   --accent-foreground: #0b0d0f;
@@ -55,6 +55,27 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.125rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -67,5 +88,10 @@ button {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .motion-reduce-final {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

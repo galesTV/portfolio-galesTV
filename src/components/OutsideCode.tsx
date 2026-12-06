@@ -19,7 +19,7 @@ export function OutsideCode() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[120px_1fr]">
           <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
-            <span className="text-accent">08</span>
+            <span className="text-accent">07</span>
             <span className="ml-3">Fora do código</span>
           </div>
           <div>
@@ -28,7 +28,7 @@ export function OutsideCode() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
+              className="motion-reduce-final max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
             >
               Software é uma parte do que faço. Não é tudo o que me interessa.
             </motion.h2>
@@ -62,14 +62,14 @@ export function OutsideCode() {
                   <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <Image
                       src="/flamengo_guarulhos1.jpg"
-                      alt="Experiência de análise de desempenho no Flamengo de Guarulhos"
+                      alt="Muro externo do estádio do Flamengo de Guarulhos com escudo e a frase Ninho do Corvo"
                       className="aspect-[4/3] w-full object-cover"
                       width={400}
                       height={300}
                     />
                     <Image
                       src="/flamengo_guarulhos2.jpg"
-                      alt="Experiência de análise de desempenho no Flamengo de Guarulhos"
+                      alt="Atletas em treino no campo do Flamengo de Guarulhos ao fim da tarde"
                       className="aspect-[4/3] w-full object-cover"
                       width={400}
                       height={300}
@@ -92,7 +92,7 @@ export function OutsideCode() {
                       href="https://youtu.be/RxQ8UfoVCQE"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-text-primary transition-colors hover:text-accent"
+                      className="mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-text-primary transition-colors hover:text-accent sm:min-h-6"
                     >
                       <Play size={13} /> Assistir à análise{" "}
                       <ArrowUpRight size={13} />
@@ -148,7 +148,7 @@ export function OutsideCode() {
                       href="https://steamcommunity.com/profiles/76561198819215372"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-text-secondary transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-text-secondary transition-colors hover:text-accent sm:min-h-6"
                     >
                       Steam <ArrowUpRight size={12} />
                     </a>
@@ -156,7 +156,7 @@ export function OutsideCode() {
                       href="https://discord.com/users/1336100480765530138"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-text-secondary transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-text-secondary transition-colors hover:text-accent sm:min-h-6"
                     >
                       Discord · galestv._27872 <ArrowUpRight size={12} />
                     </a>
@@ -166,13 +166,13 @@ export function OutsideCode() {
 
               <article className="grid grid-cols-1 gap-8 py-12 lg:grid-cols-[180px_1fr]">
                 <div className="font-mono text-xs uppercase tracking-[0.14em] text-text-muted">
-                  <span className="text-accent">Fala Fatec</span>
+                  <span className="text-accent">FalaFatec</span>
                 </div>
                 <div className="max-w-3xl">
                   <div className="mb-8 overflow-hidden border border-border bg-surface">
                     <Image
                       src="/hackaton2.png"
-                      alt="Gael apresentando o projeto Fala Fatec durante o hackathon"
+                      alt="Gael apresentando o projeto FalaFatec durante o hackathon"
                       className="max-h-[560px] w-full object-cover object-center"
                       width={400}
                       height={300}
@@ -220,7 +220,7 @@ export function OutsideCode() {
                 <div className="w-full">
                   <Image
                     src="/profile2.jpg"
-                    alt="Em movimento"
+                    alt="Gael caminhando em um corredor enquanto carrega um notebook"
                     className="aspect-square w-full object-cover rounded-sm"
                     width={400}
                     height={300}

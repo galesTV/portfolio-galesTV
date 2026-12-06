@@ -16,7 +16,7 @@ export function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              className="inline-flex font-mono text-sm font-semibold tracking-[0.12em] text-text-primary transition-colors hover:text-accent"
+              className="inline-flex min-h-6 items-center font-mono text-sm font-semibold tracking-[0.12em] text-text-primary transition-colors hover:text-accent"
             >
               GAEL<span className="text-accent">.</span>GUZMAN
             </Link>
@@ -30,7 +30,7 @@ export function Footer() {
               href={profileData.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               GitHub <ArrowUpRight size={12} />
             </a>
@@ -38,11 +38,12 @@ export function Footer() {
               href={profileData.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               LinkedIn <ArrowUpRight size={12} />
             </a>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-2 border border-border px-3 py-2 text-text-secondary transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               aria-label="Voltar ao topo"

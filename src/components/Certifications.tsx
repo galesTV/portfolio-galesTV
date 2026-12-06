@@ -10,8 +10,8 @@ export function Certifications() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[120px_1fr]">
           <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
-            <span className="text-accent">07</span>
-            <span className="ml-3">Formação</span>
+            <span className="text-accent">05</span>
+            <span className="ml-3">Formação e certificações</span>
           </div>
 
           <div>
@@ -20,7 +20,7 @@ export function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
+              className="motion-reduce-final max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
             >
               Formação que sustenta a forma como eu construo.
             </motion.h2>
@@ -46,7 +46,7 @@ export function Certifications() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.4, delay: index * 0.04 }}
-                    className="grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[180px_1fr_220px]"
+                    className="motion-reduce-final grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[180px_1fr_220px]"
                   >
                     <div className="font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
                       {education.period}
@@ -96,7 +96,7 @@ export function Certifications() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.4, delay: index * 0.04 }}
-                    className="grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[150px_1fr_220px]"
+                    className="motion-reduce-final grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[150px_1fr_220px]"
                   >
                     <div className="font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
                       {course.date}
@@ -134,7 +134,8 @@ export function Certifications() {
                           href={course.credentialFile}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-text-primary"
+                          aria-label={`Arquivo do certificado de ${course.title}`}
+                          className="inline-flex min-h-11 items-center gap-1.5 text-xs text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-text-primary sm:min-h-6"
                         >
                           <FileText size={13} />
                           Arquivo
@@ -146,7 +147,8 @@ export function Certifications() {
                           href={course.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-text-primary"
+                          aria-label={`Credencial de ${course.title}`}
+                          className="inline-flex min-h-11 items-center gap-1.5 text-xs text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-text-primary sm:min-h-6"
                         >
                           <ExternalLink size={13} />
                           Credencial

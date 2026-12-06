@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { featuredProjects, projects, type Project } from "@/data/projects";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Projetos — Gael Guzman",
+  description:
+    "Explore projetos autorais e acadêmicos, estudos de caso, decisões técnicas e contribuições em desenvolvimento de software.",
+  path: "/projects",
+});
 
 const otherProjectSlugs = [
   "fala-fatec",
@@ -12,6 +21,12 @@ const otherProjectSlugs = [
 const otherProjects = otherProjectSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => Boolean(project));
+
+function projectLinkAccessibleName(label: string, projectTitle: string) {
+  const normalize = (value: string) => value.toLocaleLowerCase("pt-BR");
+  if (normalize(label).includes(normalize(projectTitle))) return label;
+  return `${label} — ${projectTitle}`;
+}
 
 function ProjectRow({
   project,
@@ -43,7 +58,6 @@ function ProjectRow({
 
         <Link
           href={`/projects/${project.slug}`}
-          aria-label={`Ler estudo de caso de ${project.title}`}
           className="group/link inline-flex max-w-full flex-col items-start gap-2 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:col-start-2 lg:row-start-2"
         >
           <div className="inline-flex max-w-full items-start gap-3">
@@ -85,6 +99,7 @@ function ProjectRow({
               href={primaryProjectLink.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={projectLinkAccessibleName(primaryProjectLink.label, project.title)}
               className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
             >
               {primaryProjectLink.label} <ArrowUpRight size={12} />
@@ -95,6 +110,7 @@ function ProjectRow({
               href={repositoryUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={projectLinkAccessibleName("Repositório", project.title)}
               className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
             >
               Repositório <ArrowUpRight size={12} />
@@ -105,6 +121,7 @@ function ProjectRow({
               href={evidenceLink.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={projectLinkAccessibleName(evidenceLink.label, project.title)}
               className="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:min-h-6"
             >
               {evidenceLink.label} <ArrowUpRight size={12} />
@@ -118,7 +135,7 @@ function ProjectRow({
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-background text-text-primary">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-background text-text-primary">
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
         <Link
           href="/#projects"
@@ -132,7 +149,7 @@ export default function ProjectsPage() {
           <div className="grid gap-10 md:grid-cols-[180px_minmax(0,1fr)] md:gap-16">
             <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
               <span className="text-accent">03</span>
-              <span className="ml-3">Selected Work</span>
+              <span className="ml-3">Projetos selecionados</span>
             </div>
 
             <div>
@@ -168,10 +185,10 @@ export default function ProjectsPage() {
 
         <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-16 md:py-16">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
               <span className="text-accent">01</span>
               <span className="ml-3">Seleção</span>
-            </p>
+            </h2>
             <p className="mt-4 max-w-[14rem] text-sm leading-6 text-text-secondary">
               Os projetos que melhor representam minha forma de resolver problemas.
             </p>
@@ -185,10 +202,10 @@ export default function ProjectsPage() {
 
         <section className="grid gap-8 py-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-16 md:py-16">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
               <span className="text-accent">02</span>
               <span className="ml-3">Outros projetos</span>
-            </p>
+            </h2>
             <p className="mt-4 max-w-[14rem] text-sm leading-6 text-text-secondary">
               Experimentos, projetos acadêmicos e trabalhos que também fizeram parte do caminho.
             </p>
@@ -210,7 +227,7 @@ export default function ProjectsPage() {
           </p>
           <Link
             href="/#contact"
-            className="inline-flex shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-text-primary transition-colors hover:text-accent"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-text-primary transition-colors hover:text-accent"
           >
             Entrar em contato <ArrowUpRight size={14} />
           </Link>

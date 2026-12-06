@@ -26,7 +26,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="grid gap-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-16">
           <div className="font-mono text-xs uppercase tracking-[0.16em] text-text-muted">
-            <span className="text-accent">09</span>
+            <span className="text-accent">08</span>
             <span className="ml-3">Contato</span>
           </div>
 
@@ -35,7 +35,7 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="min-w-0"
+            className="motion-reduce-final min-w-0"
           >
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
               <div>
@@ -82,7 +82,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <aside className="border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <div className="border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
                   Encontre-me também em
                 </p>
@@ -121,13 +121,13 @@ export function Contact() {
                   </p>
                   <a
                     href={`mailto:${profileData.links.email}`}
-                    className="mt-2 inline-flex max-w-full items-center gap-2 break-all text-sm text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 break-all text-sm text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:min-h-6"
                   >
                     {profileData.links.email}
                     <ArrowUpRight size={13} className="shrink-0" />
                   </a>
                 </div>
-              </aside>
+              </div>
             </div>
 
             <div className="mt-16 flex items-center gap-3 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">

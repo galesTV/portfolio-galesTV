@@ -16,10 +16,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary"
+              className="motion-reduce-final mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary"
             >
               <span className="text-accent">01</span>
-              <span>Desenvolvedor de Software</span>
+              <span>{profileData.role}</span>
               <span className="h-px w-10 bg-border" />
               <span>São Paulo, BR</span>
             </motion.div>
@@ -28,7 +28,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="max-w-5xl text-[clamp(3.25rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-text-primary"
+              className="motion-reduce-final max-w-5xl text-[clamp(3.25rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-text-primary"
             >
               Construir
               <br />
@@ -39,7 +39,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-10 grid max-w-4xl gap-8 md:grid-cols-[minmax(0,520px)_1fr]"
+              className="motion-reduce-final mt-10 grid max-w-4xl gap-8 md:grid-cols-[minmax(0,520px)_1fr]"
             >
               <p className="text-base leading-7 text-text-secondary md:text-lg">
                 Sou {profileData.name}, desenvolvedor de software com foco em
@@ -51,7 +51,7 @@ export function Hero() {
               <div className="flex items-start md:justify-end">
                 <a
                   href="#projects"
-                  className="group inline-flex items-center gap-3 border-b border-border pb-2 font-mono text-xs uppercase tracking-[0.16em] text-text-primary transition-colors hover:border-accent hover:text-accent"
+                  className="group inline-flex min-h-11 items-center gap-3 border-b border-border pb-2 font-mono text-xs uppercase tracking-[0.16em] text-text-primary transition-colors hover:border-accent hover:text-accent"
                 >
                   Ver trabalho
                   <ArrowUpRight
@@ -63,11 +63,11 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.aside
+          <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="border-l border-border pl-5 font-mono text-xs text-text-muted"
+            className="motion-reduce-final border-l border-border pl-5 font-mono text-xs text-text-muted"
           >
             <p className="mb-5 uppercase tracking-[0.16em] text-text-secondary">
               O que me interessa
@@ -77,14 +77,14 @@ export function Hero() {
               <li>Arquitetura & desenvolvimento full stack</li>
               <li>IA aplicada & visão computacional</li>
             </ul>
-          </motion.aside>
+          </motion.div>
         </div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.65 }}
-          className="absolute bottom-8 left-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted lg:left-10"
+          className="motion-reduce-final absolute bottom-8 left-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted lg:left-10"
         >
           <ArrowDown size={13} />
           <span>Explore</span>
