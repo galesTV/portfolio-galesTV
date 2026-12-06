@@ -1,25 +1,38 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { FileText, Mail, Menu, X } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 const NAV_ITEMS = [
-  { href: "#about", label: "Sobre", id: "about" },
-  { href: "#projects", label: "Trabalho", id: "projects" },
-  { href: "#trajectory", label: "Trajetória", id: "trajectory" },
-  { href: "#outside-code", label: "Fora do código", id: "outside-code" },
-  { href: "#contact", label: "Contato", id: "contact" },
+  { href: "#about", label: "Sobre", id: "about", number: "02" },
+  { href: "#projects", label: "Trabalho", id: "projects", number: "03" },
+  { href: "#trajectory", label: "Trajetória", id: "trajectory", number: "04" },
+  { href: "#outside-code", label: "Fora do código", id: "outside-code", number: "07" },
+  { href: "#contact", label: "Contato", id: "contact", number: "08" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const shouldReduceMotion = useReducedMotion();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
-  const toggleMenu = () => setIsOpen((prev) => !prev);
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = useCallback(() => {
+    menuPanelRef.current?.setAttribute("inert", "");
+    setIsOpen(false);
+  }, []);
+  const toggleMenu = () => {
+    if (isOpen) {
+      closeMenu();
+      return;
+    }
+    menuPanelRef.current?.removeAttribute("inert");
+    setIsOpen(true);
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,23 +52,50 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (isOpen) menuPanelRef.current?.removeAttribute("inert");
+  }, [isOpen]);
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktopMedia.matches) closeMenu();
+    };
+
+    desktopMedia.addEventListener("change", closeOnDesktop);
+    return () => desktopMedia.removeEventListener("change", closeOnDesktop);
+  }, [closeMenu]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      menuButtonRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen, closeMenu]);
+
   return (
     <motion.header
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45 }}
-      className="fixed left-0 right-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-sm"
+      className="motion-reduce-final fixed left-0 right-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-sm"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link
           href="/"
           onClick={closeMenu}
-          className="font-mono text-sm font-semibold tracking-[0.12em] text-text-primary transition-colors hover:text-accent"
+          className="inline-flex min-h-6 items-center font-mono text-sm font-semibold tracking-[0.12em] text-text-primary transition-colors hover:text-accent"
         >
           GAEL<span className="text-accent">.</span>GUZMAN
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             const linkClass =
@@ -65,7 +105,12 @@ export function Navbar() {
                 : "text-text-secondary hover:text-text-primary");
 
             return (
-              <Link key={item.id} href={item.href} className={linkClass}>
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={linkClass}
+              >
                 {item.label}
                 {isActive && (
                   <motion.span
@@ -133,8 +178,10 @@ export function Navbar() {
           </a>
 
           <button
+            ref={menuButtonRef}
+            type="button"
             onClick={toggleMenu}
-            className="p-1 text-text-secondary transition-colors hover:text-text-primary md:hidden"
+            className="p-1 text-text-secondary transition-colors hover:text-text-primary lg:hidden"
             aria-label="Alternar menu"
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -144,21 +191,23 @@ export function Navbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            id="mobile-navigation"
-            className="w-full border-t border-border bg-background md:hidden"
-          >
+      <div id="mobile-navigation" className="lg:hidden">
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              ref={menuPanelRef}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+              className="motion-reduce-final w-full border-t border-border bg-background"
+            >
             <nav className="flex flex-col px-6 py-5 font-mono text-xs uppercase tracking-[0.14em]">
-              {NAV_ITEMS.map((item, index) => {
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
                 const mobileClass =
                   "border-b border-border/60 py-4 transition-colors last:border-b-0 " +
-                  (activeSection === item.id
+                  (isActive
                     ? "text-accent"
                     : "text-text-secondary hover:text-text-primary");
 
@@ -166,10 +215,11 @@ export function Navbar() {
                   <Link
                     key={item.id}
                     href={item.href}
+                    aria-current={isActive ? "location" : undefined}
                     onClick={closeMenu}
                     className={mobileClass}
                   >
-                    <span className="mr-4 text-text-muted">0{index + 1}</span>
+                    <span className="mr-4 text-text-muted">{item.number}</span>
                     {item.label}
                   </Link>
                 );
@@ -177,7 +227,8 @@ export function Navbar() {
             </nav>
           </motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </motion.header>
   );
 }

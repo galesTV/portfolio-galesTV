@@ -5,7 +5,7 @@ import { profileData } from "@/data/profile";
 
 const groups = [
   {
-    label: "Backend & APIs",
+    label: "Backend e APIs",
     description:
       "Tecnologias que uso para construir serviços, integrações e regras de negócio.",
     items: profileData.skills.backendAndApis,
@@ -52,7 +52,7 @@ export function TechStack() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
+              className="motion-reduce-final max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
             >
               As ferramentas mudam. A forma de pensar permanece.
             </motion.h2>
@@ -71,7 +71,7 @@ export function TechStack() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.4, delay: index * 0.03 }}
-                  className="grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[220px_1fr]"
+                  className="motion-reduce-final grid grid-cols-1 gap-5 border-b border-border py-8 lg:grid-cols-[220px_1fr]"
                 >
                   <div>
                     <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">

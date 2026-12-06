@@ -91,7 +91,7 @@ export function Trajectory() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
+              className="motion-reduce-final max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
             >
               Minha trajetória foi menos sobre escolher uma tecnologia e mais
               sobre aprender a resolver problemas.
@@ -105,7 +105,7 @@ export function Trajectory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.45, delay: index * 0.03 }}
-                  className="grid grid-cols-1 gap-6 border-b border-border py-10 lg:grid-cols-[150px_250px_1fr]"
+                  className="motion-reduce-final grid grid-cols-1 gap-6 border-b border-border py-10 lg:grid-cols-[150px_250px_1fr]"
                 >
                   <div className="font-mono text-xs tracking-[0.12em] text-text-muted">
                     {item.period}

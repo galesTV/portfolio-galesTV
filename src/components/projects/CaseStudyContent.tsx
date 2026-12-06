@@ -78,7 +78,7 @@ export function ProjectCaseTail({ project }: { project: Project }) {
       )}
       <ArchitectureList items={project.architecture} />
       <section>
-        <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Stack</p>
+        <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Stack</h2>
         <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-text-secondary">
           {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>

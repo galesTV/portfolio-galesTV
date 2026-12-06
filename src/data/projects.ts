@@ -41,6 +41,9 @@ export interface Project {
   featured?: boolean;
   contextLabel?: string;
   contribution?: string;
+  metadata?: {
+    description: string;
+  };
   galleryPlacement?: "beforeContent" | "afterSolution";
   caseStudy?: {
     summary?: string;
@@ -64,6 +67,10 @@ export const projects: Project[] = [
   {
     slug: "orquestra-queue-system",
     title: "Orquestra Queue System",
+    metadata: {
+      description:
+        "Estudo de caso de um sistema autoral de agendamentos e filas, com foco em modelagem de domínio, arquitetura backend e processamento assíncrono.",
+    },
     featured: true,
     contextLabel: "Projeto autoral · Backend / Sistemas",
     contribution: "Modelagem de domínio, arquitetura backend e processamento assíncrono.",
@@ -185,6 +192,10 @@ export const projects: Project[] = [
   {
     slug: "sinaliza",
     title: "Sinaliza",
+    metadata: {
+      description:
+        "Plataforma experimental de aprendizagem de Libras desenvolvida para o HackBrasil, explorando visão computacional, educação e desenvolvimento full stack.",
+    },
     featured: true,
     contextLabel: "HackBrasil · Produto educacional / Full stack",
     contribution: "Engenharia full stack, visão computacional e desenvolvimento de produto.",
@@ -325,8 +336,12 @@ export const projects: Project[] = [
   {
     slug: "furafila-digital",
     title: "FuraFila Digital",
+    metadata: {
+      description:
+        "Projeto acadêmico de pedidos antecipados para cantinas, com foco em desenvolvimento backend, integração de sistemas e organização de pedidos.",
+    },
     color: "#ffba80",
-    contextLabel: "Projeto acadêmico · Full-stack / Backend",
+    contextLabel: "Projeto acadêmico · Full stack / Backend",
     contribution: "Liderança de equipe, desenvolvimento backend e integração de sistemas.",
     galleryPlacement: "afterSolution",
     caseStudy: {
@@ -362,7 +377,7 @@ export const projects: Project[] = [
     },
     tagline:
       "Sistema acadêmico para pedidos antecipados em cantina escolar, com carrinho, carteira digital e painel administrativo.",
-    role: "Líder de projeto / Back-end",
+    role: "Líder de projeto / Backend",
     period: "2026",
     imageUrl: "/furafila-logo.png",
     gallery: [
@@ -402,6 +417,10 @@ export const projects: Project[] = [
   {
     slug: "copa-do-mundo",
     title: "Copa do Mundo",
+    metadata: {
+      description:
+        "Álbum digital acadêmico que combina conteúdo sobre futebol, desenvolvimento frontend, interatividade e lógica de simulação.",
+    },
     color: "#0c38be",
     contextLabel: "Projeto acadêmico · Frontend",
     contribution: "Desenvolvimento frontend, álbum digital e lógica de simulação.",
@@ -424,7 +443,7 @@ export const projects: Project[] = [
     },
     tagline:
       "Álbum digital interativo da Copa do Mundo com simulador, escalação, quiz e conteúdo histórico.",
-    role: "Desenvolvedor Front-End",
+    role: "Desenvolvedor Frontend",
     period: "2026",
     imageUrl: "/copa-do-mundo.png",
     gallery: [
@@ -467,6 +486,10 @@ export const projects: Project[] = [
   {
     slug: "lendas-nacionais",
     title: "Lendas Nacionais",
+    metadata: {
+      description:
+        "Projeto acadêmico de biografias interativas, explorando desenvolvimento frontend, curadoria de conteúdo e cultura brasileira.",
+    },
     color: "#b80000",
     contextLabel: "Projeto acadêmico · Frontend",
     contribution: "Desenvolvimento frontend e curadoria de conteúdo interativo.",
@@ -489,7 +512,7 @@ export const projects: Project[] = [
     },
     tagline:
       "Experiência web introdutória sobre Roberto Rivellino e Sônia Braga, com curiosidades, linha do tempo, multimídia e quiz.",
-    role: "Desenvolvedor Front-End",
+    role: "Desenvolvedor Frontend",
     period: "2026",
     imageUrl: "/lendas-nacionais.png",
     gallery: [
@@ -531,6 +554,10 @@ export const projects: Project[] = [
   {
     slug: "finwise",
     title: "FinWise",
+    metadata: {
+      description:
+        "Projeto acadêmico de educação e organização financeira, com foco em liderança de equipe, desenvolvimento backend e integração mobile.",
+    },
     featured: true,
     contextLabel: "TCC · Mobile / Backend",
     contribution: "Liderança de equipe, desenvolvimento backend e integração mobile.",
@@ -637,13 +664,17 @@ export const projects: Project[] = [
   },
   {
     slug: "fala-fatec",
-    title: "Fala Fatec",
+    title: "FalaFatec",
+    metadata: {
+      description:
+        "Projeto desenvolvido no hackathon da FATEC Itaquera, explorando comunicação acadêmica, desenvolvimento de APIs e integração web.",
+    },
     contextLabel: "Hackathon · Backend / API Core",
     contribution: "Desenvolvimento da API Core, integração web e apresentação do produto.",
     galleryPlacement: "afterSolution",
     caseStudy: {
       context:
-        "O Fala Fatec foi criado no primeiro Hackathon de Programação da FATEC Itaquera, realizado em 26 de setembro de 2026. Foi meu primeiro hackathon: o evento reuniu oito horas de atividades, enquanto o MVP foi desenvolvido em um ciclo intensivo de quatro horas por uma equipe de quatro integrantes.",
+        "O FalaFatec foi criado no primeiro Hackathon de Programação da FATEC Itaquera, realizado em 26 de setembro de 2026. Foi meu primeiro hackathon: o evento reuniu oito horas de atividades, enquanto o MVP foi desenvolvido em um ciclo intensivo de quatro horas por uma equipe de quatro integrantes.",
       problem:
         "A equipe partiu da fragmentação das informações acadêmicas entre professores, estudantes, representantes e coordenação. A proposta era centralizar comunicados, aulas, provas, eventos e dúvidas em uma experiência multicanal, sem apresentar o MVP como solução institucional já implantada.",
       role:
@@ -673,7 +704,7 @@ export const projects: Project[] = [
     },
     tagline:
       "MVP multicanal criado em hackathon para centralizar comunicação acadêmica da FATEC Itaquera.",
-    role: "Back-end Web / API Core",
+    role: "Backend Web / API Core",
     period: "2026",
     gallery: [
       {
@@ -684,7 +715,7 @@ export const projects: Project[] = [
       {
         url: "/falafatec-pitch.webp",
         caption:
-          "Apresentação do Fala Fatec durante o primeiro Hackathon de Programação da FATEC Itaquera.",
+          "Apresentação do FalaFatec durante o primeiro Hackathon de Programação da FATEC Itaquera.",
       },
       {
         url: "/falafatec-premiacao.webp",
@@ -694,13 +725,13 @@ export const projects: Project[] = [
       {
         url: "/falafatec-equipe.webp",
         caption:
-          "Equipe do Fala Fatec ao final da apresentação do hackathon.",
+          "Equipe do FalaFatec ao final da apresentação do hackathon.",
       },
     ],
     description:
       "MVP criado no primeiro Hackathon de Programação da FATEC Itaquera para centralizar informações acadêmicas em uma experiência multicanal.",
     fullDescription:
-      "Desenvolvido em quatro horas por uma equipe de quatro integrantes, o Fala Fatec propunha aproximar alunos de comunicados, aulas, provas, eventos e dúvidas. Atuei principalmente na API Core com FastAPI, apoiei a integração web e participei do pitch que rendeu o terceiro lugar entre sete equipes.",
+      "Desenvolvido em quatro horas por uma equipe de quatro integrantes, o FalaFatec propunha aproximar alunos de comunicados, aulas, provas, eventos e dúvidas. Atuei principalmente na API Core com FastAPI, apoiei a integração web e participei do pitch que rendeu o terceiro lugar entre sete equipes.",
     tags: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "OpenAPI", "JWT"],
     evidenceLinks: [
       {
@@ -726,6 +757,10 @@ export const projects: Project[] = [
   {
     slug: "naymi-blog",
     title: "Blog da Naymi",
+    metadata: {
+      description:
+        "Blog desenvolvido com Next.js e Sanity, combinando identidade visual retrô, desenvolvimento web e gerenciamento editorial de conteúdo.",
+    },
     contextLabel: "Projeto autoral · Web / CMS",
     contribution: "Desenvolvimento web, identidade visual e integração de CMS.",
     galleryPlacement: "afterSolution",

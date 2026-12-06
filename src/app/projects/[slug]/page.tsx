@@ -1,13 +1,39 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/data/projects";
+import { pageMetadata } from "@/lib/seo";
 import { CaseStudyAfterGallery, CaseStudyBeforeGallery, CaseStudyFull, ProjectCaseTail } from "@/components/projects/CaseStudyContent";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 
 export async function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata | undefined> {
+  const params = await props.params;
+  const project = projects.find((p) => p.slug === params.slug);
+  if (project) {
+    return pageMetadata({
+      title: `${project.title} — Gael Guzman`,
+      description: project.metadata?.description ?? project.description,
+      path: `/projects/${project.slug}`,
+      type: "article",
+    });
+  }
+
+  return {
+    title: "Página não encontrada — Gael Guzman",
+    description: "A página que você procura não existe ou pode ter sido movida.",
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 export default async function ProjectDetails(props: {
@@ -20,7 +46,7 @@ export default async function ProjectDetails(props: {
   const galleryAfterSolution = project.galleryPlacement === "afterSolution";
 
   return (
-    <main className="min-h-screen bg-background text-text-primary">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-background text-text-primary">
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
         <Link
           href="/projects"
@@ -53,7 +79,7 @@ export default async function ProjectDetails(props: {
         {galleryAfterSolution ? (
           <>
             <div className="grid gap-14 py-16 md:py-20 lg:grid-cols-[180px_1fr]">
-              <aside className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Case study</aside>
+              <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Estudo de caso</div>
               <div className="max-w-3xl space-y-16">
                 <CaseStudyBeforeGallery project={project} />
               </div>
@@ -71,7 +97,7 @@ export default async function ProjectDetails(props: {
           </>
         ) : (
           <div className="grid gap-14 py-16 md:py-20 lg:grid-cols-[180px_1fr]">
-            <aside className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Case study</aside>
+            <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Estudo de caso</div>
             <div className="max-w-3xl space-y-16">
               <CaseStudyFull project={project} />
               <ProjectCaseTail project={project} />

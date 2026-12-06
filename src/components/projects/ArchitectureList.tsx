@@ -3,9 +3,9 @@ export function ArchitectureList({ items }: { items?: string[] }) {
 
   return (
     <section className="border-y border-border py-8">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+      <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
         Por dentro da implementação
-      </p>
+      </h2>
       <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary md:text-base">
         Uma visão direta de como as principais partes do projeto se conectam
         e qual é o papel de cada escolha técnica.
