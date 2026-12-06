@@ -35,21 +35,57 @@ export function Navbar() {
   };
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 },
-    );
+    let frame = 0;
 
-    NAV_ITEMS.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
+    const updateActiveSection = () => {
+      frame = 0;
+      const headerHeight = 64;
+      const availableHeight = Math.max(window.innerHeight - headerHeight, 1);
+      const readingBandStart = headerHeight + availableHeight * 0.25;
+      const readingBandEnd = headerHeight + availableHeight * 0.55;
+      const sections = Array.from(
+        document.querySelectorAll<HTMLElement>("main section[id]"),
+      );
+      let currentSection = "";
+      let greatestOverlap = 0;
 
-    return () => observer.disconnect();
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const overlap = Math.max(
+          0,
+          Math.min(rect.bottom, readingBandEnd) -
+            Math.max(rect.top, readingBandStart),
+        );
+        if (overlap > greatestOverlap) {
+          greatestOverlap = overlap;
+          currentSection = section.id;
+        }
+      });
+
+      const nextActiveSection = NAV_ITEMS.some(
+        ({ id }) => id === currentSection,
+      )
+        ? currentSection
+        : "";
+
+      setActiveSection((previous) =>
+        previous === nextActiveSection ? previous : nextActiveSection,
+      );
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -200,7 +236,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-              className="motion-reduce-final w-full border-t border-border bg-background"
+              className="motion-reduce-final max-h-[calc(100dvh_-_4rem)] w-full overflow-y-auto overscroll-contain border-t border-border bg-background"
             >
             <nav className="flex flex-col px-6 py-5 font-mono text-xs uppercase tracking-[0.14em]">
               {NAV_ITEMS.map((item) => {
