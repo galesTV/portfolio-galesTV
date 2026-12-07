@@ -82,7 +82,7 @@ export function NaymiEditorialFlowFigure() {
       legend="GROQ consulta o conteúdo, Portable Text renderiza blocos estruturados e a revalidação atualiza as páginas sem transformar o fluxo em pipeline editorial complexo."
       description="A autora edita no Sanity Studio, o conteúdo estruturado fica no CMS, o Next.js consulta e renderiza as páginas públicas e o site publicado apresenta o conteúdo sem exigir alteração de código."
     >
-      <ol className="grid gap-2 md:grid-cols-5">
+      <ol role="list" className="grid gap-2 md:grid-cols-5">
         <li><Node title="Autora" detail="edita conteúdo" /></li>
         <li><Node title="Sanity Studio" detail="interface editorial" /></li>
         <li><Node title="Conteúdo no CMS" detail="posts e reels" /></li>

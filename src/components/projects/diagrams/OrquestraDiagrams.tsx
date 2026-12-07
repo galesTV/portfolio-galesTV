@@ -20,11 +20,14 @@ function Lane({ label, children, className = "" }: { label: string; children: Re
   );
 }
 
-function Arrow({ label }: { label?: string }) {
+function Arrow({ label, verticalBelowXl = false }: { label?: string; verticalBelowXl?: boolean }) {
+  const verticalClass = verticalBelowXl ? "xl:hidden" : "md:hidden";
+  const horizontalClass = verticalBelowXl ? "hidden xl:inline" : "hidden md:inline";
+
   return (
     <div aria-hidden="true" className="flex items-center justify-center gap-2 text-text-muted">
-      <svg className="md:hidden" width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M5 0v14M1.5 11 5 15l3.5-4" stroke="currentColor" /></svg>
-      <svg className="hidden md:inline" width="26" height="10" viewBox="0 0 26 10" fill="none"><path d="M0 5h22M18 1l4 4-4 4" stroke="currentColor" /></svg>
+      <svg className={verticalClass} width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M5 0v14M1.5 11 5 15l3.5-4" stroke="currentColor" /></svg>
+      <svg className={horizontalClass} width="26" height="10" viewBox="0 0 26 10" fill="none"><path d="M0 5h22M18 1l4 4-4 4" stroke="currentColor" /></svg>
       {label ? <span className="font-mono text-xs">{label}</span> : null}
     </div>
   );
@@ -49,9 +52,9 @@ export function OrquestraArchitectureFigure() {
       legend="API e processors executam no mesmo processo. Redis/BullMQ representa a fila técnica de jobs, não a fila de espera do domínio."
       description="O frontend experimental comunica-se com a API por HTTP e, na linha mais recente, por WebSocket experimental. A API coordena o domínio, persiste em PostgreSQL por Prisma e publica jobs em Redis/BullMQ. Processors no mesmo processo consomem jobs, revalidam estado e persistem alterações."
     >
-      <div className="grid gap-3 lg:grid-cols-[0.8fr_auto_1.4fr] lg:items-center">
+      <div className="grid gap-3 xl:grid-cols-[0.8fr_auto_1.4fr] xl:items-center">
         <Node title="Frontend" detail="acompanhamento e confirmação" state="experimental" />
-        <Arrow label="HTTP" />
+        <Arrow label="HTTP" verticalBelowXl />
         <div className="rounded-md border border-accent/70 p-3">
           <div className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-accent">Mesmo processo da aplicação</div>
           <div className="grid gap-2.5 md:grid-cols-3">
@@ -68,7 +71,7 @@ export function OrquestraArchitectureFigure() {
           <Node title="Redis + BullMQ" detail="filas técnicas de jobs" />
         </Lane>
         <Lane label="Relações operacionais">
-          <ul className="grid gap-2.5">
+          <ul role="list" className="grid gap-2.5">
             <Relation from="API/domínio" label="persiste em" to="PostgreSQL" detail="operações de banco" />
             <Relation from="API" label="publica em" to="Redis/BullMQ" detail="jobs assíncronos" />
             <Relation from="Processors" label="consomem" to="jobs" detail="revalidam e persistem em PostgreSQL" />
