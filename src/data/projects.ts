@@ -85,13 +85,13 @@ export const projects: Project[] = [
       decisions: [
         "A fila evoluiu de uma fila única por estabelecimento para filas específicas por horário, aproximando a modelagem do problema real.",
         "PostgreSQL permanece como fonte de verdade. Transações interativas agrupam operações relacionadas, e um índice parcial único busca impedir dois agendamentos ativos no mesmo estabelecimento e horário.",
-        "Advisory transaction locks foram explorados para serializar operações por horário. O mecanismo existe no código, mas sua regressão runtime impede afirmar eficácia operacional neste momento.",
+        "Advisory transaction locks foram implementados na linha de desenvolvimento para serializar operações por estabelecimento e horário. O mecanismo existe no código, mas a regressão runtime impede afirmar eficácia operacional neste momento.",
         "Redis e BullMQ sustentam o processamento assíncrono de promoção, expiração e notificações, separando a fila de espera do domínio da fila técnica de jobs.",
         "Os jobs de expiração carregam a identidade do agendamento e do horário. Antes de cancelar uma reserva, o worker revalida essas informações e verifica seu estado atual, reduzindo o risco de interferência de jobs obsoletos.",
         "A renumeração da fila usa um offset temporário durante a transação para evitar colisões com a restrição de unicidade das posições.",
       ],
       solution:
-        "A solução combina API REST em NestJS, PostgreSQL como fonte de verdade, Prisma, Redis/BullMQ e workers de agendamento e notificação no mesmo processo. A release inicial exercitou localmente a promoção assíncrona após cancelamento. A linha de desenvolvimento evoluiu essa base com catálogo de horários, filas por estabelecimento e horário, transações interativas, constraints, revalidação de estado, proteção contra jobs obsoletos e atualização experimental via WebSocket.",
+        "A solução combina API REST em NestJS, PostgreSQL como fonte de verdade, Prisma, Redis/BullMQ e processors de agendamento e notificação no mesmo processo. A release inicial exercitou localmente a promoção assíncrona após cancelamento; a linha de desenvolvimento evoluiu essa base com catálogo de horários, filas por estabelecimento e horário e atualização experimental via WebSocket.",
       result:
         "A promoção da release inicial foi exercitada em ambiente local, embora usasse o horário errado — problema que motivou a evolução da modelagem. As migrations da linha mais recente foram aplicadas no ambiente auditado, e o código passou a incluir mecanismos mais rigorosos de integridade e concorrência.",
       currentState:
@@ -208,7 +208,7 @@ export const projects: Project[] = [
       contribution:
         "Projeto individual em que conduzi direção de produto, escopo, documentação, decisões técnicas, arquitetura, integração full stack, experimentos de visão computacional e entrega. Usei IA como apoio ao desenvolvimento, mantendo curadoria, integração, validação e responsabilidade pelas escolhas publicadas.",
       solution:
-        "A solução combina uma landing cinematográfica em cinco atos e um PWA educacional com trilhas, módulos, motor de lições, experiência guiada demonstrativa, Biblioteca Cultural, autenticação, progresso e fallback offline. A landing usa Three.js e a identidade Constelação; o PWA inclui um laboratório experimental com MediaPipe no navegador para rastrear mãos e orientar posicionamento e estabilidade, separado da jornada pedagógica oficial.",
+        "A solução combina uma landing cinematográfica em cinco atos e um PWA educacional com trilhas, módulos, motor de lições, experiência guiada demonstrativa, Biblioteca Cultural, autenticação, progresso e fallback offline. A landing usa Three.js e a identidade Constelação; o laboratório experimental do PWA permanece separado da jornada pedagógica oficial.",
       decisions: [
         "Duas aplicações Next.js independentes separam landing e PWA, com deployments próprios e sem adicionar uma camada de monorepo que o projeto não utiliza. Supabase Auth, PostgreSQL, migrations e RLS sustentam autenticação e progresso; a sincronização remota ainda requer validação integrada.",
         "A governança pedagógica foi incorporada às regras de publicação. A estrutura curricular é independente do conteúdo disponível aos estudantes, e a publicação depende de revisões, autorizações e direitos de uso de mídia. Cada revisão fica vinculada à versão analisada; se o conteúdo muda, a aprovação anterior não deve bastar. O comportamento é fail-closed: sem evidência atual, a publicação não acontece. A Biblioteca Cultural possui critérios documentais próprios, distintos da validação especializada exigida para lições pedagógicas.",
@@ -352,7 +352,7 @@ export const projects: Project[] = [
       role:
         "Atuei como líder do projeto, responsável por todo o backend e pelo apoio à integração do frontend. Também acompanhei a divisão de tarefas com a equipe: Cauê e Isabelly no frontend, Gustavo na integração e Nicolas no banco de dados, com colaboração entre as áreas durante a entrega.",
       solution:
-        "A solução combinou páginas em HTML, CSS e JavaScript com uma API em Node.js e Express. A modelagem relacional de usuários, produtos, pedidos e itens foi construída com Nicolas; no backend, implementei rotas, controllers e consultas para cadastro e login com bcrypt, upload de imagens com Multer, carrinho, checkout, histórico de pedidos e painel administrativo de status.",
+        "A solução combinou páginas em HTML, CSS e JavaScript com uma API em Node.js e Express. A modelagem relacional de usuários, produtos, pedidos e itens foi construída com Nicolas. No backend, implementei rotas, controllers e consultas para carrinho, checkout, histórico e painel.",
       decisions: [
         "Separar rotas e controllers para organizar os fluxos de alunos, administradores, produtos e pedidos.",
         "Utilizar uma transação MySQL no checkout para agrupar a criação do pedido e de seus itens, com commit apenas após as escritas e rollback em caso de falha.",
@@ -680,7 +680,7 @@ export const projects: Project[] = [
       role:
         "Minha responsabilidade principal foi o backend e a API Core com Python e FastAPI. Também ajudei no frontend na reta final e participei do pitch. Thiago concentrou-se em WhatsApp, automação e contribuição backend; Cauê no frontend e UI; Lucas na liderança técnica, arquitetura, IA e pitch.",
       solution:
-        "Implementei a base da API com FastAPI, SQLAlchemy e SQLite, incluindo schemas, endpoints REST, operações CRUD e consultas acadêmicas para comunicados, alunos, aulas, provas, eventos e sugestões. A API também incluiu autenticação de professores com JWT e documentação OpenAPI/Swagger. A proposta multicanal conectava esse núcleo ao portal web, ao bridge de WhatsApp e ao Gemini; no MVP, o frontend chegou a ser integrado e apresentado, enquanto a conexão completa entre todos os componentes ficou parcialmente implementada.",
+        "Implementei a base da API Core com FastAPI, SQLAlchemy e SQLite, incluindo schemas, endpoints REST, operações CRUD, consultas acadêmicas, autenticação de professores com JWT e documentação OpenAPI/Swagger. O portal web demonstrou o uso da API; WhatsApp e recursos de IA permaneceram parciais ou propostos dentro da visão multicanal.",
       decisions: [
         "Priorizar contratos HTTP simples e documentados para permitir desenvolvimento paralelo em poucas horas.",
         "Separar informações acadêmicas oficiais, consultadas na API, das respostas generativas de IA.",
@@ -772,11 +772,9 @@ export const projects: Project[] = [
       role:
         "Desenvolvi a experiência frontend, a direção visual e a integração com um CMS headless. Também implementei a arquitetura de consulta e renderização de conteúdo, sem desenvolver um CMS ou backend editorial próprio.",
       solution:
-        "A aplicação usa Next.js App Router, React, TypeScript e Tailwind CSS. Escolhi o Sanity após recomendações de que seria acessível para a Naymi gerenciar conteúdo sem conhecimentos técnicos avançados; essa escolha também evitou construir um backend editorial específico. Posts e reels são modelados em schemas, consultados com GROQ, renderizados com componentes React e Portable Text, e atualizados por revalidação configurada nas páginas.",
+        "A aplicação usa Next.js App Router, React, TypeScript e Tailwind CSS. Escolhi o Sanity porque permitiria à Naymi gerenciar conteúdo sem conhecimentos técnicos avançados e evitou construir um backend editorial específico. Posts e reels são modelados em schemas, consultados com GROQ, renderizados com componentes React e Portable Text, e atualizados por revalidação configurada nas páginas. Conteúdo e apresentação ficam separados, com metadados dinâmicos e renderização estruturada.",
       decisions: [
-        "Separar conteúdo e apresentação com Sanity CMS e Sanity Studio.",
         "Transformar janelas de sistemas antigos, polaroides, arquivo cronológico e referências dos anos 1990/2000 em componentes reutilizáveis.",
-        "Usar metadados dinâmicos e renderização estruturada para que o conteúdo editorial não fique preso a páginas estáticas.",
       ],
       challenges: [
         "A maior dificuldade foi a responsividade: preservar a estética retrô e a densidade visual sem comprometer navegação em telas menores.",
