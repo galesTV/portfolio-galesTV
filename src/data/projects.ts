@@ -1,6 +1,26 @@
+export type ProjectGalleryKind =
+  | "horizontal-web"
+  | "vertical-mobile"
+  | "multi-screen"
+  | "terminal-evidence"
+  | "documentary-photo"
+  | "design-prototype"
+  | "experimental-cv";
+
 export interface ProjectGalleryItem {
   url: string;
+  alt?: string;
   caption?: string;
+  kind?: ProjectGalleryKind;
+  width?: number;
+  height?: number;
+  fit?: "cover" | "contain";
+  evidenceNote?: string;
+  group?: string;
+  groupTitle?: string;
+  groupNote?: string;
+  layout?: "grid" | "stack" | "media-context";
+  eyebrow?: string;
 }
 
 export type ProjectLinkType =
@@ -122,13 +142,99 @@ export const projects: Project[] = [
     imageUrl: "/orquestra.png",
     gallery: [
       {
-        url: "/orquestra-front.png",
+        url: "/projects/orquestra-queue-system/orquestra-main-composite.webp",
+        alt: "Composição editorial com a interface promovida do Orquestra ao lado de evidências reais de API, banco e worker.",
         caption:
-          "Protótipo experimental da interface de acompanhamento do Orquestra Queue System.",
+          "Composição editorial de capturas reais do frontend experimental e da execução backend; não representa uma única tela do produto.",
+        kind: "multi-screen",
+        width: 1600,
+        height: 889,
+        fit: "contain",
+        evidenceNote:
+          "A interface promovida foi sustentada por fixture. A branch main foi exercitada localmente no fluxo de criação, cancelamento, execução do worker e promoção, sem validar integralmente a aplicação.",
       },
       {
-        url: "/orquestra-back.jpg",
-        caption: "Estrutura da API e logs de execução do serviço backend.",
+        url: "/projects/orquestra-queue-system/orquestra-search-crop.webp",
+        alt: "Interface experimental de busca do Orquestra com campos para establishment ID e customer ID.",
+        caption: "Busca e acompanhamento de agendamento.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 680,
+        fit: "contain",
+        group: "experimental-interfaces",
+        groupTitle: "Interfaces experimentais relacionadas",
+        groupNote:
+          "As três capturas abaixo são estados relacionados do frontend experimental local, sustentados por fixtures. Elas não constituem um fluxo integrado validado de ponta a ponta.",
+        layout: "grid",
+        evidenceNote: "Captura real da interface experimental em ambiente local.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-waiting-crop.webp",
+        alt: "Interface experimental da sala de espera do Orquestra indicando posição na fila e tempo estimado.",
+        caption: "Sala de espera com posição na fila.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 680,
+        fit: "contain",
+        group: "experimental-interfaces",
+        evidenceNote: "Estado visual de acompanhamento; não comprova transição executada pelo worker.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-promoted-crop.webp",
+        alt: "Interface experimental do Orquestra informando que a vez chegou, com contador e ação de confirmação.",
+        caption: "Promoção aguardando confirmação.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 730,
+        fit: "contain",
+        group: "experimental-interfaces",
+        evidenceNote: "Estado sustentado por fixture direto no PostgreSQL descartável.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-mobile-waiting-crop.webp",
+        alt: "Visualização mobile experimental da sala de espera do Orquestra.",
+        caption: "Sala de espera em viewport mobile.",
+        kind: "vertical-mobile",
+        width: 390,
+        height: 740,
+        fit: "contain",
+        group: "mobile-context",
+        groupTitle: "Leitura mobile do acompanhamento",
+        groupNote:
+          "A composição aproxima a captura vertical do contexto editorial em desktop. O recorte conservador remove apenas a faixa inferior vazia que continha o indicador de desenvolvimento do Next.js; o conteúdo da interface permanece intacto.",
+        layout: "media-context",
+        evidenceNote:
+          "Captura real do frontend experimental sustentado por fixture; não representa validação end-to-end da aplicação.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-worker-transcript.png",
+        alt: "Composição de saídas reais de API, PostgreSQL e worker mostrando cancelamento, fila e promoção assíncrona.",
+        caption: "Execução local do backend após cancelamento.",
+        kind: "terminal-evidence",
+        width: 1600,
+        height: 1799,
+        fit: "contain",
+        group: "backend-evidence",
+        groupTitle: "Evidências backend locais",
+        groupNote:
+          "Os registros abaixo documentam execução local com dados sintéticos. Eles não demonstram escala, produção nem garantias formais de concorrência.",
+        layout: "stack",
+        eyebrow: "Transcript de execução",
+        evidenceNote:
+          "Composição editorial de saídas reais da branch main no fluxo de criação, cancelamento, execução do worker e promoção.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-bullmq-jobs.webp",
+        alt: "Interface do BullMQ com jobs de processamento e estados observados durante a execução local.",
+        caption: "Jobs e estados observados no BullMQ.",
+        kind: "terminal-evidence",
+        width: 1400,
+        height: 1026,
+        fit: "contain",
+        group: "backend-evidence",
+        eyebrow: "Observação BullMQ",
+        evidenceNote:
+          "A fila técnica de jobs é distinta da fila de espera do domínio; a observação local não comprova garantias de concorrência.",
       },
     ],
     description:
