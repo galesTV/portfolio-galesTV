@@ -10,18 +10,20 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:64px_64px]" />
 
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pb-24 pt-32 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[1fr_280px] lg:items-end">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-end lg:gap-10 xl:grid-cols-[minmax(0,1fr)_280px] xl:gap-12">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="motion-reduce-final mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary"
+              className="motion-reduce-final mb-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary"
             >
               <span className="text-accent">01</span>
               <span>{profileData.role}</span>
-              <span className="h-px w-10 bg-border" />
-              <span>São Paulo, BR</span>
+              <span className="flex items-center gap-3 whitespace-nowrap">
+                <span className="h-px w-10 bg-border" />
+                <span>São Paulo, BR</span>
+              </span>
             </motion.div>
 
             <motion.h1
@@ -39,7 +41,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="motion-reduce-final mt-10 grid max-w-4xl gap-8 md:grid-cols-[minmax(0,520px)_1fr]"
+              className="motion-reduce-final mt-10 grid max-w-4xl gap-8 md:grid-cols-[minmax(0,520px)_1fr] lg:grid-cols-[minmax(0,480px)_auto] lg:gap-6 xl:grid-cols-[minmax(0,520px)_1fr] xl:gap-8"
             >
               <p className="text-base leading-7 text-text-secondary md:text-lg">
                 Sou {profileData.name}, desenvolvedor de software com foco em
@@ -51,7 +53,7 @@ export function Hero() {
               <div className="flex items-start md:justify-end">
                 <a
                   href="#projects"
-                  className="group inline-flex min-h-11 items-center gap-3 border-b border-border pb-2 font-mono text-xs uppercase tracking-[0.16em] text-text-primary transition-colors hover:border-accent hover:text-accent"
+                  className="group inline-flex min-h-11 items-center gap-3 whitespace-nowrap border-b border-border pb-2 font-mono text-xs uppercase tracking-[0.16em] text-text-primary transition-colors hover:border-accent hover:text-accent"
                 >
                   Ver trabalho
                   <ArrowUpRight
