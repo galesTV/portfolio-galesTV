@@ -7,6 +7,15 @@ export type ProjectGalleryKind =
   | "design-prototype"
   | "experimental-cv";
 
+export interface ProjectGalleryTextAlternative {
+  summary: string;
+  type: "transcript" | "equivalent-description";
+  sections: Array<{
+    title: string;
+    content: string;
+  }>;
+}
+
 export interface ProjectGalleryItem {
   url: string;
   alt?: string;
@@ -21,6 +30,7 @@ export interface ProjectGalleryItem {
   groupNote?: string;
   layout?: "grid" | "stack" | "media-context";
   eyebrow?: string;
+  textAlternative?: ProjectGalleryTextAlternative;
 }
 
 export type ProjectLinkType =
@@ -82,6 +92,163 @@ export interface Project {
     future?: string[];
   };
 }
+
+const orquestraWorkerTranscriptTextAlternative: ProjectGalleryTextAlternative = {
+  summary: "Consultar transcrição textual",
+  type: "transcript",
+  sections: [
+    {
+      title: "API real",
+      content: `POST /appointments → HTTP 201
+{
+  "id": "d3fbafa3-bd98-4842-b16b-582072b988c7",
+  "startTime": "2026-12-07T17:00:00.000Z",
+  "status": "SCHEDULED",
+  "customerId": "22222222-2222-4222-8222-222222222222",
+  "establishmentId": "11111111-1111-4111-8111-111111111111"
+}
+
+PATCH /appointments/d3fbafa3-bd98-4842-b16b-582072b988c7/cancel → HTTP 200
+{
+  "id": "d3fbafa3-bd98-4842-b16b-582072b988c7",
+  "startTime": "2026-12-07T17:00:00.000Z",
+  "status": "CANCELED",
+  "customerId": "22222222-2222-4222-8222-222222222222",
+  "establishmentId": "11111111-1111-4111-8111-111111111111"
+}`,
+    },
+    {
+      title: "PostgreSQL antes/depois",
+      content: `BEFORE cancellation — appointments
+                  id                  |              customerId              |  status   |      startTime
+--------------------------------------+--------------------------------------+-----------+---------------------
+ d3fbafa3-bd98-4842-b16b-582072b988c7 | 22222222-2222-4222-8222-222222222222 | SCHEDULED | 2026-12-07 17:00:00
+(1 row)
+
+BEFORE cancellation — waiting queue
+                  id                  |              customerId              | position |        joinedAt
+--------------------------------------+--------------------------------------+----------+-------------------------
+ eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee | 33333333-3333-4333-8333-333333333333 |        1 | 2026-12-07 15:08:18.859
+ ffffffff-ffff-4fff-8fff-ffffffffffff | 44444444-4444-4444-8444-444444444444 |        2 | 2026-12-07 15:08:18.859
+(2 rows)
+
+AFTER worker processing — appointments
+                  id                  |              customerId              |        status        |        startTime
+--------------------------------------+--------------------------------------+----------------------+-------------------------
+ 9e9bb1fc-8080-4865-9828-5dd157976864 | 33333333-3333-4333-8333-333333333333 | WAITING_CONFIRMATION | 2026-12-07 15:08:19.147
+ d3fbafa3-bd98-4842-b16b-582072b988c7 | 22222222-2222-4222-8222-222222222222 | CANCELED             | 2026-12-07 17:00:00
+(2 rows)
+
+AFTER worker processing — waiting queue
+                  id                  |              customerId              | position |        joinedAt
+--------------------------------------+--------------------------------------+----------+-------------------------
+ ffffffff-ffff-4fff-8fff-ffffffffffff | 44444444-4444-4444-8444-444444444444 |        2 | 2026-12-07 15:08:18.859
+(1 row)
+
+`,
+    },
+    {
+      title: "Worker e notificação",
+      content: `[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 1 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] ✅ Client 33333333-3333-4333-8333-333333333333 promoted successfully!
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] ✉️ Processing notification for job 1
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] 📢 [NOTIFICATION] Hello 33333333-3333-4333-8333-333333333333! A spot has opened at establishment 11111111-1111-4111-8111-111111111111.
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] ⏳ You have 10 minutes to confirm your appointment, or the spot will be offered to the next person!
+[Nest] 20055  - 12/07/2026, 3:04:04 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 2 of type: check-expiration
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 3 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] ✅ Client 33333333-3333-4333-8333-333333333333 promoted successfully!
+[Nest] 20055  - 12/07/2026, 3:18:19 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 4 of type: check-expiration
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 6 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] ✅ Client 44444444-4444-4444-8444-444444444444 promoted successfully!
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] ✉️ Processing notification for job 3
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] 📢 [NOTIFICATION] Hello 44444444-4444-4444-8444-444444444444! A spot has opened at establishment 11111111-1111-4111-8111-111111111111.
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] ⏳ You have 10 minutes to confirm your appointment, or the spot will be offered to the next person!`,
+    },
+    {
+      title: "Leitura editorial",
+      content: `O primeiro agendamento foi cancelado pela API. O worker consumiu process-cancellation, removeu o primeiro cliente da WaitingQueue e criou um appointment WAITING_CONFIRMATION. A posição do segundo cliente remanescente não foi renumerada na branch main.`,
+    },
+    {
+      title: "Nota da composição",
+      content: `Composição editorial de saída real; cores ANSI normalizadas. Logs completos em reproduction/output/.`,
+    },
+  ],
+};
+
+const orquestraBullmqTextAlternative: ProjectGalleryTextAlternative = {
+  summary: "Consultar transcrição textual",
+  type: "transcript",
+  sections: [
+    {
+      title: "Job process-cancellation concluído",
+      content: `opts
+{"attempts":0}
+ats
+1
+data
+{"appointmentId":"0251bf40-6b64-48d2-813a-e6d3acbc2088","establishmentId":"11111111-1111-4111-8111-111111111111"}
+timestamp
+1796655244892
+delay
+0
+name
+process-cancellation
+processedOn
+1796655244894
+finishedOn
+1796655244912
+returnvalue
+null
+priority
+0
+atm
+1`,
+    },
+    {
+      title: "Job check-expiration agendado",
+      content: `timestamp
+1796655244911
+opts
+{"delay":600000,"attempts":0}
+name
+check-expiration
+priority
+0
+data
+{"customerId":"33333333-3333-4333-8333-333333333333","establishmentId":"11111111-1111-4111-8111-111111111111"}
+delay
+600000`,
+    },
+    {
+      title: "Chaves BullMQ observadas",
+      content: `bull:appointment-queue:1
+bull:appointment-queue:2
+bull:appointment-queue:completed
+bull:appointment-queue:delayed
+bull:appointment-queue:events
+bull:appointment-queue:id
+bull:appointment-queue:meta
+bull:appointment-queue:stalled-check
+bull:notification-queue:1
+bull:notification-queue:completed
+bull:notification-queue:events
+bull:notification-queue:id
+bull:notification-queue:meta
+bull:notification-queue:stalled-check`,
+    },
+    {
+      title: "Nota de escopo",
+      content: `BullMQ/Redis é a espinha dorsal assíncrona de jobs. Não é a fila de espera de domínio; a fila de clientes é persistida em PostgreSQL.`,
+    },
+    {
+      title: "Nota da composição",
+      content: `Composição editorial de saída real; cores ANSI normalizadas. Logs completos em reproduction/output/.`,
+    },
+  ],
+};
 
 export const projects: Project[] = [
   {
@@ -222,6 +389,7 @@ export const projects: Project[] = [
         eyebrow: "Transcript de execução",
         evidenceNote:
           "Composição editorial de saídas reais da branch main no fluxo de criação, cancelamento, execução do worker e promoção.",
+        textAlternative: orquestraWorkerTranscriptTextAlternative,
       },
       {
         url: "/projects/orquestra-queue-system/orquestra-bullmq-jobs.webp",
@@ -235,6 +403,7 @@ export const projects: Project[] = [
         eyebrow: "Observação BullMQ",
         evidenceNote:
           "A fila técnica de jobs é distinta da fila de espera do domínio; a observação local não comprova garantias de concorrência.",
+        textAlternative: orquestraBullmqTextAlternative,
       },
     ],
     description:

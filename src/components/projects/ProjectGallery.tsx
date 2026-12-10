@@ -42,6 +42,33 @@ function sizesFor(kind: ProjectGalleryKind, compact = false) {
   }
 }
 
+function TextAlternativeDisclosure({ item }: { item: ProjectGalleryItem }) {
+  if (!item.textAlternative) return null;
+
+  const typeLabel = item.textAlternative.type === "transcript" ? "Transcrição literal" : "Descrição textual equivalente";
+
+  return (
+    <details className="border-t border-border">
+      <summary className="cursor-pointer px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+        {item.textAlternative.summary}
+      </summary>
+      <div className="border-t border-border px-3 py-4 md:px-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">{typeLabel}</p>
+        <div className="mt-4 grid gap-5">
+          {item.textAlternative.sections.map((section) => (
+            <div key={section.title} className="min-w-0">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-primary">{section.title}</h4>
+              <pre className="mt-2 max-w-full whitespace-pre-wrap break-words font-mono text-[11px] leading-[1.55] text-text-secondary">
+                {section.content}
+              </pre>
+            </div>
+          ))}
+        </div>
+      </div>
+    </details>
+  );
+}
+
 function GalleryFigure({
   item,
   index,
@@ -89,6 +116,7 @@ function GalleryFigure({
           >
             <div className="min-w-[720px]">{image}</div>
           </div>
+          <TextAlternativeDisclosure item={item} />
         </div>
       ) : (
         <div className={`overflow-hidden border border-border bg-surface ${kind === "vertical-mobile" ? "mx-auto max-w-[320px]" : ""}`}>
