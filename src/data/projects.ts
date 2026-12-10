@@ -1,6 +1,36 @@
+export type ProjectGalleryKind =
+  | "horizontal-web"
+  | "vertical-mobile"
+  | "multi-screen"
+  | "terminal-evidence"
+  | "documentary-photo"
+  | "design-prototype"
+  | "experimental-cv";
+
+export interface ProjectGalleryTextAlternative {
+  summary: string;
+  type: "transcript" | "equivalent-description";
+  sections: Array<{
+    title: string;
+    content: string;
+  }>;
+}
+
 export interface ProjectGalleryItem {
   url: string;
+  alt?: string;
   caption?: string;
+  kind?: ProjectGalleryKind;
+  width?: number;
+  height?: number;
+  fit?: "cover" | "contain";
+  evidenceNote?: string;
+  group?: string;
+  groupTitle?: string;
+  groupNote?: string;
+  layout?: "grid" | "stack" | "media-context";
+  eyebrow?: string;
+  textAlternative?: ProjectGalleryTextAlternative;
 }
 
 export type ProjectLinkType =
@@ -63,6 +93,163 @@ export interface Project {
   };
 }
 
+const orquestraWorkerTranscriptTextAlternative: ProjectGalleryTextAlternative = {
+  summary: "Consultar transcrição textual",
+  type: "transcript",
+  sections: [
+    {
+      title: "API real",
+      content: `POST /appointments → HTTP 201
+{
+  "id": "d3fbafa3-bd98-4842-b16b-582072b988c7",
+  "startTime": "2026-12-07T17:00:00.000Z",
+  "status": "SCHEDULED",
+  "customerId": "22222222-2222-4222-8222-222222222222",
+  "establishmentId": "11111111-1111-4111-8111-111111111111"
+}
+
+PATCH /appointments/d3fbafa3-bd98-4842-b16b-582072b988c7/cancel → HTTP 200
+{
+  "id": "d3fbafa3-bd98-4842-b16b-582072b988c7",
+  "startTime": "2026-12-07T17:00:00.000Z",
+  "status": "CANCELED",
+  "customerId": "22222222-2222-4222-8222-222222222222",
+  "establishmentId": "11111111-1111-4111-8111-111111111111"
+}`,
+    },
+    {
+      title: "PostgreSQL antes/depois",
+      content: `BEFORE cancellation — appointments
+                  id                  |              customerId              |  status   |      startTime
+--------------------------------------+--------------------------------------+-----------+---------------------
+ d3fbafa3-bd98-4842-b16b-582072b988c7 | 22222222-2222-4222-8222-222222222222 | SCHEDULED | 2026-12-07 17:00:00
+(1 row)
+
+BEFORE cancellation — waiting queue
+                  id                  |              customerId              | position |        joinedAt
+--------------------------------------+--------------------------------------+----------+-------------------------
+ eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee | 33333333-3333-4333-8333-333333333333 |        1 | 2026-12-07 15:08:18.859
+ ffffffff-ffff-4fff-8fff-ffffffffffff | 44444444-4444-4444-8444-444444444444 |        2 | 2026-12-07 15:08:18.859
+(2 rows)
+
+AFTER worker processing — appointments
+                  id                  |              customerId              |        status        |        startTime
+--------------------------------------+--------------------------------------+----------------------+-------------------------
+ 9e9bb1fc-8080-4865-9828-5dd157976864 | 33333333-3333-4333-8333-333333333333 | WAITING_CONFIRMATION | 2026-12-07 15:08:19.147
+ d3fbafa3-bd98-4842-b16b-582072b988c7 | 22222222-2222-4222-8222-222222222222 | CANCELED             | 2026-12-07 17:00:00
+(2 rows)
+
+AFTER worker processing — waiting queue
+                  id                  |              customerId              | position |        joinedAt
+--------------------------------------+--------------------------------------+----------+-------------------------
+ ffffffff-ffff-4fff-8fff-ffffffffffff | 44444444-4444-4444-8444-444444444444 |        2 | 2026-12-07 15:08:18.859
+(1 row)
+
+`,
+    },
+    {
+      title: "Worker e notificação",
+      content: `[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 1 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [AppointmentsProcessor] ✅ Client 33333333-3333-4333-8333-333333333333 promoted successfully!
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] ✉️ Processing notification for job 1
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] 📢 [NOTIFICATION] Hello 33333333-3333-4333-8333-333333333333! A spot has opened at establishment 11111111-1111-4111-8111-111111111111.
+[Nest] 20055  - 12/07/2026, 2:54:04 PM     LOG [NotificationProcessor] ⏳ You have 10 minutes to confirm your appointment, or the spot will be offered to the next person!
+[Nest] 20055  - 12/07/2026, 3:04:04 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 2 of type: check-expiration
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 3 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 3:08:19 PM     LOG [AppointmentsProcessor] ✅ Client 33333333-3333-4333-8333-333333333333 promoted successfully!
+[Nest] 20055  - 12/07/2026, 3:18:19 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 4 of type: check-expiration
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] ⚙️ Processing job 6 of type: process-cancellation
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] 🔄 Orchestrating queue for the establishment: 11111111-1111-4111-8111-111111111111
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [AppointmentsProcessor] ✅ Client 44444444-4444-4444-8444-444444444444 promoted successfully!
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] ✉️ Processing notification for job 3
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] 📢 [NOTIFICATION] Hello 44444444-4444-4444-8444-444444444444! A spot has opened at establishment 11111111-1111-4111-8111-111111111111.
+[Nest] 20055  - 12/07/2026, 3:19:59 PM     LOG [NotificationProcessor] ⏳ You have 10 minutes to confirm your appointment, or the spot will be offered to the next person!`,
+    },
+    {
+      title: "Leitura editorial",
+      content: `O primeiro agendamento foi cancelado pela API. O worker consumiu process-cancellation, removeu o primeiro cliente da WaitingQueue e criou um appointment WAITING_CONFIRMATION. A posição do segundo cliente remanescente não foi renumerada na branch main.`,
+    },
+    {
+      title: "Nota da composição",
+      content: `Composição editorial de saída real; cores ANSI normalizadas. Logs completos em reproduction/output/.`,
+    },
+  ],
+};
+
+const orquestraBullmqTextAlternative: ProjectGalleryTextAlternative = {
+  summary: "Consultar transcrição textual",
+  type: "transcript",
+  sections: [
+    {
+      title: "Job process-cancellation concluído",
+      content: `opts
+{"attempts":0}
+ats
+1
+data
+{"appointmentId":"0251bf40-6b64-48d2-813a-e6d3acbc2088","establishmentId":"11111111-1111-4111-8111-111111111111"}
+timestamp
+1796655244892
+delay
+0
+name
+process-cancellation
+processedOn
+1796655244894
+finishedOn
+1796655244912
+returnvalue
+null
+priority
+0
+atm
+1`,
+    },
+    {
+      title: "Job check-expiration agendado",
+      content: `timestamp
+1796655244911
+opts
+{"delay":600000,"attempts":0}
+name
+check-expiration
+priority
+0
+data
+{"customerId":"33333333-3333-4333-8333-333333333333","establishmentId":"11111111-1111-4111-8111-111111111111"}
+delay
+600000`,
+    },
+    {
+      title: "Chaves BullMQ observadas",
+      content: `bull:appointment-queue:1
+bull:appointment-queue:2
+bull:appointment-queue:completed
+bull:appointment-queue:delayed
+bull:appointment-queue:events
+bull:appointment-queue:id
+bull:appointment-queue:meta
+bull:appointment-queue:stalled-check
+bull:notification-queue:1
+bull:notification-queue:completed
+bull:notification-queue:events
+bull:notification-queue:id
+bull:notification-queue:meta
+bull:notification-queue:stalled-check`,
+    },
+    {
+      title: "Nota de escopo",
+      content: `BullMQ/Redis é a espinha dorsal assíncrona de jobs. Não é a fila de espera de domínio; a fila de clientes é persistida em PostgreSQL.`,
+    },
+    {
+      title: "Nota da composição",
+      content: `Composição editorial de saída real; cores ANSI normalizadas. Logs completos em reproduction/output/.`,
+    },
+  ],
+};
+
 export const projects: Project[] = [
   {
     slug: "orquestra-queue-system",
@@ -122,13 +309,101 @@ export const projects: Project[] = [
     imageUrl: "/orquestra.png",
     gallery: [
       {
-        url: "/orquestra-front.png",
+        url: "/projects/orquestra-queue-system/orquestra-main-composite.webp",
+        alt: "Composição editorial com a interface promovida do Orquestra ao lado de evidências reais de API, banco e worker.",
         caption:
-          "Protótipo experimental da interface de acompanhamento do Orquestra Queue System.",
+          "Composição editorial de capturas reais do frontend experimental e da execução backend; não representa uma única tela do produto.",
+        kind: "multi-screen",
+        width: 1600,
+        height: 889,
+        fit: "contain",
+        evidenceNote:
+          "A interface promovida foi sustentada por fixture. A branch main foi exercitada localmente no fluxo de criação, cancelamento, execução do worker e promoção, sem validar integralmente a aplicação.",
       },
       {
-        url: "/orquestra-back.jpg",
-        caption: "Estrutura da API e logs de execução do serviço backend.",
+        url: "/projects/orquestra-queue-system/orquestra-search-crop.webp",
+        alt: "Interface experimental de busca do Orquestra com campos para establishment ID e customer ID.",
+        caption: "Busca e acompanhamento de agendamento.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 680,
+        fit: "contain",
+        group: "experimental-interfaces",
+        groupTitle: "Interfaces experimentais relacionadas",
+        groupNote:
+          "As três capturas abaixo são estados relacionados do frontend experimental local, sustentados por fixtures. Elas não constituem um fluxo integrado validado de ponta a ponta.",
+        layout: "grid",
+        evidenceNote: "Captura real da interface experimental em ambiente local.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-waiting-crop.webp",
+        alt: "Interface experimental da sala de espera do Orquestra indicando posição na fila e tempo estimado.",
+        caption: "Sala de espera com posição na fila.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 680,
+        fit: "contain",
+        group: "experimental-interfaces",
+        evidenceNote: "Estado visual de acompanhamento; não comprova transição executada pelo worker.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-promoted-crop.webp",
+        alt: "Interface experimental do Orquestra informando que a vez chegou, com contador e ação de confirmação.",
+        caption: "Promoção aguardando confirmação.",
+        kind: "horizontal-web",
+        width: 940,
+        height: 730,
+        fit: "contain",
+        group: "experimental-interfaces",
+        evidenceNote: "Estado sustentado por fixture direto no PostgreSQL descartável.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-mobile-waiting-crop.webp",
+        alt: "Visualização mobile experimental da sala de espera do Orquestra.",
+        caption: "Sala de espera em viewport mobile.",
+        kind: "vertical-mobile",
+        width: 390,
+        height: 740,
+        fit: "contain",
+        group: "mobile-context",
+        groupTitle: "Leitura mobile do acompanhamento",
+        groupNote:
+          "A composição aproxima a captura vertical do contexto editorial em desktop. O recorte conservador remove apenas a faixa inferior vazia que continha o indicador de desenvolvimento do Next.js; o conteúdo da interface permanece intacto.",
+        layout: "media-context",
+        evidenceNote:
+          "Captura real do frontend experimental sustentado por fixture; não representa validação end-to-end da aplicação.",
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-worker-transcript.png",
+        alt: "Composição de saídas reais de API, PostgreSQL e worker mostrando cancelamento, fila e promoção assíncrona.",
+        caption: "Execução local do backend após cancelamento.",
+        kind: "terminal-evidence",
+        width: 1600,
+        height: 1799,
+        fit: "contain",
+        group: "backend-evidence",
+        groupTitle: "Evidências backend locais",
+        groupNote:
+          "Os registros abaixo documentam execução local com dados sintéticos. Eles não demonstram escala, produção nem garantias formais de concorrência.",
+        layout: "stack",
+        eyebrow: "Transcript de execução",
+        evidenceNote:
+          "Composição editorial de saídas reais da branch main no fluxo de criação, cancelamento, execução do worker e promoção.",
+        textAlternative: orquestraWorkerTranscriptTextAlternative,
+      },
+      {
+        url: "/projects/orquestra-queue-system/orquestra-bullmq-jobs.webp",
+        alt: "Interface do BullMQ com jobs de processamento e estados observados durante a execução local.",
+        caption: "Jobs e estados observados no BullMQ.",
+        kind: "terminal-evidence",
+        width: 1400,
+        height: 1026,
+        fit: "contain",
+        group: "backend-evidence",
+        eyebrow: "Observação BullMQ",
+        evidenceNote:
+          "A fila técnica de jobs é distinta da fila de espera do domínio; a observação local não comprova garantias de concorrência.",
+        textAlternative: orquestraBullmqTextAlternative,
       },
     ],
     description:
