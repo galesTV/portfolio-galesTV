@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
-import { CaseStudyAfterGallery, CaseStudyBeforeGallery, CaseStudyFull, ProjectCaseTail } from "@/components/projects/CaseStudyContent";
+import { CaseStudyAfterGallery, CaseStudyBeforeGallery, CaseStudyFull, ProjectCaseTail, ProjectTechnicalFigure } from "@/components/projects/CaseStudyContent";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 
@@ -80,16 +80,22 @@ export default async function ProjectDetails(props: {
           <>
             <div className="grid gap-14 py-16 md:py-20 lg:grid-cols-[180px_1fr]">
               <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Estudo de caso</div>
-              <div className="max-w-3xl space-y-16">
+              <div className="min-w-0 max-w-3xl space-y-16 break-words">
                 <CaseStudyBeforeGallery project={project} />
               </div>
             </div>
+
+            {project.technicalFigure && (
+              <div className="pb-16 md:pb-20">
+                <ProjectTechnicalFigure project={project} />
+              </div>
+            )}
 
             <ProjectGallery project={project} />
 
             <div className="grid gap-14 py-16 md:py-20 lg:grid-cols-[180px_1fr]">
               <div />
-              <div className="max-w-3xl space-y-16">
+              <div className="min-w-0 max-w-3xl space-y-16 break-words">
                 <CaseStudyAfterGallery project={project} />
                 <ProjectCaseTail project={project} />
               </div>
@@ -98,7 +104,7 @@ export default async function ProjectDetails(props: {
         ) : (
           <div className="grid gap-14 py-16 md:py-20 lg:grid-cols-[180px_1fr]">
             <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">Estudo de caso</div>
-            <div className="max-w-3xl space-y-16">
+            <div className="min-w-0 max-w-3xl space-y-16 break-words">
               <CaseStudyFull project={project} />
               <ProjectCaseTail project={project} />
             </div>

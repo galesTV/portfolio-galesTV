@@ -92,3 +92,142 @@ export function NaymiEditorialFlowFigure() {
     </TechnicalFigure>
   );
 }
+
+function SentinelaNode({
+  title,
+  detail,
+  state,
+  warning = false,
+}: {
+  title: string;
+  detail: string;
+  state: string;
+  warning?: boolean;
+}) {
+  return (
+    <div className="flex flex-col rounded-md border border-border bg-surface-raised px-3 py-2.5">
+      <strong className="text-sm font-medium leading-5 text-text-primary">{title}</strong>
+      <p className="mt-2 text-xs leading-5 text-text-secondary md:text-sm">{detail}</p>
+      <div className="mt-auto pt-3">
+        <span className={`inline-flex rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${warning ? "text-text-muted" : "text-accent"}`}>
+          {state}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function SentinelaFlowStep({
+  children,
+  first = false,
+  className = "",
+}: {
+  children: React.ReactNode;
+  first?: boolean;
+  className?: string;
+}) {
+  return (
+    <li className={`relative min-w-0 ${className}`}>
+      {!first && (
+        <svg aria-hidden="true" className="absolute -left-4 top-1/2 hidden -translate-y-1/2 text-text-muted lg:block" width="16" height="10" viewBox="0 0 24 10" fill="none">
+          <path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" />
+        </svg>
+      )}
+      {children}
+    </li>
+  );
+}
+
+function SentinelaReviewQueueNode() {
+  return (
+    <div className="rounded-md border border-border bg-surface-raised px-3 py-2.5">
+      <strong className="text-sm font-medium leading-5 text-text-primary">Findings / fila de revisão</strong>
+      <p className="mt-2 text-xs leading-5 text-text-secondary md:text-sm">
+        Cada Finding registra critério, evidência e limitação; evidência insuficiente permanece explícita.
+      </p>
+      <div className="mt-3 border-t border-border pt-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-text-muted">Revisão humana</span>
+        <p className="mt-1.5 text-xs leading-5 text-text-secondary md:text-sm">
+          A fila agrupa ocorrências por movimento; status manual registra decisão humana, sem veredicto automático.
+        </p>
+      </div>
+      <div className="pt-3">
+        <span className="inline-flex rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-accent">
+          implementado
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function SentinelaReviewFlowFigure() {
+  return (
+    <TechnicalFigure
+      eyebrow="Figura 01"
+      title="Das fontes oficiais à revisão humana"
+      intro="Integração inicial de dados públicos, regras explicáveis e conferência humana."
+      legend="Equivalente textual: fontes oficiais alimentam coleta limitada, normalização em modelo comum, regras determinísticas, Findings explicáveis e fila de revisão humana. Evidência insuficiente permanece explícita. Portal da Transparência depende de credencial e não foi executado no ambiente auditado. Referências regionais de preço complementam as regras; IA é ramo opcional e explicativo, fora do cálculo de evidências. Alerta não comprova fraude; ausência de alerta não comprova regularidade."
+      description="Fontes oficiais alimentam coleta e normalização limitada, o modelo comum FoodMovement e regras determinísticas. As regras produzem Findings com critérios, evidências e limitações; esses achados alimentam uma fila de revisão humana com status manual. PNCP e Compras.gov.br foram exercitados por sondas públicas pontuais; Portal da Transparência depende de credencial. Referências regionais de preço entram como comparação limitada. IA é um ramo opcional e explicativo, fora do cálculo de evidências e sem decisão final."
+    >
+      <ol role="list" className="grid gap-3 lg:grid-cols-[1.15fr_repeat(4,minmax(0,1fr))] lg:items-start lg:gap-4">
+        <SentinelaFlowStep first className="grid content-between gap-3 lg:row-span-2">
+          <SentinelaNode
+            title="PNCP"
+            detail="publicações e itens de contratação"
+            state="implementado · sondas pontuais"
+          />
+          <SentinelaNode
+            title="Compras.gov.br"
+            detail="CATMAT e preços praticados"
+            state="implementado · sondas pontuais"
+          />
+          <SentinelaNode
+            title="Portal da Transparência"
+            detail="convênios e transferências"
+            state="requer credencial · não executado"
+            warning
+          />
+        </SentinelaFlowStep>
+        <SentinelaFlowStep>
+          <SentinelaNode
+            title="Coleta e normalização inicial"
+            detail="consultas independentes, filtros locais, tolerância a falhas e deduplicação por proveniência"
+            state="implementado"
+          />
+        </SentinelaFlowStep>
+        <SentinelaFlowStep>
+          <SentinelaNode
+            title="Modelo comum FoodMovement"
+            detail="preserva fonte, identificador, valores, localidade, período e registro bruto"
+            state="implementado"
+          />
+        </SentinelaFlowStep>
+        <SentinelaFlowStep>
+          <SentinelaNode
+            title="Regras determinísticas"
+            detail="duplicidade conservadora, preço atípico por mediana e dados obrigatórios ausentes"
+            state="implementado"
+          />
+        </SentinelaFlowStep>
+        <SentinelaFlowStep>
+          <SentinelaReviewQueueNode />
+        </SentinelaFlowStep>
+        <li className="border-t border-border pt-4 lg:col-start-2 lg:col-span-4 lg:pt-3">
+          <div className="grid gap-3 lg:grid-cols-2">
+            <SentinelaNode
+              title="Referência regional de preço"
+              detail="Compras.gov.br complementa itens PNCP por UF/município; amostra insuficiente é sinal informativo, não alerta."
+              state="implementado com limitações"
+            />
+            <SentinelaNode
+              title="Análise com IA"
+              detail="opcional e sob demanda; recebe registros e achados já calculados, sem produzir evidência nova."
+              state="opcional · não validada end-to-end"
+              warning
+            />
+          </div>
+        </li>
+      </ol>
+    </TechnicalFigure>
+  );
+}

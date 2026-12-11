@@ -10,6 +10,7 @@ import {
   FalaFatecArchitectureFigure,
   FuraFilaOrderTransactionFigure,
   NaymiEditorialFlowFigure,
+  SentinelaReviewFlowFigure,
 } from "./diagrams/ComplementaryDiagrams";
 import { FinWiseArchitectureFigure, FinWiseGoalDepositFigure } from "./diagrams/FinWiseDiagrams";
 import {
@@ -72,6 +73,11 @@ export function CaseStudyBeforeGallery({ project }: { project: Project }) {
       {project.slug === "naymi-blog" && <NaymiEditorialFlowFigure />}
     </>
   );
+}
+
+export function ProjectTechnicalFigure({ project }: { project: Project }) {
+  if (project.technicalFigure === "sentinela-review-flow") return <SentinelaReviewFlowFigure />;
+  return null;
 }
 
 export function CaseStudyAfterGallery({ project }: { project: Project }) {
