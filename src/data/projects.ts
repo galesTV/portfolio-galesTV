@@ -33,6 +33,29 @@ export interface ProjectGalleryItem {
   textAlternative?: ProjectGalleryTextAlternative;
 }
 
+export type EditorialMediaPresentation =
+  | {
+      mode: "cover";
+      aspectRatio: readonly [number, number];
+      position?: "center" | "top";
+    }
+  | {
+      mode: "contain";
+      aspectRatio: readonly [number, number];
+      position?: "center" | "top";
+    }
+  | { mode: "natural" };
+
+export interface EditorialProjectMedia {
+  url: string;
+  alt: string;
+  caption: string;
+  evidenceNote: string;
+  width: number;
+  height: number;
+  presentation: EditorialMediaPresentation;
+}
+
 export type ProjectLinkType =
   | "demo"
   | "repository"
@@ -75,6 +98,7 @@ export interface Project {
     description: string;
   };
   galleryPlacement?: "beforeContent" | "afterSolution";
+  editorialMedia?: EditorialProjectMedia;
   caseStudy?: {
     summary?: string;
     context?: string;
@@ -406,6 +430,15 @@ export const projects: Project[] = [
         textAlternative: orquestraBullmqTextAlternative,
       },
     ],
+    editorialMedia: {
+      url: "/projects/orquestra-queue-system/orquestra-main-composite.webp",
+      alt: "Composição editorial com a interface promovida do Orquestra ao lado de evidências reais de API, banco e worker.",
+      caption: "Composição documental de capturas reais do frontend experimental e da execução backend.",
+      evidenceNote: "Composição editorial · interface experimental sustentada por fixture · backend exercitado localmente",
+      width: 1600,
+      height: 889,
+      presentation: { mode: "cover", aspectRatio: [16, 10] },
+    },
     description:
       "Sistema autoral de agendamentos e filas de espera criado para aprofundar concorrência, integridade transacional e processamento assíncrono em backend.",
     fullDescription:
@@ -468,7 +501,7 @@ export const projects: Project[] = [
     slug: "sinaliza",
     title: "Sinaliza",
     metadata: {
-      description:
+    description:
         "Plataforma experimental de aprendizagem de Libras desenvolvida para o HackBrasil, explorando visão computacional, educação e desenvolvimento full stack.",
     },
     featured: true,
@@ -542,6 +575,15 @@ export const projects: Project[] = [
           "Landing cinematográfica do Sinaliza, organizada como narrativa de apresentação do produto.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/sinaliza/sinaliza-home-hero-crop.webp",
+      alt: "Recorte visual da identidade Constelação do Sinaliza.",
+      caption: "Identidade visual Constelação da apresentação do Sinaliza.",
+      evidenceNote: "Identidade visual · não representa reconhecimento de Libras validado",
+      width: 940,
+      height: 860,
+      presentation: { mode: "natural" },
+    },
     description:
       "Plataforma de aprendizagem de Libras criada individualmente para o HackBrasil 2026, com PWA educacional, trilhas estruturadas e laboratório experimental de visão computacional.",
     fullDescription:
@@ -669,6 +711,15 @@ export const projects: Project[] = [
         caption: "Painel administrativo com pedidos ativos em demonstração.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/furafila-digital/furafila-admin-queue.webp",
+      alt: "Fila administrativa de pedidos do FuraFila Digital.",
+      caption: "Fila administrativa de pedidos do FuraFila Digital.",
+      evidenceNote: "Ambiente local acadêmico · dados sintéticos",
+      width: 1200,
+      height: 475,
+      presentation: { mode: "natural" },
+    },
     description:
       "Plataforma web acadêmica para organizar pedidos antecipados em uma cantina escolar.",
     fullDescription:
@@ -735,6 +786,15 @@ export const projects: Project[] = [
         caption: "Simulador da Copa com grupos e fase eliminatória.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/copa-do-mundo/copa-home-groups.webp",
+      alt: "Tela inicial do projeto Copa do Mundo com grupos e seleções.",
+      caption: "Tela inicial do álbum digital da Copa do Mundo.",
+      evidenceNote: "Interface acadêmica real · recorte sem fotografias de jogadores",
+      width: 1200,
+      height: 727,
+      presentation: { mode: "natural" },
+    },
     description:
       "Projeto frontend acadêmico sobre a Copa do Mundo de 2026, com álbum digital, simulador, escalação, quiz e histórico.",
     fullDescription:
@@ -804,6 +864,15 @@ export const projects: Project[] = [
         caption: "Quiz interativo sobre Rivellino e Sônia Braga.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/lendas-nacionais/lendas-header-crop.webp",
+      alt: "Cabeçalho da interface do projeto Lendas Nacionais sem fotografias de terceiros.",
+      caption: "Cabeçalho da interface do projeto Lendas Nacionais.",
+      evidenceNote: "Recorte documental sem fotografias de terceiros",
+      width: 1331,
+      height: 260,
+      presentation: { mode: "natural" },
+    },
     description:
       "Projeto frontend acadêmico sobre Roberto Rivellino e Sônia Braga, com conteúdo cultural e interações em JavaScript.",
     fullDescription:
@@ -830,7 +899,7 @@ export const projects: Project[] = [
     slug: "finwise",
     title: "FinWise",
     metadata: {
-      description:
+    description:
         "Projeto acadêmico de educação e organização financeira, com foco em liderança de equipe, desenvolvimento backend e integração mobile.",
     },
     featured: true,
@@ -903,6 +972,15 @@ export const projects: Project[] = [
           "Apresentação do FinWise ao público durante a participação da equipe na FECEG em 2025.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/finwise/finwise-implemented-hero.webp",
+      alt: "Dashboard implementado do FinWise em composição horizontal.",
+      caption: "Interface implementada do FinWise com dados fictícios.",
+      evidenceNote: "Interface implementada · dados fictícios · projeto acadêmico concluído",
+      width: 1600,
+      height: 900,
+      presentation: { mode: "natural" },
+    },
     description:
       "Aplicativo mobile de organização financeira pessoal desenvolvido em equipe como TCC, com transações, categorias, metas e planejamento.",
     fullDescription:
@@ -1003,6 +1081,15 @@ export const projects: Project[] = [
           "Equipe do FalaFatec ao final da apresentação do hackathon.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/fala-fatec/falafatec-comunicados.webp",
+      alt: "Interface histórica de comunicados do FalaFatec.",
+      caption: "Interface histórica de comunicados do FalaFatec.",
+      evidenceNote: "Interface acadêmica recuperada · integração de IA não verificada",
+      width: 1440,
+      height: 900,
+      presentation: { mode: "cover", aspectRatio: [16, 10] },
+    },
     description:
       "MVP criado no primeiro Hackathon de Programação da FATEC Itaquera para centralizar informações acadêmicas em uma experiência multicanal.",
     fullDescription:
@@ -1081,6 +1168,15 @@ export const projects: Project[] = [
         caption: "Tela do Sanity CMS com posts e reels gerenciados fora do código.",
       },
     ],
+    editorialMedia: {
+      url: "/projects/naymi-blog/naymi-archive-window.webp",
+      alt: "Arquivo cronológico do Naymi Blog em janela retrô.",
+      caption: "Arquivo cronológico do Naymi Blog em janela retrô.",
+      evidenceNote: "Interface pública · escopo de autorização documentado",
+      width: 605,
+      height: 655,
+      presentation: { mode: "cover", aspectRatio: [6, 5], position: "top" },
+    },
     description:
       "Blog pessoal com identidade Y2K, experiência editorial própria e conteúdo gerenciado por CMS headless.",
     fullDescription:
