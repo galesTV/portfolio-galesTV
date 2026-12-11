@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const otherProjectSlugs = [
+  "sentinela-alimentos",
   "fala-fatec",
   "furafila-digital",
   "naymi-blog",
