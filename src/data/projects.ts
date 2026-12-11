@@ -275,6 +275,36 @@ bull:notification-queue:stalled-check`,
   ],
 };
 
+const falaFatecOpenApiTextAlternative: ProjectGalleryTextAlternative = {
+  summary: "Consultar descrição textual da API",
+  type: "equivalent-description",
+  sections: [
+    {
+      title: "Identificação da documentação",
+      content: `Título visível: FATEC Itaquera API
+Fonte indicada: /openapi.json
+Descrição visível: API de comunicação acadêmica para professores, alunos e chatbot da FATEC Itaquera.`,
+    },
+    {
+      title: "Grupo default — rotas visíveis",
+      content: `POST /professores — Criar Professor
+POST /login — Login Professor
+POST /comunicados — Criar Comunicado
+GET /comunicados — Listar Comunicados
+GET /comunicados/pendentes — Listar Pendentes
+GET /comunicados/{comunicado_id} — Buscar Comunicado
+PUT /comunicados/{comunicado_id} — Atualizar Comunicado
+DELETE /comunicados/{comunicado_id} — Deletar Comunicado
+PATCH /comunicados/{comunicado_id}/marcar-enviado — Marcar Como Enviado
+POST /alunos — Criar Aluno`,
+    },
+    {
+      title: "Limite da evidência visual",
+      content: `O recorte termina na linha POST /alunos — Criar Aluno. Rotas adicionais do documento OpenAPI não estão visíveis nessa captura e não foram incluídas nesta descrição.`,
+    },
+  ],
+};
+
 export const projects: Project[] = [
   {
     slug: "orquestra-queue-system",
@@ -1390,7 +1420,7 @@ export const projects: Project[] = [
       },
       {
         url: "/projects/fala-fatec/falafatec-openapi-crop.webp",
-        alt: "Endpoints documentados na API Core do FalaFatec.",
+        alt: "Documentação Swagger da API Core do FalaFatec, com rotas visíveis de professores, login, comunicados e alunos.",
         caption: "Evidência técnica da API Core; não prova integração completa com IA.",
         kind: "terminal-evidence",
         width: 1200,
@@ -1398,6 +1428,7 @@ export const projects: Project[] = [
         fit: "contain",
         eyebrow: "OpenAPI/Swagger",
         evidenceNote: "Documentação OpenAPI/Swagger da API implementada no hackathon.",
+        textAlternative: falaFatecOpenApiTextAlternative,
       },
     ],
     editorialMedia: {
