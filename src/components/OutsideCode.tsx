@@ -68,7 +68,7 @@ export function OutsideCode() {
                           className="h-auto w-full"
                           width={1200}
                           height={1600}
-                          sizes="(min-width: 1280px) 299px, (min-width: 1024px) 24vw, (min-width: 640px) 38vw, calc(100vw - 3rem)"
+                          sizes="(min-width: 1228px) 294px, (min-width: 1024px) calc(40vw - 198px), (min-width: 816px) 294px, (min-width: 640px) calc(40vw - 33px), calc(100vw - 50px)"
                           loading="lazy"
                         />
                       </div>
@@ -84,7 +84,7 @@ export function OutsideCode() {
                           className="h-auto w-full"
                           width={1599}
                           height={899}
-                          sizes="(min-width: 1280px) 449px, (min-width: 1024px) 36vw, (min-width: 640px) 57vw, calc(100vw - 3rem)"
+                          sizes="(min-width: 1228px) 451px, (min-width: 1024px) calc(60vw - 286px), (min-width: 816px) 451px, (min-width: 640px) calc(60vw - 39px), calc(100vw - 50px)"
                           loading="lazy"
                         />
                       </div>
@@ -195,7 +195,7 @@ export function OutsideCode() {
                         className="h-auto w-full"
                         width={1600}
                         height={1065}
-                        sizes="(min-width: 1024px) 768px, calc(100vw - 3rem)"
+                        sizes="(min-width: 1228px) 766px, (min-width: 1024px) calc(100vw - 462px), (min-width: 816px) 766px, calc(100vw - 50px)"
                         loading="lazy"
                       />
                     </div>
@@ -219,7 +219,7 @@ export function OutsideCode() {
                       className="h-auto w-full"
                       width={5202}
                       height={3464}
-                      sizes="(min-width: 1024px) 768px, calc(100vw - 3rem)"
+                      sizes="(min-width: 1228px) 766px, (min-width: 1024px) calc(100vw - 462px), (min-width: 816px) 766px, calc(100vw - 50px)"
                       loading="lazy"
                     />
                   </div>

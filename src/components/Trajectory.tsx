@@ -53,7 +53,7 @@ const items: TrajectoryItem[] = [
         "Treino do Flamengo de Guarulhos durante a experiência em análise de desempenho.",
       width: 1599,
       height: 899,
-      sizes: "(min-width: 1024px) 672px, calc(100vw - 3rem)",
+      sizes: "(min-width: 1280px) 582px, (min-width: 1024px) calc(100vw - 698px), (min-width: 720px) 670px, calc(100vw - 50px)",
     },
   },
   {
@@ -67,7 +67,7 @@ const items: TrajectoryItem[] = [
       caption: "FinWise na feira de TCC da ETEC.",
       width: 960,
       height: 1280,
-      sizes: "(min-width: 640px) 384px, calc(100vw - 3rem)",
+      sizes: "(min-width: 1080px) 382px, (min-width: 1024px) calc(100vw - 698px), (min-width: 432px) 382px, calc(100vw - 50px)",
       figureClassName: "max-w-sm",
     },
   },
@@ -102,7 +102,7 @@ const items: TrajectoryItem[] = [
       caption: "Apresentação do FalaFatec no primeiro hackathon.",
       width: 1600,
       height: 1065,
-      sizes: "(min-width: 1024px) 672px, calc(100vw - 3rem)",
+      sizes: "(min-width: 1280px) 582px, (min-width: 1024px) calc(100vw - 698px), (min-width: 720px) 670px, calc(100vw - 50px)",
     },
   },
   {
