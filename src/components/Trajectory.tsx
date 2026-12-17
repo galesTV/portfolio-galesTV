@@ -1,6 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
+
+type TrajectoryMedia = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  sizes: string;
+  figureClassName?: string;
+};
 
 type TrajectoryItem = {
   period: string;
@@ -8,6 +19,7 @@ type TrajectoryItem = {
   text: string;
   meta?: string;
   highlights?: string[];
+  media?: TrajectoryMedia;
 };
 
 const items: TrajectoryItem[] = [
@@ -34,12 +46,30 @@ const items: TrajectoryItem[] = [
     title: "Análise de desempenho no futebol",
     meta: "Experiência prática · Flamengo de Guarulhos",
     text: "Por aproximadamente duas semanas, participei de uma experiência prática relacionada à análise de desempenho e mercado no futebol no Flamengo de Guarulhos. Foi uma vivência fora do desenvolvimento de software, mas que reforçou algo que também encontro na programação: observar informações, identificar padrões e transformar análise em decisão.",
+    media: {
+      src: "/flamengo_guarulhos2.jpg",
+      alt: "Atletas em treino no campo do Flamengo de Guarulhos ao fim da tarde",
+      caption:
+        "Treino do Flamengo de Guarulhos durante a experiência em análise de desempenho.",
+      width: 1599,
+      height: 899,
+      sizes: "(min-width: 1024px) 672px, calc(100vw - 3rem)",
+    },
   },
   {
     period: "TCC · ETEC",
     title: "Liderança técnica no FinWise",
     meta: "Projeto em equipe · Backend",
     text: "No FinWise, projeto de conclusão de curso da ETEC de Guarulhos, atuei como líder técnico de uma equipe, com responsabilidade pelo backend e colaboração no frontend na reta final. A experiência aproximou desenvolvimento de software de decisões de produto, organização de dados e integração entre diferentes partes de um aplicativo de gestão financeira.",
+    media: {
+      src: "/finwise-feira-tcc.webp",
+      alt: "Equipe do FinWise reunida no estande durante a feira de TCC da ETEC",
+      caption: "FinWise na feira de TCC da ETEC.",
+      width: 960,
+      height: 1280,
+      sizes: "(min-width: 640px) 384px, calc(100vw - 3rem)",
+      figureClassName: "max-w-sm",
+    },
   },
   {
     period: "07/11/2025 — 07/01/2026",
@@ -66,6 +96,14 @@ const items: TrajectoryItem[] = [
     meta: "Hackathon FATEC · FalaFatec",
     text: "No Hackathon da FATEC Itaquera, participei do desenvolvimento do FalaFatec. Atuei no backend do site e colaborei com o frontend na reta final. A experiência exigiu contratos claros, integração entre componentes e capacidade de entrega em pouco tempo — e terminou com o projeto em 3º lugar entre 7 equipes.",
     highlights: ["3º lugar entre 7 equipes"],
+    media: {
+      src: "/falafatec-pitch.webp",
+      alt: "Gael apresentando o projeto FalaFatec durante o hackathon da FATEC",
+      caption: "Apresentação do FalaFatec no primeiro hackathon.",
+      width: 1600,
+      height: 1065,
+      sizes: "(min-width: 1024px) 672px, calc(100vw - 3rem)",
+    },
   },
   {
     period: "Novembro de 2026",
@@ -138,6 +176,27 @@ export function Trajectory() {
                           </span>
                         ))}
                       </div>
+                    )}
+
+                    {item.media && (
+                      <figure
+                        className={`mt-7 ${item.media.figureClassName ?? ""}`}
+                      >
+                        <div className="overflow-hidden border border-border bg-surface">
+                          <Image
+                            src={item.media.src}
+                            alt={item.media.alt}
+                            width={item.media.width}
+                            height={item.media.height}
+                            sizes={item.media.sizes}
+                            className="h-auto w-full"
+                            loading="lazy"
+                          />
+                        </div>
+                        <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] leading-5 text-text-muted">
+                          {item.media.caption}
+                        </figcaption>
+                      </figure>
                     )}
                   </div>
                 </motion.article>
