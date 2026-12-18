@@ -59,21 +59,39 @@ export function OutsideCode() {
                     sistema, identificar padrões e transformar informação em
                     decisão.
                   </p>
-                  <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Image
-                      src="/flamengo_guarulhos1.jpg"
-                      alt="Muro externo do estádio do Flamengo de Guarulhos com escudo e a frase Ninho do Corvo"
-                      className="aspect-[4/3] w-full object-cover"
-                      width={400}
-                      height={300}
-                    />
-                    <Image
-                      src="/flamengo_guarulhos2.jpg"
-                      alt="Atletas em treino no campo do Flamengo de Guarulhos ao fim da tarde"
-                      className="aspect-[4/3] w-full object-cover"
-                      width={400}
-                      height={300}
-                    />
+                  <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-10 sm:items-start">
+                    <figure className="sm:col-span-4">
+                      <div className="overflow-hidden border border-border bg-surface">
+                        <Image
+                          src="/editorial/outside-flamengo-ninho-corvo.webp"
+                          alt="Muro externo do estádio do Flamengo de Guarulhos com escudo e a frase Ninho do Corvo"
+                          className="h-auto w-full"
+                          width={1200}
+                          height={1600}
+                          sizes="(min-width: 1228px) 294px, (min-width: 1024px) calc(40vw - 198px), (min-width: 816px) 294px, (min-width: 640px) calc(40vw - 33px), calc(100vw - 50px)"
+                          loading="lazy"
+                        />
+                      </div>
+                      <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] leading-5 text-text-muted">
+                        Ninho do Corvo, estádio do Flamengo de Guarulhos.
+                      </figcaption>
+                    </figure>
+                    <figure className="sm:col-span-6 sm:mt-14">
+                      <div className="overflow-hidden border border-border bg-surface">
+                        <Image
+                          src="/flamengo_guarulhos2.jpg"
+                          alt="Atletas em treino no campo do Flamengo de Guarulhos ao fim da tarde"
+                          className="h-auto w-full"
+                          width={1599}
+                          height={899}
+                          sizes="(min-width: 1228px) 451px, (min-width: 1024px) calc(60vw - 286px), (min-width: 816px) 451px, (min-width: 640px) calc(60vw - 39px), calc(100vw - 50px)"
+                          loading="lazy"
+                        />
+                      </div>
+                      <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] leading-5 text-text-muted">
+                        Treino do Flamengo de Guarulhos ao fim da tarde.
+                      </figcaption>
+                    </figure>
                   </div>
 
                   <div className="mt-10 border-t border-border pt-6">
@@ -169,16 +187,22 @@ export function OutsideCode() {
                   <span className="text-accent">FalaFatec</span>
                 </div>
                 <div className="max-w-3xl">
-                  <div className="mb-8 overflow-hidden border border-border bg-surface">
-                    <Image
-                      src="/hackaton2.png"
-                      alt="Gael apresentando o projeto FalaFatec durante o hackathon"
-                      className="max-h-[560px] w-full object-cover object-center"
-                      width={400}
-                      height={300}
-                      loading="lazy"
-                    />
-                  </div>
+                  <figure className="mb-8">
+                    <div className="overflow-hidden border border-border bg-surface">
+                      <Image
+                        src="/falafatec-pitch.webp"
+                        alt="Gael apresentando o projeto FalaFatec durante o hackathon da FATEC"
+                        className="h-auto w-full"
+                        width={1600}
+                        height={1065}
+                        sizes="(min-width: 1228px) 766px, (min-width: 1024px) calc(100vw - 462px), (min-width: 816px) 766px, calc(100vw - 50px)"
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] leading-5 text-text-muted">
+                      Apresentação do FalaFatec no primeiro hackathon.
+                    </figcaption>
+                  </figure>
                   <p className="text-lg font-medium leading-8 text-text-primary sm:text-xl">
                     Construir com outras pessoas também é uma parte do processo.
                   </p>
@@ -188,13 +212,14 @@ export function OutsideCode() {
                     decisão, colaboração e capacidade de adaptação.
                   </p>
 
-                  <div className="mt-8">
+                  <div className="mt-8 overflow-hidden border border-border bg-surface">
                     <Image
                       src="/hackaton1.png"
                       alt="Equipe do Hackathon da Fatec"
-                      className="aspect-video w-full object-cover"
-                      width={400}
-                      height={300}
+                      className="h-auto w-full"
+                      width={5202}
+                      height={3464}
+                      sizes="(min-width: 1228px) 766px, (min-width: 1024px) calc(100vw - 462px), (min-width: 816px) 766px, calc(100vw - 50px)"
                       loading="lazy"
                     />
                   </div>
@@ -221,9 +246,10 @@ export function OutsideCode() {
                   <Image
                     src="/profile2.jpg"
                     alt="Gael caminhando em um corredor enquanto carrega um notebook"
-                    className="aspect-square w-full object-cover rounded-sm"
-                    width={400}
-                    height={300}
+                    className="h-auto w-full rounded-sm"
+                    width={2050}
+                    height={2048}
+                    sizes="(min-width: 768px) 220px, calc(100vw - 3rem)"
                     loading="lazy"
                   />
                 </div>
