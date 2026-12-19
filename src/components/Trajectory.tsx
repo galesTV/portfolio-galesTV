@@ -282,7 +282,10 @@ function ProjectsGallery() {
         <div className="lg:col-span-6">
           <CroppedFalaFatecFigure />
         </div>
-        <figure className="min-w-0 md:col-span-2 lg:col-span-6">
+        <figure
+          className="min-w-0 md:col-span-2 lg:col-span-6"
+          aria-describedby="orquestra-architecture-description"
+        >
           <div className="relative aspect-[1440/1000] overflow-hidden border border-[#333b45]">
             <Image
               src={images.orquestra.src}
@@ -300,6 +303,15 @@ function ProjectsGallery() {
               Diagrama técnico do sistema de filas e agendamentos.
             </span>
           </figcaption>
+          <p id="orquestra-architecture-description" className="sr-only">
+            O cliente envia uma requisição PATCH /cancel ao controller de
+            agendamentos da API NestJS. O controller aciona o serviço de
+            agendamentos, que atualiza os registros no PostgreSQL e publica um
+            job de processamento de cancelamento no Redis por meio do BullMQ.
+            O Queue Processor consome esse job, processa a atualização da fila
+            de espera e persiste o estado resultante dos agendamentos no
+            PostgreSQL.
+          </p>
         </figure>
       </div>
     </div>
