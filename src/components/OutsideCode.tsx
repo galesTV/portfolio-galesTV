@@ -189,7 +189,7 @@ export function OutsideCode() {
                     href="https://youtu.be/RxQ8UfoVCQE"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="break-all underline decoration-border underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="break-words underline decoration-border underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     https://youtu.be/RxQ8UfoVCQE
                   </a>
