@@ -1,155 +1,443 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 
-type TrajectoryItem = {
-  period: string;
-  title: string;
-  text: string;
-  meta?: string;
-  highlights?: string[];
+type DocumentalImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
 };
 
-const items: TrajectoryItem[] = [
-  {
-    period: "2023 — 2025",
-    title: "A base técnica vira rotina",
-    meta: "ETEC de Guarulhos · Desenvolvimento de Sistemas",
-    text: "Em 2023, comecei o MTEC em Desenvolvimento de Sistemas na ETEC de Guarulhos. Foi onde programação deixou de ser apenas experimentação e passou a fazer parte da minha rotina. Entre aulas, projetos e trabalhos em equipe, comecei a entender que desenvolver software também envolve organizar ideias, dividir responsabilidades e resolver problemas concretos. Concluí a formação técnica em 2025.",
+const images = {
+  hourOfCode: {
+    src: "/trajectory/hour-of-code-certificado.jpg",
+    width: 1280,
+    height: 901,
+    alt: "Certificado de conclusão do Hour of Code com Minecraft emitido para Gael.",
   },
-  {
-    period: "2023 — 2026",
-    title: "Competir também é aprender a pensar",
-    meta: "Robocode · Estratégia · Algoritmos",
-    text: "O Robocode foi uma das primeiras experiências em que programação ganhou uma dimensão competitiva para mim: havia um problema, uma estratégia e um resultado que precisava ser conquistado. Ao longo das edições, implementei estratégias como GuessTargeting e WaveSurfing, testei comportamentos e também tive a oportunidade de explicar lógica para outras pessoas. Os resultados acompanharam essa evolução, tanto nas competições internas quanto nas edições do Centro Paula Souza.",
-    highlights: [
-      "2× 1º lugar em competições internas",
-      "11º lugar CPS · 2023",
-      "5º lugar CPS · 2024",
-      "4º lugar CPS · 2026",
-    ],
+  etec: {
+    src: "/trajectory/etec-guarulhos-turma.jpg",
+    width: 1280,
+    height: 960,
+    alt: "Turma de Desenvolvimento de Sistemas da ETEC de Guarulhos reunida em sala de aula.",
   },
-  {
-    period: "Julho de 2025",
-    title: "Análise de desempenho no futebol",
-    meta: "Experiência prática · Flamengo de Guarulhos",
-    text: "Por aproximadamente duas semanas, participei de uma experiência prática relacionada à análise de desempenho e mercado no futebol no Flamengo de Guarulhos. Foi uma vivência fora do desenvolvimento de software, mas que reforçou algo que também encontro na programação: observar informações, identificar padrões e transformar análise em decisão.",
+  flamengo: {
+    src: "/trajectory/flamengo-guarulhos.jpg",
+    width: 1500,
+    height: 2000,
+    alt: "Muro do Flamengo de Guarulhos com a pintura Ninho do Corvo.",
   },
-  {
-    period: "TCC · ETEC",
-    title: "Liderança técnica no FinWise",
-    meta: "Projeto em equipe · Backend",
-    text: "No FinWise, projeto de conclusão de curso da ETEC de Guarulhos, atuei como líder técnico de uma equipe, com responsabilidade pelo backend e colaboração no frontend na reta final. A experiência aproximou desenvolvimento de software de decisões de produto, organização de dados e integração entre diferentes partes de um aplicativo de gestão financeira.",
+  finwisePresentation: {
+    src: "/finwise-apresentacao-final.webp",
+    width: 1600,
+    height: 1200,
+    alt: "Equipe do FinWise durante a apresentação final do TCC na ETEC de Guarulhos.",
   },
-  {
-    period: "07/11/2025 — 07/01/2026",
-    title: "Sistemas reais, responsabilidade real",
-    meta: "Estágio em desenvolvimento · ART'S SYSTEM",
-    text: "Atuei como estagiário em desenvolvimento de software, trabalhando no desenvolvimento e na manutenção de funcionalidades em sistemas. Participei de CRMs relacionados à Ágape Invest e dei suporte ao projeto Playball, usando PHP e Laravel como tecnologias centrais, além de MySQL, JavaScript, Python e Git conforme as responsabilidades. Foi uma etapa importante para entender que software também é manutenção, contexto e responsabilidade sobre aquilo que já existe.",
+  finwiseApp: {
+    src: "/trajectory/finwise-app-redigido.png",
+    width: 360,
+    height: 597,
+    alt: "Captura demonstrativa do aplicativo FinWise com nome de perfil e saldo ocultados.",
   },
-  {
-    period: "2026",
-    title: "Uma nova etapa acadêmica",
-    meta: "FATEC Itaquera · Desenvolvimento de Software Multiplataforma",
-    text: "Em 2026, comecei a graduação em Desenvolvimento de Software Multiplataforma na FATEC Itaquera. Ao mesmo tempo em que continuo estudando, passei a dedicar mais espaço a projetos próprios e a problemas de backend, arquitetura, produto e integração.",
+  studies: {
+    src: "/trajectory/registro-estudos-programacao.jpg",
+    width: 1125,
+    height: 2000,
+    alt: "Registro de estudos de programação com caderno e computador.",
   },
-  {
-    period: "Maio de 2026",
-    title: "Autonomia para explorar problemas mais fundo",
-    meta: "Orquestra Queue System · Projeto autoral",
-    text: "O Orquestra nasceu como uma exploração autoral de engenharia backend. O projeto me levou a pensar filas, concorrência, consistência e processamento assíncrono — problemas que exigem mais do que simplesmente fazer uma funcionalidade funcionar.",
-    highlights: ["Backend · Filas · Concorrência · Consistência"],
+  sinalizaLanding: {
+    src: "/trajectory/sinaliza-landing.png",
+    width: 1440,
+    height: 1000,
+    alt: "Landing page do Sinaliza com a mensagem Aprender Libras é abrir espaço para novas conexões.",
   },
-  {
-    period: "26/09/2026",
-    title: "Construir em equipe, sob restrição de tempo",
-    meta: "Hackathon FATEC · FalaFatec",
-    text: "No Hackathon da FATEC Itaquera, participei do desenvolvimento do FalaFatec. Atuei no backend do site e colaborei com o frontend na reta final. A experiência exigiu contratos claros, integração entre componentes e capacidade de entrega em pouco tempo — e terminou com o projeto em 3º lugar entre 7 equipes.",
-    highlights: ["3º lugar entre 7 equipes"],
+  sinalizaPwa: {
+    src: "/trajectory/sinaliza-pwa-exercicio.png",
+    width: 1440,
+    height: 1000,
+    alt: "Exercício da PWA do Sinaliza sobre a língua de sinais.",
   },
-  {
-    period: "Novembro de 2026",
-    title: "Construir um produto de ponta a ponta",
-    meta: "HackBrasil · Sinaliza · MVP publicado",
-    text: "No HackBrasil 2026, desenvolvi individualmente o Sinaliza, uma plataforma de aprendizagem de Libras criada para a trilha de acesso à educação. O projeto envolveu pesquisa, documentação, landing page, PWA, autenticação, estrutura de trilhas, experimentação com visão computacional e publicação de um MVP. Mais do que um projeto de hackathon, ele se tornou uma experiência de construção de produto completo, com limitações claras e intenção de continuidade.",
+  falaFatec: {
+    src: "/trajectory/falafatec-comunicados.png",
+    width: 1440,
+    height: 1000,
+    alt: "Quadro verde de comunicados do FalaFatec.",
   },
-];
+  orquestra: {
+    src: "/trajectory/orquestra-arquitetura.png",
+    width: 1440,
+    height: 1000,
+    alt: "Diagrama técnico da arquitetura do Orquestra Queue System.",
+  },
+} satisfies Record<string, DocumentalImage>;
+
+const motionProps = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.45 },
+};
+
+function Divider() {
+  return <div aria-hidden="true" className="h-px w-full bg-border" />;
+}
+
+function Narrative({
+  year,
+  title,
+  paragraphs,
+  className = "",
+}: {
+  year: string;
+  title: string;
+  paragraphs: string[];
+  className?: string;
+}) {
+  return (
+    <div className={`min-w-0 ${className}`}>
+      <p className="font-mono text-xl leading-[1.45] text-accent md:text-2xl">
+        {year}
+      </p>
+      <h3 className="mt-3.5 text-[22px] font-medium leading-[1.25] text-text-primary min-[390px]:text-2xl md:mt-4 md:text-[28px] xl:text-[30px]">
+        {title}
+      </h3>
+      <div className="mt-3.5 space-y-[1.125rem] text-base leading-[1.65] text-text-secondary md:mt-4 md:text-lg">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DocumentFigure({
+  image,
+  caption,
+  className = "",
+  frameClassName = "",
+  imageClassName = "object-contain",
+  sizes,
+  aspectRatio,
+  children,
+}: {
+  image: DocumentalImage;
+  caption: string;
+  className?: string;
+  frameClassName?: string;
+  imageClassName?: string;
+  sizes: string;
+  aspectRatio?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <figure className={`min-w-0 ${className}`}>
+      <div
+        className={`relative overflow-hidden ${frameClassName}`}
+        style={
+          aspectRatio
+            ? { aspectRatio }
+            : { aspectRatio: `${image.width} / ${image.height}` }
+        }
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={sizes}
+          loading="lazy"
+          className={`h-full w-full ${imageClassName}`}
+        />
+      </div>
+      <figcaption className="mt-2 font-mono text-xs leading-[1.45] text-text-secondary">
+        {caption}
+        {children}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Chapter({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.article
+      {...motionProps}
+      className={`motion-reduce-final min-w-0 ${className}`}
+    >
+      {children}
+    </motion.article>
+  );
+}
+
+function RobocodeComplement() {
+  return (
+    <div className="mt-6 md:mt-8">
+      <Divider />
+      <div className="mt-6 max-w-none space-y-3 text-base leading-[1.65] text-text-secondary md:mt-8 md:text-lg lg:max-w-[488px] xl:max-w-[680px]">
+        <p>
+          Robocode: Quatro anos de participação em competições de programação de
+          robôs, inicialmente em equipe e, posteriormente, desenvolvendo meu
+          próprio robô, Guzmano. Durante esse período, explorei estratégias de
+          movimentação, mira e tomada de decisões, incluindo técnicas como
+          GuessTargeting e WaveSurfing.
+        </p>
+        <p>
+          Resultados: 2023 — 1º lugar interno, 12º estadual, equipe Cícero; 2024
+          — 1º lugar interno, 5º estadual, equipe Guzmano; 2026 — 1º lugar
+          interno, 4º estadual, equipe Guzmano.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function CroppedFalaFatecFigure() {
+  const image = images.falaFatec;
+
+  return (
+    <figure className="min-w-0">
+      <div className="relative aspect-[600/441] overflow-hidden">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes="(min-width: 1280px) 600px, (min-width: 1024px) 420px, (min-width: 768px) 320px, calc(100vw - 32px)"
+          loading="lazy"
+          className="absolute left-[-22%] top-[-2%] h-auto w-[144%] max-w-none"
+        />
+      </div>
+      <figcaption className="mt-2 font-mono text-[11px] uppercase leading-[1.4] text-text-secondary">
+        FalaFatec · quadro de comunicados
+        <span className="mt-1 block normal-case leading-[1.45]">
+          Interface estática do projeto; backend não executado na captura.
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function GalleryFigure({
+  image,
+  caption,
+  note,
+  className = "",
+  sizes,
+}: {
+  image: DocumentalImage;
+  caption: string;
+  note?: string;
+  className?: string;
+  sizes: string;
+}) {
+  return (
+    <figure className={`min-w-0 ${className}`}>
+      <div className="relative aspect-[3/2] overflow-hidden border border-[#333b45]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={sizes}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <figcaption className="mt-2 font-mono text-[11px] uppercase leading-[1.4] text-text-secondary">
+        {caption}
+        {note && (
+          <span className="mt-1 block normal-case leading-[1.45]">{note}</span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+function ProjectsGallery() {
+  return (
+    <div className="mt-10 md:mt-14 xl:mt-16">
+      <p className="font-mono text-xs leading-[1.4] text-accent">
+        PROJETOS EM CONSTRUÇÃO
+      </p>
+      <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-x-8 lg:grid-cols-12 lg:gap-y-20 xl:mt-10">
+        <GalleryFigure
+          image={images.sinalizaLanding}
+          caption="Sinaliza · landing page"
+          sizes="(min-width: 1280px) 720px, (min-width: 1024px) 520px, (min-width: 768px) 672px, calc(100vw - 32px)"
+          className="md:col-span-2 lg:col-span-7"
+        />
+        <GalleryFigure
+          image={images.sinalizaPwa}
+          caption="Sinaliza · PWA / exercício"
+          sizes="(min-width: 1280px) 504px, (min-width: 1024px) 344px, (min-width: 768px) 320px, calc(100vw - 32px)"
+          className="lg:col-span-5 lg:mt-[65px] xl:mt-[144px]"
+        />
+        <div className="lg:col-span-6">
+          <CroppedFalaFatecFigure />
+        </div>
+        <figure className="min-w-0 md:col-span-2 lg:col-span-6">
+          <div className="relative aspect-[1440/1000] overflow-hidden border border-[#333b45]">
+            <Image
+              src={images.orquestra.src}
+              alt={images.orquestra.alt}
+              width={images.orquestra.width}
+              height={images.orquestra.height}
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 444px, (min-width: 768px) 672px, calc(100vw - 32px)"
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <figcaption className="mt-2 font-mono text-[11px] uppercase leading-[1.4] text-text-secondary">
+            Orquestra · arquitetura
+            <span className="mt-1 block normal-case leading-[1.45]">
+              Diagrama técnico do sistema de filas e agendamentos.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  );
+}
 
 export function Trajectory() {
   return (
-    <section id="trajectory" className="border-t border-border py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[120px_1fr]">
-          <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
-            <span className="text-accent">04</span>
-            <span className="ml-3">Trajetória</span>
-          </div>
+    <section id="trajectory" className="border-t border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-4 py-16 min-[390px]:px-6 md:px-12 md:py-20 lg:px-16 xl:px-24 xl:py-24">
+        <div className="flex flex-col gap-7 min-[390px]:gap-8 md:gap-10 lg:gap-12 xl:gap-14">
+          <motion.header
+            {...motionProps}
+            className="motion-reduce-final max-w-full"
+          >
+            <p className="font-mono text-xs leading-[1.45] text-accent">
+              Trajetória
+            </p>
+            <h2 className="mt-4 text-[28px] font-medium leading-[1.15] tracking-tight text-text-primary min-[390px]:text-[32px] md:text-[38px] lg:text-[42px] xl:text-[48px]">
+              Da curiosidade à construção.
+            </h2>
+          </motion.header>
 
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="motion-reduce-final max-w-4xl text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
-            >
-              Minha trajetória foi menos sobre escolher uma tecnologia e mais
-              sobre aprender a resolver problemas.
-            </motion.h2>
+          <Divider />
 
-            <div className="mt-20 border-t border-border">
-              {items.map((item, index) => (
-                <motion.article
-                  key={item.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.45, delay: index * 0.03 }}
-                  className="motion-reduce-final grid grid-cols-1 gap-6 border-b border-border py-10 lg:grid-cols-[150px_250px_1fr]"
-                >
-                  <div className="font-mono text-xs tracking-[0.12em] text-text-muted">
-                    {item.period}
-                  </div>
+          <Chapter>
+            <div className="grid gap-6 min-[390px]:gap-8 lg:grid-cols-[minmax(0,27fr)_minmax(0,20fr)] lg:gap-12 xl:gap-16">
+              <Narrative
+                year="2019"
+                title="I — Antes de saber que era programação."
+                paragraphs={[
+                  "Meu primeiro contato com programação aconteceu por volta de 2019, quando tinha 11 anos, em uma atividade do Hour of Code com Minecraft.",
+                  "Na época, eu não imaginava que aquilo faria parte da minha formação. Sempre gostei de tecnologia, mas foi alguns anos depois, quando uma professora do ensino fundamental me apresentou a ETEC, que comecei a considerar a programação como um caminho profissional.",
+                ]}
+              />
+              <DocumentFigure
+                image={images.hourOfCode}
+                caption="Certificado Hour of Code"
+                sizes="(min-width: 1280px) 504px, (min-width: 1024px) 360px, calc(100vw - 32px)"
+              />
+            </div>
+          </Chapter>
 
-                  <div>
-                    <h3 className="text-xl font-medium text-text-primary">
-                      {item.title}
-                    </h3>
-                    {item.meta && (
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
-                        {item.meta}
-                      </p>
-                    )}
-                  </div>
+          <Divider />
 
-                  <div className="max-w-2xl">
-                    <p className="text-sm leading-7 text-text-secondary sm:text-base">
-                      {item.text}
-                    </p>
+          <Chapter>
+            <div className="grid gap-6 min-[390px]:gap-8 lg:grid-cols-[minmax(0,20fr)_minmax(0,27fr)] lg:gap-12 xl:gap-16">
+              <Narrative
+                year="2023"
+                title="II — Descobrindo possibilidades."
+                className="lg:col-start-2"
+                paragraphs={[
+                  "Em 2023, comecei o curso técnico em Desenvolvimento de Sistemas na ETEC de Guarulhos. Foi onde construí minha base em programação, conheci pessoas importantes para mim e tive minhas primeiras experiências trabalhando em equipe.",
+                  "Uma das experiências que mais marcaram esse período foi o Robocode. Competir me ensinou a lidar com a frustração de uma estratégia que não funcionava, testar novas possibilidades e continuar tentando.",
+                  "Entre aulas, competições e projetos, comecei a perceber que desenvolver software envolvia muito mais do que escrever código. Também era preciso organizar ideias, colaborar com outras pessoas e aprender com os próprios erros.",
+                ]}
+              />
+              <DocumentFigure
+                image={images.etec}
+                caption="ETEC Guarulhos"
+                sizes="(min-width: 1280px) 504px, (min-width: 1024px) 360px, calc(100vw - 32px)"
+                className="lg:col-start-1 lg:row-start-1"
+              />
+            </div>
+            <RobocodeComplement />
+          </Chapter>
 
-                    {item.highlights && (
-                      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                        {item.highlights.map((highlight) => (
-                          <span
-                            key={highlight}
-                            className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-muted"
-                          >
-                            {highlight}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </motion.article>
-              ))}
+          <Divider />
+
+          <Chapter>
+            <div className="grid gap-6 min-[390px]:gap-8 lg:grid-cols-[minmax(0,27fr)_minmax(0,20fr)] lg:gap-12 xl:gap-16">
+              <Narrative
+                year="2025"
+                title="III — Da teoria aos problemas reais."
+                paragraphs={[
+                  "Em 2025, tive a oportunidade de explorar uma área que sempre despertou meu interesse: o futebol. Estudei análise de desempenho e mercado e passei aproximadamente duas semanas colocando esse conhecimento em prática no Flamengo de Guarulhos. Foi uma experiência que me ensinou sobre atenção aos detalhes, iniciativa e tomada de decisões.",
+                  "No mesmo ano, liderei a equipe responsável pelo FinWise, nosso projeto de conclusão de curso. Fiquei responsável pelo desenvolvimento do back-end e aprendi, na prática, a importância da comunicação e da divisão de responsabilidades.",
+                  "Entre novembro de 2025 e janeiro de 2026, tive minha primeira experiência profissional em desenvolvimento de software na ART'S SYSTEM. Trabalhei com desenvolvimento e manutenção de sistemas e descobri que saber pedir ajuda também é uma parte importante de aprender e evoluir profissionalmente.",
+                ]}
+              />
+
+              <div className="min-w-0">
+                <div className="grid gap-5 md:grid-cols-[236px_minmax(0,1fr)] md:gap-4 lg:grid-cols-1 xl:grid-cols-[176px_minmax(0,1fr)]">
+                  <DocumentFigure
+                    image={images.flamengo}
+                    caption="Flamengo de Guarulhos"
+                    sizes="(min-width: 1280px) 176px, (min-width: 1024px) 220px, (min-width: 768px) 236px, 220px"
+                    className="w-[220px] md:w-auto lg:w-[220px] xl:w-auto"
+                  />
+                  <DocumentFigure
+                    image={images.finwisePresentation}
+                    caption="Apresentação do FinWise, TCC na ETEC de Guarulhos"
+                    sizes="(min-width: 1280px) 312px, (min-width: 1024px) 360px, (min-width: 768px) 420px, calc(100vw - 32px)"
+                  />
+                </div>
+
+                <div className="mt-7 xl:mt-4 xl:grid xl:grid-cols-[260px_minmax(0,1fr)] xl:gap-5">
+                  <DocumentFigure
+                    image={images.finwiseApp}
+                    caption="FinWise · aplicativo"
+                    sizes="(min-width: 1280px) 260px, (min-width: 768px) 240px, 220px"
+                    className="w-[220px] md:w-60 xl:w-auto"
+                    frameClassName="border border-[#333b45]"
+                  />
+                  <p className="hidden self-start text-[13px] leading-normal text-text-secondary xl:block">
+                    Captura de demonstração recebida. O nome de perfil e o saldo
+                    fictício foram ocultados na versão preparada para publicação.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Chapter>
+
+          <Divider />
+
+          <Chapter>
+            <div className="grid gap-8 md:gap-10 lg:grid-cols-[minmax(0,20fr)_minmax(0,27fr)] lg:gap-12 xl:gap-16">
+              <Narrative
+                year="2026"
+                title="IV — Construindo com intenção."
+                className="lg:col-start-2"
+                paragraphs={[
+                  "Foi em 2026, quando comecei a graduação em Desenvolvimento de Software Multiplataforma na FATEC Itaquera, que passei a gostar ainda mais de programar. Comecei a dedicar mais tempo a projetos próprios, explorando assuntos que despertavam minha curiosidade e aprendendo enquanto tentava resolver problemas.",
+                  "O Orquestra Queue System nasceu da vontade de entender como sistemas de agendamento e filas funcionam. O FalaFatec me colocou novamente diante do desafio de construir em equipe, dessa vez com o tempo limitado de um hackathon.",
+                  "Já o Sinaliza nasceu de uma motivação diferente: explorar como a tecnologia poderia contribuir para a vida de outras pessoas. Durante o projeto, tive contato com novas tecnologias, conversei com especialistas e descobri possibilidades que antes não imaginava.",
+                  "Cada uma dessas experiências ampliou minha visão sobre o que é possível construir com software e sobre os problemas que quero aprender a resolver.",
+                ]}
+              />
+              <DocumentFigure
+                image={images.studies}
+                caption="Registro de estudos de programação"
+                sizes="(min-width: 768px) 304px, 260px"
+                className="w-[260px] md:w-[304px] lg:col-start-1 lg:row-start-1"
+              />
             </div>
 
-            <p className="mt-10 max-w-2xl text-lg leading-8 text-text-primary">
-              Hoje, meu interesse está principalmente em backend e sistemas —
-              especialmente quando existe um problema de arquitetura, integração,
-              concorrência, produto ou fluxo de dados para resolver.
-            </p>
-          </div>
+            <ProjectsGallery />
+          </Chapter>
         </div>
       </div>
     </section>
