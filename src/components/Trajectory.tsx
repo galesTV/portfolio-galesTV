@@ -304,13 +304,15 @@ function ProjectsGallery() {
             </span>
           </figcaption>
           <p id="orquestra-architecture-description" className="sr-only">
-            O cliente envia uma requisição PATCH /cancel ao controller de
-            agendamentos da API NestJS. O controller aciona o serviço de
-            agendamentos, que atualiza os registros no PostgreSQL e publica um
-            job de processamento de cancelamento no Redis por meio do BullMQ.
-            O Queue Processor consome esse job, processa a atualização da fila
-            de espera e persiste o estado resultante dos agendamentos no
-            PostgreSQL.
+            O cliente (Postman ou frontend) envia PATCH /cancel ao Appointments
+            Controller da API NestJS, que aciona o Appointments Service. O
+            serviço atualiza o agendamento no PostgreSQL e publica o job
+            process-cancellation no Redis por meio do BullMQ. O Queue Processor,
+            executado no mesmo processo NestJS, consome o job, consulta e
+            processa a fila de espera e persiste o estado resultante no
+            PostgreSQL. O PostgreSQL é a fonte de verdade dos agendamentos e da
+            fila de espera de clientes; Redis e BullMQ gerenciam a fila técnica
+            de jobs assíncronos, que tem uma função diferente.
           </p>
         </figure>
       </div>
